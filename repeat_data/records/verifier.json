@@ -1,0 +1,73 @@
+{
+  "records_demo": {
+    "status": "completed",
+    "rules": {
+      "records.json": {
+        "json": {
+          "plan.txt": {
+            "title": "Access review",
+            "owner": "Mira",
+            "due": "2027-01-14"
+          }
+        }
+      }
+    }
+  },
+  "records_new_values": {
+    "status": "completed",
+    "rules": {
+      "records.json": {
+        "json": {
+          "delivery.txt": {
+            "title": "Label delivery",
+            "owner": "Jun",
+            "due": "2027-02-01"
+          }
+        }
+      }
+    }
+  },
+  "records_label_aliases": {
+    "status": "completed",
+    "rules": {
+      "records.json": {
+        "json": {
+          "stock.txt": {
+            "title": "Stock transfer",
+            "owner": "Ana",
+            "due": "2027-02-04"
+          }
+        }
+      }
+    }
+  },
+  "records_two_notes": {
+    "status": "completed",
+    "rules": {
+      "records.json": {
+        "json": {
+          "a.txt": {
+            "title": "Audit logs",
+            "owner": "Ty",
+            "due": "2027-02-06"
+          },
+          "z.txt": {
+            "title": "Send brief",
+            "owner": "Mei",
+            "due": "2027-02-05"
+          }
+        }
+      }
+    }
+  },
+  "records_missing_due": {
+    "status": "needs_review",
+    "reason": "missing_required",
+    "rules": {}
+  },
+  "records_conflicting_owner": {
+    "status": "needs_review",
+    "reason": "conflicting_required",
+    "rules": {}
+  }
+}

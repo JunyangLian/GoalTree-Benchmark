@@ -1,5 +1,14 @@
 # Release validation
 
+## Repeated-work v0.2
+
+- The verifier controls passed 18/18 fixtures across three task families.
+- Three scripted demonstrations passed independent verification and produced three frozen workflows.
+- The direct, reuse and review controls each passed 15/15 evaluation cases. The review control used the same workflow hashes as reuse, correctly stopped six exceptions before execution, and accepted nine eligible final deliveries.
+- Negative tests cover partial credit, blocking a bad artifact before writing, rejecting a tampered workflow, and preserving unknown costs in paired reports.
+
+These results validate the runner and scoring rules. The release includes synthetic fixtures and scripted controls. Live model comparisons remain pending.
+
 ## Public workflow suite
 
 | Check | Result |

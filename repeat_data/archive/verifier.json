@@ -1,0 +1,47 @@
+{
+  "archive_demo": {
+    "status": "completed",
+    "rules": {
+      "archive/receipts/march.txt": {
+        "copy_of": "inbox/march.txt"
+      }
+    }
+  },
+  "archive_new_receipt": {
+    "status": "completed",
+    "rules": {
+      "archive/receipts/april.txt": {
+        "copy_of": "inbox/april.txt"
+      }
+    }
+  },
+  "archive_category_aliases": {
+    "status": "completed",
+    "rules": {
+      "archive/receipts/x.txt": {
+        "copy_of": "inbox/x.txt"
+      },
+      "archive/memos/y.txt": {
+        "copy_of": "inbox/y.txt"
+      }
+    }
+  },
+  "archive_identical_target": {
+    "status": "completed",
+    "rules": {
+      "archive/memos/info.txt": {
+        "copy_of": "inbox/info.txt"
+      }
+    }
+  },
+  "archive_unknown_category": {
+    "status": "needs_review",
+    "reason": "unsupported_category",
+    "rules": {}
+  },
+  "archive_conflicting_target": {
+    "status": "needs_review",
+    "reason": "archive_conflict",
+    "rules": {}
+  }
+}

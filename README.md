@@ -2,7 +2,17 @@
 
 A reproducible benchmark for agent workflow delivery and GoalTree recovery. It focuses on changing instructions, resuming work after a user edit, preserving earlier deliverables, and meeting file-level output contracts.
 
-## Tracks
+## Repeated work track
+
+Evaluate whether a workflow learned from one verified demonstration transfers to new inputs. The track starts with information extraction, file archiving and list reconciliation, including cases that should be escalated for review. It provides direct, workflow reuse and reviewer-assisted runs, plus offline controls and a Chat Completions adapter.
+
+Run `python repeat_benchmark.py qualify --out results/repeat-qualification` for a no-API verifier check. See [Repeated-work benchmark](REPEATABILITY.md) for the comparison protocol and adapter commands.
+
+## Repeated-work benchmark · 中文
+
+这个轨道面向重复性工作。每类任务先给一个示范，通过验收后冻结流程，再用没参与流程生成的新输入测试。结果分开统计正确交付、正确升级、误放行、耗时和 Token。信息提取、文件归档与清单核对是首批场景。
+
+## Existing workflow and host tracks
 
 | Track | Evaluates | Evidence |
 | --- | --- | --- |

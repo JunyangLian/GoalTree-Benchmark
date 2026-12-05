@@ -43,8 +43,8 @@ def put_files(root, files):
         path.write_bytes(content.encode("utf-8"))
 
 
-def snapshot(root):
-    """Collect externally observed file bytes. GoalTree host metadata is excluded."""
+def snapshot(root, *, ignore_runtime=True):
+    """Collect externally observed file bytes, optionally excluding GoalTree metadata."""
     def inspect(path):
         info = path.lstat()
         if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
@@ -59,7 +59,7 @@ def snapshot(root):
         parent = Path(parent)
         for name in list(directories):
             inspect(parent / name)
-            if parent == root and name == ".pico":
+            if ignore_runtime and parent == root and name == ".pico":
                 directories.remove(name)
         for name in names:
             path = parent / name
@@ -97,7 +97,7 @@ def verify(before, after, rules):
     return checks
 
 
-def invoke(command, root, request, timeout):
+def invoke_response(command, root, request, timeout, output_limit=8192):
     with tempfile.TemporaryFile() as output:
         try:
             process = subprocess.run(command, cwd=root, input=json.dumps(request).encode("utf-8"),
@@ -110,20 +110,31 @@ def invoke(command, root, request, timeout):
         if process.returncode:
             return "adapter_error", None
         output.seek(0)
-        data = output.read(8193)
+        data = output.read(output_limit + 1)
     try:
         response = json.loads(data)
-        if len(data) > 8192 or not isinstance(response, dict):
-            return "protocol_error", None
-        if response.get("status") not in {"completed", "blocked"}:
-            return "protocol_error", None
-        usage = response.get("usage")
-        if usage is not None and (
-            not isinstance(usage, dict) or set(usage) != {"input_tokens", "output_tokens"}
-            or any(type(n) is not int or n < 0 for n in usage.values())
-        ):
+        if len(data) > output_limit or not isinstance(response, dict):
             return "protocol_error", None
     except (ValueError, RecursionError):
+        return "protocol_error", None
+    return "ok", response
+
+
+def valid_usage(usage):
+    return usage is None or (
+        isinstance(usage, dict) and set(usage) == {"input_tokens", "output_tokens"}
+        and all(type(n) is int and n >= 0 for n in usage.values())
+    )
+
+
+def invoke(command, root, request, timeout):
+    outcome, response = invoke_response(command, root, request, timeout)
+    if response is None:
+        return outcome, None
+    if response.get("status") not in {"completed", "blocked"}:
+        return "protocol_error", None
+    usage = response.get("usage")
+    if not valid_usage(usage):
         return "protocol_error", None
     return response["status"], usage
 

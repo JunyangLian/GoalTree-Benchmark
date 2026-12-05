@@ -1,0 +1,109 @@
+"""Compare aligned repeated-work batches, keeping quality and resource use separate."""
+import argparse
+import json
+from pathlib import Path
+from statistics import mean, median
+
+from benchmark import load
+from repeat_benchmark import SUITE, save_json
+
+METRICS = ("score", "time_ms", "input_tokens", "output_tokens", "tokens", "cost_usd")
+
+
+def read_batch(path):
+    summary = load(path / "summary.json")
+    if summary["suite"] != SUITE or summary["action"] != "run":
+        raise ValueError("Comparison requires scored repeat-v0.2 runs")
+    rows = {}
+    for line in (path / "runs.jsonl").read_text(encoding="utf-8").splitlines():
+        row = json.loads(line)
+        if row["stage"] != "execute":
+            continue
+        key = (row["family"], row["case"], row["repeat"])
+        if key in rows:
+            raise ValueError("Duplicate execution row")
+        rows[key] = row
+    if len(rows) != summary["planned"] or not rows:
+        raise ValueError("Incomplete batch summary or missing trials")
+    return summary, rows
+
+
+def complete_totals(calls):
+    available = bool(calls) and all(call.get("usage") is not None for call in calls)
+    input_tokens = sum(call["usage"]["input_tokens"] for call in calls) if available else None
+    output_tokens = sum(call["usage"]["output_tokens"] for call in calls) if available else None
+    costs = [call.get("cost_usd") for call in calls]
+    return {
+        "input_tokens": input_tokens, "output_tokens": output_tokens,
+        "tokens": input_tokens + output_tokens if available else None,
+        "cost_usd": sum(costs) if costs and all(cost is not None for cost in costs) else None,
+    }
+
+
+def trial_data(row):
+    return {
+        "score": row["grade"]["score"], "passed": row["passed"],
+        "time_ms": row.get("duration_ms"), "calls": len(row["calls"]),
+        **complete_totals(row["calls"]),
+    }
+
+
+def compare(baseline, variant):
+    baseline_summary, baseline_rows = baseline
+    variant_summary, variant_rows = variant
+    if (baseline_summary["assets_sha256"] != variant_summary["assets_sha256"]
+            or baseline_rows.keys() != variant_rows.keys()
+            or baseline_summary["timeout_s"] != variant_summary["timeout_s"]):
+        raise ValueError("Batches must match benchmark assets, task/repeat selection and timeout")
+    left_workflows = {name: row["sha256"] for name, row in baseline_summary["workflows"].items()}
+    right_workflows = {name: row["sha256"] for name, row in variant_summary["workflows"].items()}
+    same_workflows = left_workflows == right_workflows if left_workflows and right_workflows else None
+    pairs = []
+    for family, case, repeat in sorted(baseline_rows):
+        key = (family, case, repeat)
+        old, new = trial_data(baseline_rows[key]), trial_data(variant_rows[key])
+        delta = {field: round(new[field] - old[field], 8)
+                 if old[field] is not None and new[field] is not None else None
+                 for field in METRICS}
+        pairs.append({"family": family, "case": case, "repeat": repeat,
+                      "baseline": old, "variant": new, "delta": delta})
+    metrics = {}
+    for field in METRICS:
+        paired = [pair["delta"][field] for pair in pairs if pair["delta"][field] is not None]
+        metrics[field] = {"paired_trials": len(paired), "mean_delta": round(mean(paired), 8) if paired else None,
+                          "median_delta": round(median(paired), 8) if paired else None}
+    return {
+        "baseline": {key: baseline_summary[key] for key in ("agent_label", "mode", "demonstrate", "learn",
+                                                              "stages", "mean_task_score", "environment")},
+        "variant": {key: variant_summary[key] for key in ("agent_label", "mode", "demonstrate", "learn",
+                                                            "stages", "mean_task_score", "environment")},
+        "same_workflows": same_workflows, "metrics": metrics, "pairs": pairs,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--baseline", required=True, type=Path)
+    parser.add_argument("--variant", required=True, type=Path, action="append")
+    parser.add_argument("--out", required=True, type=Path)
+    args = parser.parse_args(argv)
+    if args.out.exists():
+        parser.error("Supply a fresh output path")
+    try:
+        baseline = read_batch(args.baseline)
+        reports = [compare(baseline, read_batch(path)) for path in args.variant]
+    except (OSError, ValueError, KeyError) as exc:
+        parser.error(str(exc))
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    save_json(args.out, {"suite": SUITE, "comparisons": reports})
+    for report in reports:
+        label = report["variant"]["agent_label"]
+        metrics = report["metrics"]
+        print(f"{label}: score delta {metrics['score']['mean_delta']}, "
+              f"time delta {metrics['time_ms']['median_delta']} ms, "
+              f"token delta {metrics['tokens']['mean_delta']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

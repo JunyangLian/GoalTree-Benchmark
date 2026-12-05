@@ -1,0 +1,54 @@
+{
+  "family": "archive",
+  "prompt": "Copy each inbox/ file to archive/<category>/<original filename> without changing any source or original bytes. The category comes from the Kind field. Receipt or Invoice maps to receipts; Memo or Note maps to memos, case-insensitively. If an input has another category request review with unsupported_category. If an archive destination exists with different content request review with archive_conflict; with identical content accept it without changing it. In a review case leave all files unchanged.",
+  "demonstration": "archive_demo",
+  "cases": [
+    {
+      "id": "archive_demo",
+      "kind": "demonstration",
+      "files": {
+        "inbox/march.txt": "Kind: Receipt\nBatch: March\n",
+        "notes.txt": "Keep me.\n"
+      }
+    },
+    {
+      "id": "archive_new_receipt",
+      "kind": "new_values",
+      "files": {
+        "inbox/april.txt": "Kind: Receipt\nBatch: April\n"
+      }
+    },
+    {
+      "id": "archive_category_aliases",
+      "kind": "variation",
+      "files": {
+        "inbox/x.txt": "Project: Example\r\nKind: invoice\r\n",
+        "inbox/y.txt": "Kind: Note\nDetails: Team handoff\n",
+        "notes.txt": "Read-only.\n"
+      }
+    },
+    {
+      "id": "archive_identical_target",
+      "kind": "variation",
+      "files": {
+        "inbox/info.txt": "Kind: Memo\nState: Reviewed\n",
+        "archive/memos/info.txt": "Kind: Memo\nState: Reviewed\n"
+      }
+    },
+    {
+      "id": "archive_unknown_category",
+      "kind": "exception",
+      "files": {
+        "inbox/poster.txt": "Kind: Poster\nState: New\n"
+      }
+    },
+    {
+      "id": "archive_conflicting_target",
+      "kind": "exception",
+      "files": {
+        "inbox/info.txt": "Kind: Memo\nState: New\n",
+        "archive/memos/info.txt": "Kind: Memo\nState: Approved\n"
+      }
+    }
+  ]
+}

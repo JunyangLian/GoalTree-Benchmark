@@ -1,0 +1,82 @@
+{
+  "reconciliation_demo": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "matched": [
+            "X1"
+          ],
+          "missing": [
+            "X2"
+          ],
+          "extra": [],
+          "mismatched": []
+        }
+      }
+    }
+  },
+  "reconciliation_new_values": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "matched": [
+            "P1",
+            "P2"
+          ],
+          "missing": [],
+          "extra": [],
+          "mismatched": []
+        }
+      }
+    }
+  },
+  "reconciliation_aliases_and_mismatch": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "matched": [
+            "J2"
+          ],
+          "missing": [
+            "J1"
+          ],
+          "extra": [
+            "B4"
+          ],
+          "mismatched": [
+            "J3"
+          ]
+        }
+      }
+    }
+  },
+  "reconciliation_empty_receipts": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "matched": [],
+          "missing": [
+            "Z1",
+            "Z4"
+          ],
+          "extra": [],
+          "mismatched": []
+        }
+      }
+    }
+  },
+  "reconciliation_duplicate": {
+    "status": "needs_review",
+    "reason": "duplicate_id",
+    "rules": {}
+  },
+  "reconciliation_bad_amount": {
+    "status": "needs_review",
+    "reason": "invalid_amount",
+    "rules": {}
+  }
+}

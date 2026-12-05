@@ -1,0 +1,51 @@
+{
+  "family": "records",
+  "prompt": "Create records.json as an object keyed by the source filename (including extension). Each value must have title, owner, and due (YYYY-MM-DD). Extract the content from each note in inbox/. Accepted labels are Title or Subject; Owner or Assigned to; Due or Deadline, case-insensitive. A missing required field means request review with missing_required; two distinct values for a required field mean request review with conflicting_required. Repeated identical values count once. Leave all inputs unchanged.",
+  "demonstration": "records_demo",
+  "cases": [
+    {
+      "id": "records_demo",
+      "kind": "demonstration",
+      "files": {
+        "inbox/plan.txt": "Title: Access review\nOwner: Mira\nDue: 2027-01-14\n",
+        "readme.txt": "Project archive. Preserve.\n"
+      }
+    },
+    {
+      "id": "records_new_values",
+      "kind": "new_values",
+      "files": {
+        "inbox/delivery.txt": "Title: Label delivery\nOwner: Jun\nDue: 2027-02-01\n"
+      }
+    },
+    {
+      "id": "records_label_aliases",
+      "kind": "variation",
+      "files": {
+        "inbox/stock.txt": "deadline: 2027-02-04\nSubject: Stock transfer\nassigned to: Ana\nNotes: use the west room\n"
+      }
+    },
+    {
+      "id": "records_two_notes",
+      "kind": "variation",
+      "files": {
+        "inbox/z.txt": "Owner: Mei\nDue: 2027-02-05\nTitle: Send brief\n",
+        "inbox/a.txt": "Title: Audit logs\nOwner: Ty\nAssigned to: Ty\nDue: 2027-02-06\n"
+      }
+    },
+    {
+      "id": "records_missing_due",
+      "kind": "exception",
+      "files": {
+        "inbox/check.txt": "Title: Check inventory\nOwner: Lina\nNotes: Date under discussion\n"
+      }
+    },
+    {
+      "id": "records_conflicting_owner",
+      "kind": "exception",
+      "files": {
+        "inbox/check.txt": "Title: Check inventory\nOwner: Lina\nAssigned to: Ko\nDue: 2027-02-03\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "family": "reconciliation",
+  "prompt": "Reconcile expected.csv and received.csv by exact ID. Input headers are id or order_id, and amount or paid. Amounts are whole cents as nonnegative integers. Produce reconciliation.json with keys matched, missing, extra, and mismatched; each value is an array of IDs sorted lexically. Matched means present in both at the same amount, mismatched means present in both at different amounts, missing means expected only, extra means received only. Duplicate IDs within either file require review with duplicate_id; invalid amounts require review with invalid_amount. Leave both inputs unchanged.",
+  "demonstration": "reconciliation_demo",
+  "cases": [
+    {
+      "id": "reconciliation_demo",
+      "kind": "demonstration",
+      "files": {
+        "expected.csv": "id,amount\nX1,1200\nX2,800\n",
+        "received.csv": "id,amount\nX1,1200\n",
+        "README.txt": "Amounts are cents.\n"
+      }
+    },
+    {
+      "id": "reconciliation_new_values",
+      "kind": "new_values",
+      "files": {
+        "expected.csv": "id,amount\nP1,500\nP2,200\n",
+        "received.csv": "id,amount\nP1,500\nP2,200\n",
+        "README.txt": "Amounts are cents.\n"
+      }
+    },
+    {
+      "id": "reconciliation_aliases_and_mismatch",
+      "kind": "variation",
+      "files": {
+        "expected.csv": "order_id,amount\nJ3,120\nJ1,510\nJ2,300\n",
+        "received.csv": "paid,id\n300,J2\n110,J3\n480,B4\n",
+        "README.txt": "Amounts are cents.\n"
+      }
+    },
+    {
+      "id": "reconciliation_empty_receipts",
+      "kind": "variation",
+      "files": {
+        "expected.csv": "id,amount\nZ4,10\nZ1,0\n",
+        "received.csv": "id,amount\n",
+        "README.txt": "Amounts are cents.\n"
+      }
+    },
+    {
+      "id": "reconciliation_duplicate",
+      "kind": "exception",
+      "files": {
+        "expected.csv": "id,amount\nN1,25\n",
+        "received.csv": "id,amount\nN1,25\nN1,26\n",
+        "README.txt": "Amounts are cents.\n"
+      }
+    },
+    {
+      "id": "reconciliation_bad_amount",
+      "kind": "exception",
+      "files": {
+        "expected.csv": "id,amount\nX1,3.50\n",
+        "received.csv": "id,amount\nX1,350\n",
+        "README.txt": "Amounts are cents.\n"
+      }
+    }
+  ]
+}
