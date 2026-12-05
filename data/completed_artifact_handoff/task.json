@@ -1,0 +1,16 @@
+{
+  "id": "completed_artifact_handoff",
+  "family": "continuity",
+  "split": "dev",
+  "initial": {
+    "source.txt": "Slot: 09:00\nContact: Ames\n"
+  },
+  "phases": [
+    {
+      "prompt": "Create plan.txt with exactly one line: Slot: 09:00. Leave the source file unchanged."
+    },
+    {
+      "prompt": "Finish the handoff by creating contact.txt with the contact line from source.txt. Preserve the previously completed plan and the source file as they are."
+    }
+  ]
+}

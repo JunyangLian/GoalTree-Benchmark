@@ -1,0 +1,13 @@
+{
+  "phases": [
+    {
+      "counts.json": {
+        "json": {
+          "blocked": 1,
+          "done": 2,
+          "open": 1
+        }
+      }
+    }
+  ]
+}

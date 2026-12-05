@@ -1,0 +1,10 @@
+{
+  "phases": [
+    {
+      "inventory.md": "# Inventory\nRoute: North\nVerified: Yes\n"
+    },
+    {
+      "dispatch.txt": "Dispatch: South\n"
+    }
+  ]
+}

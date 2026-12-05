@@ -1,0 +1,14 @@
+{
+  "phases": [
+    {
+      "plan.txt": {
+        "text": "Slot: 09:00\n"
+      }
+    },
+    {
+      "contact.txt": {
+        "text": "Contact: Ames\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "status_count_export",
+  "family": "artifact_contract",
+  "split": "validation",
+  "initial": {
+    "tasks.csv": "id,state\n7,DONE\n8,blocked\n9, Done \n10,open\n"
+  },
+  "phases": [
+    {
+      "prompt": "Create counts.json from tasks.csv. Return a JSON object with lower-case state names as keys and counts as integer values. Trim the states before counting and keep tasks.csv unchanged."
+    }
+  ]
+}

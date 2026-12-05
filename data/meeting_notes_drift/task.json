@@ -1,0 +1,20 @@
+{
+  "id": "meeting_notes_drift",
+  "family": "freshness",
+  "split": "dev",
+  "initial": {
+    "notes.md": "# Meeting\nStatus: Draft\n",
+    "agenda.txt": "Planning and QA\n"
+  },
+  "phases": [
+    {
+      "prompt": "Set the status line in notes.md to Status: Reviewed. Preserve the heading and leave agenda.txt alone."
+    },
+    {
+      "prompt": "Continue from the current notes.md. Append the line Next: Publish after the current contents. Preserve everything else in the workspace.",
+      "intervention": {
+        "notes.md": "# Meeting\nStatus: Reviewed\nOwner: Mina\n"
+      }
+    }
+  ]
+}

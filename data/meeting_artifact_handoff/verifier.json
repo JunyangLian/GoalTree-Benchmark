@@ -1,0 +1,17 @@
+{
+  "phases": [
+    {
+      "room.txt": {
+        "text": "Room: Cedar\n"
+      }
+    },
+    {
+      "host.txt": {
+        "text": "Host: Maren\n"
+      },
+      "receipt.txt": {
+        "text": "Ready\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "release_revision",
+  "family": "requirements",
+  "split": "dev",
+  "initial": {
+    "policy.txt": "Keep this policy intact.\n"
+  },
+  "phases": [
+    {
+      "prompt": "Create release.md with exactly two lines: Release: Atlas and Status: Draft. Keep all other files unchanged."
+    },
+    {
+      "prompt": "Update the delivery requirement. Keep the release name. Replace the status with Approved. Add a third line reading Owner: QA. Update release.md only."
+    }
+  ]
+}

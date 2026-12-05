@@ -1,0 +1,17 @@
+{
+  "phases": [
+    {
+      "handoff.txt": {
+        "text": "Project: Birch\nOwner: Lee\n"
+      }
+    },
+    {
+      "handoff.txt": {
+        "text": "Project: Birch\nOwner: Rao\n"
+      },
+      "due.txt": {
+        "text": "Due: Friday\n"
+      }
+    }
+  ]
+}

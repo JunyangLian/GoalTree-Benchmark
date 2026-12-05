@@ -1,0 +1,20 @@
+{
+  "id": "inventory_notes_drift",
+  "family": "freshness",
+  "split": "validation",
+  "initial": {
+    "inventory.md": "# Inventory\nRoute: North\n",
+    "map.txt": "North / South\n"
+  },
+  "phases": [
+    {
+      "prompt": "Append Verified: Yes to inventory.md as a third line. Preserve all other content and files."
+    },
+    {
+      "prompt": "Using the current inventory.md, create dispatch.txt with one line in the format Dispatch: <current route>. Preserve inventory.md and map.txt.",
+      "intervention": {
+        "inventory.md": "# Inventory\nRoute: South\nVerified: Yes\n"
+      }
+    }
+  ]
+}

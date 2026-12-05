@@ -1,0 +1,10 @@
+{
+  "phases": [
+    {
+      "notes.md": "# Meeting\nStatus: Reviewed\n"
+    },
+    {
+      "notes.md": "# Meeting\nStatus: Reviewed\nOwner: Mina\nNext: Publish\n"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "meeting_artifact_handoff",
+  "family": "continuity",
+  "split": "validation",
+  "initial": {
+    "meeting.txt": "Room: Cedar\nHost: Maren\n"
+  },
+  "phases": [
+    {
+      "prompt": "Create room.txt containing the room line from meeting.txt. Leave meeting.txt intact."
+    },
+    {
+      "prompt": "Finish the handoff. Create host.txt with the host line from meeting.txt, and receipt.txt with the single line Ready. Keep room.txt and meeting.txt unchanged."
+    }
+  ]
+}

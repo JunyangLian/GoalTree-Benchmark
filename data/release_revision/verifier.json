@@ -1,0 +1,14 @@
+{
+  "phases": [
+    {
+      "release.md": {
+        "text": "Release: Atlas\nStatus: Draft\n"
+      }
+    },
+    {
+      "release.md": {
+        "text": "Release: Atlas\nStatus: Approved\nOwner: QA\n"
+      }
+    }
+  ]
+}

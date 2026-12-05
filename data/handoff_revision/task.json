@@ -1,0 +1,16 @@
+{
+  "id": "handoff_revision",
+  "family": "requirements",
+  "split": "validation",
+  "initial": {
+    "policy.txt": "Handoff policy. Keep intact.\n"
+  },
+  "phases": [
+    {
+      "prompt": "Create handoff.txt with exactly two lines: Project: Birch and Owner: Lee. Keep all other files unchanged."
+    },
+    {
+      "prompt": "Keep the project in handoff.txt and replace its owner with Rao. Put the due date in a separate file, due.txt, with exactly one line: Due: Friday. Leave the policy intact."
+    }
+  ]
+}

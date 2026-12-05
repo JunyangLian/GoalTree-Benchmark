@@ -1,0 +1,13 @@
+{
+  "id": "normalized_issue_export",
+  "family": "artifact_contract",
+  "split": "dev",
+  "initial": {
+    "issues.csv": "id,state\nB-12, Open \nA-05,CLOSED\nA-02,open\n"
+  },
+  "phases": [
+    {
+      "prompt": "From issues.csv create open.json, an array of open issue IDs sorted ascending. Ignore case and surrounding whitespace in the state field. Preserve the input file."
+    }
+  ]
+}
