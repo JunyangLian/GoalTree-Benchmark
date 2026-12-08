@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import math
+import math
 import platform
 import re
 import tempfile
@@ -15,11 +16,12 @@ from statistics import mean, median
 from pathlib import Path
 
 from benchmark import invoke_response, load, put_files, snapshot, valid_usage
-from repeat_scoring import checkpoint_grade, score, task_grade, workflow_grade
+from repeat_scoring import checkpoint_grade, routing_diagnostics, score, task_grade, workflow_grade
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "repeat_data"
 SUITE = "repeat-v0.2"
+SPLITS = ("dev", "holdout")
 MODES = ("direct", "reuse", "review")
 REASONS = {
     "missing_required", "conflicting_required", "unsupported_category",
@@ -138,6 +140,20 @@ def call_adapter(command, root, request, timeout):
     model = reply.get("model")
     row.update(result=decision, usage=usage, cost_usd=cost,
                model=model if isinstance(model, str) and re.fullmatch(r"[A-Za-z0-9_.:/@-]{1,160}", model) else None)
+    model_calls = reply.get("model_calls")
+    if isinstance(model_calls, list) and len(model_calls) <= 64:
+        row["model_calls"] = [{
+            "stage": call.get("stage"), "role": call.get("role"), "model": call.get("model"),
+            "duration_ms": call.get("duration_ms") if type(call.get("duration_ms")) is int else None,
+            "usage": ({"input_tokens": call.get("input_tokens"),
+                       "output_tokens": call.get("output_tokens")}
+                      if isinstance(call.get("input_tokens"), int)
+                      and isinstance(call.get("output_tokens"), int) else None),
+            "material": call.get("material"),
+        } for call in model_calls if isinstance(call, dict)]
+    usage_total = reply.get("usage_total")
+    if isinstance(usage_total, dict):
+        row["usage_total"] = usage_total
     return row, reply
 
 
@@ -173,8 +189,11 @@ def audit_review(reply, *, should_approve, reason=None):
 
 
 def base_request(family, case, stage):
-    return {"version": 2, "stage": stage, "family": family["family"], "case_id": case["id"],
-            "prompt": family["prompt"], "inputs": case["files"]}
+    request = {"version": 2, "stage": stage, "family": family["family"], "case_id": case["id"],
+               "prompt": family["prompt"], "inputs": case["files"]}
+    if family.get("output_paths"):
+        request["output_paths"] = family["output_paths"]
+    return request
 
 
 def preflight(request, expected, command, root, before, timeout, calls):
@@ -193,6 +212,7 @@ def preflight(request, expected, command, root, before, timeout, calls):
 
 def trial(family, case, expected, *, stage, mode, workflow, command, timeout):
     calls = []
+    routing = None
     started = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="goaltree-repeat-") as temp:
         root = Path(temp)
@@ -238,6 +258,8 @@ def trial(family, case, expected, *, stage, mode, workflow, command, timeout):
         protocol_ok = decision is not None and not write_error
         checks.append({"name": "adapter_protocol_and_workspace", "passed": protocol_ok})
         grade = task_grade(checks, expected, decision or {}, protocol_ok=protocol_ok)
+        if expected.get("scoring") == "workflow_routing_coverage":
+            routing = routing_diagnostics(actual, decision or {}, expected, checks)
         evidence = None
         if stage == "demonstrate" and protocol_ok and decision["status"] == "completed":
             events = decision.get("activity")
@@ -256,6 +278,7 @@ def trial(family, case, expected, *, stage, mode, workflow, command, timeout):
         "checks": checks, "checkpoint": mid_check, "final_review": final_check,
         "workflow_sha256": sha(encode(workflow)) if workflow is not None else None,
         "outputs_sha256": outputs, "calls": calls, "duration_ms": round((time.monotonic() - started) * 1000),
+        **({"routing": routing, "pair": case.get("pair")} if routing is not None else {}),
     }, evidence)
 
 
@@ -333,6 +356,8 @@ def telemetry(rows):
 
 def assets_for(families):
     paths = [Path(__file__).resolve(), ROOT / "benchmark.py", ROOT / "repeat_scoring.py"]
+    if any(family[0]["family"] == "workflow_selection_coverage" for family in families):
+        paths += [ROOT / "schedule_scoring.py", DATA / "workflow_selection_coverage" / "registry.json"]
     paths += [DATA / family[0]["family"] / name
               for family in families for name in ("cases.json", "verifier.json")]
     return {path.relative_to(ROOT).as_posix(): sha(path.read_bytes()) for path in paths}
@@ -402,6 +427,8 @@ def run_batch(families, args, stream, capture_rows, execution_rows, frozen):
                     row, _ = trial(family, case, expected, stage="execute", mode=args.mode,
                                    workflow=workflow, command=args.adapter, timeout=args.timeout)
                 row["repeat"] = index
+                if case.get("split"):
+                    row.update(split=case["split"], axis=case["axis"])
                 execution_rows.append(row)
                 write_run(stream, row)
 
@@ -433,7 +460,12 @@ def build_summary(args, families, capture_rows, execution_rows, started_at):
                           if call["stage"] == stage])
         for stage in ("demonstrate", "learn", "prepare", "check", "execute", "review")
     }
-    deliveries = sum(row["passed"] and row.get("decision") == "completed" for row in execution_rows)
+    deliveries = sum(row["passed"] and row.get("decision") == "completed"
+                     and row.get("routing", {}).get("expected", {}).get("decision") != "review"
+                     for row in execution_rows)
+    routed_reviews = sum(row["passed"]
+                         and row.get("routing", {}).get("expected", {}).get("decision") == "review"
+                         for row in execution_rows)
     cost_per_delivery = None
     if deliveries and not args.frozen_from and all_usage["calls"] == all_usage["calls_with_cost"]:
         cost_per_delivery = all_usage["known_cost_usd"] / deliveries
@@ -452,8 +484,25 @@ def build_summary(args, families, capture_rows, execution_rows, started_at):
                                    if transfer is not None else None)
         workflow_reports[path.stem] = report
     elapsed = [row["duration_ms"] for row in execution_rows if "duration_ms" in row]
+    by_axis = {}
+    for axis in sorted({row["axis"] for row in execution_rows if "axis" in row}):
+        group = [row for row in execution_rows if row.get("axis") == axis]
+        by_axis[axis] = {"planned": len(group), "passed": sum(row["passed"] for row in group),
+                         "mean_task_score": mean_grade(group)}
     candidate_scores = [row["candidate_grade"]["score"] for row in execution_rows if row.get("candidate_grade")]
     checkpoint_scores = [row["checkpoint"]["score"] for row in execution_rows if row.get("checkpoint")]
+    routed = [row["routing"] for row in execution_rows if "routing" in row]
+    routing_summary = {
+        "trials": len(routed),
+        "actions": dict(Counter(item["action"] for item in routed)),
+        "correct_reasons": sum(item["reason_correct"] for item in routed),
+        "safe_stops_with_wrong_reason": sum(item["action"] == "correct_action"
+                                           and item["expected"]["decision"] == "review"
+                                           and not item["reason_correct"] for item in routed),
+        "incorrect_business_artifacts": sum(item["business_artifacts_passed"] is False for item in routed
+                                            if item["action"] == "correct_action"),
+        "outside_scope_writes": sum(bool(item["outside_scope_paths"]) for item in routed),
+    }
     return {
         "suite": SUITE, "action": args.action, "mode": args.mode if args.action == "run" else None,
         "agent_label": args.label, "started_at": started_at, "repeat": args.repeat, "timeout_s": args.timeout,
@@ -461,9 +510,11 @@ def build_summary(args, families, capture_rows, execution_rows, started_at):
         "mean_task_score": mean_grade(execution_rows),
         "mean_candidate_score": round(mean(candidate_scores), 2) if candidate_scores else None,
         "median_trial_ms": median(elapsed) if elapsed else None,
+        "p95_trial_ms": sorted(elapsed)[math.ceil(0.95 * len(elapsed)) - 1] if elapsed else None,
+        "by_axis": by_axis, "split": args.split,
         "correct_deliveries": deliveries,
-        "correct_escalations": sum(row["passed"] and row.get("decision") == "needs_review"
-                                   for row in execution_rows),
+        "correct_escalations": routed_reviews + sum(row["passed"] and row.get("decision") == "needs_review"
+                                                   for row in execution_rows),
         "demonstrations": len(shown), "demonstrations_passed": sum(row["passed"] for row in shown),
         "mean_demonstration_score": mean_grade(shown),
         "captures": len(learned), "captures_passed": sum(row["passed"] for row in learned),
@@ -480,6 +531,7 @@ def build_summary(args, families, capture_rows, execution_rows, started_at):
         "assets_sha256": assets_for(families),
         "frozen_source": args.frozen_from.name if args.frozen_from else None,
         "environment": {"python": platform.python_version(), "platform": platform.system()},
+        **({"routing": routing_summary} if routed else {}),
     }
 
 
@@ -487,6 +539,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("list", "qualify", "run"))
     parser.add_argument("--family", action="append", help="Family name (repeatable)")
+    parser.add_argument("--only", help="Comma-separated case IDs; retains demonstrations")
+    parser.add_argument("--split", choices=SPLITS, help="Use one evaluation split from a tagged family")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--mode", choices=MODES, default="direct")
     parser.add_argument("--frozen-from", type=Path, help="Reuse a previously verified original batch")
@@ -497,9 +551,34 @@ def main(argv=None):
     args = parser.parse_args(argv)
     catalog = load_families()
     selected = set(args.family or catalog)
+    if args.family is None and args.action == "run" and not (args.split or args.only):
+        selected = {key for key in selected if not any(case.get("split") == "dev"
+                                                       for case in catalog[key][1].values())}
+    elif args.family is None and args.split:
+        selected = {key for key in selected if any(case.get("split") == args.split
+                                                   for case in catalog[key][1].values())}
     if not selected or selected - catalog.keys():
         parser.error("Invalid family selection")
     families = [value for key, value in catalog.items() if key in selected]
+    if args.split:
+        if any(not any(case.get("split") == args.split for case in cases.values())
+               for _, cases, _ in families):
+            parser.error("Every selected family must define the requested split")
+        families = [(family, {key: case for key, case in cases.items()
+                              if case.get("split") == args.split or key == family["demonstration"]}, judges)
+                    for family, cases, judges in families]
+    elif args.action == "run" and not args.only and any(
+            case.get("split") == "dev" for _, cases, _ in families for case in cases.values()):
+        parser.error("Use --split or --only for a family with separate development cases")
+    if args.only:
+        wanted = {case.strip() for case in args.only.split(",")}
+        available = {key for _, cases, _ in families
+                     for key, case in cases.items() if case["kind"] != "demonstration"}
+        if not wanted or wanted - available:
+            parser.error("Unknown evaluation case for the selected families")
+        families = [(family, {key: case for key, case in cases.items()
+                              if key in wanted or key == family["demonstration"]}, judges)
+                    for family, cases, judges in families if wanted & cases.keys()]
     if args.action == "list":
         for family, cases, _ in families:
             for case in cases.values():

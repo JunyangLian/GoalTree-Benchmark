@@ -22,7 +22,7 @@ class RepeatBenchmarkTests(unittest.TestCase):
         families = bench.load_families()
         checks = [bench.qualify_case(case, judges[case["id"]])
                   for _, cases, judges in families.values() for case in cases.values()]
-        self.assertEqual(len(checks), 18)
+        self.assertEqual(len(checks), 38)
         self.assertTrue(all(row["passed"] for row in checks))
 
     def test_qualification_cli_produces_summary_without_adapter_calls(self):
@@ -30,7 +30,7 @@ class RepeatBenchmarkTests(unittest.TestCase):
             out = Path(directory) / "qualification"
             self.assertEqual(bench.main(["qualify", "--out", str(out)]), 0)
             summary = bench.load(out / "summary.json")
-        self.assertEqual((summary["passed"], summary["planned"]), (18, 18))
+        self.assertEqual((summary["passed"], summary["planned"]), (38, 38))
         self.assertEqual(summary["total"]["calls"], 0)
 
     def test_frozen_workflows_and_correct_exceptions(self):

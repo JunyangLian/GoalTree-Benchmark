@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "intent_terms": {
+    "staffing": [
+      "shift",
+      "shifts",
+      "shift coverage",
+      "staffing",
+      "staff schedule",
+      "staff roster",
+      "employee coverage",
+      "coverage roster",
+      "rota"
+    ],
+    "equipment": [
+      "equipment",
+      "gear",
+      "loan",
+      "loans",
+      "lending",
+      "borrow",
+      "reservation",
+      "reservations",
+      "kit reservation",
+      "sign-outs"
+    ]
+  },
+  "workflows": {
+    "shift-v1": {
+      "type": "staffing",
+      "policy_key": "staffing",
+      "policy_revision": "R1",
+      "sha256": "7b3fe753fdf3a5e89144a47def03ec4d6400d296eaae9c01472cef3595e98381",
+      "workflow": {
+        "name": "exact-shift-assignments",
+        "steps": [
+          "Bind current roster fields",
+          "Build eligible assignments",
+          "Minimize penalty under hard constraints",
+          "Emit schedule or request review"
+        ],
+        "parameters": [
+          "Shifts",
+          "Availability",
+          "Previous assignments",
+          "Current cost weights"
+        ],
+        "outputs": [
+          "schedule.json"
+        ],
+        "checks": [
+          "Coverage, eligibility, overlap, capacity and proven minimum penalty"
+        ],
+        "escalations": [
+          "No feasible schedule or proof could not be completed"
+        ],
+        "family": "shift_scheduling",
+        "applicability": {
+          "task_types": [
+            "Coverage and preferred assignments under a verified scheduling policy."
+          ]
+        },
+        "executable": {
+          "kind": "shift_schedule",
+          "version": 1,
+          "policy_sha256": "c82fe4bef4762ab7eae554c71aebf7c848c39166ea98c64a97b02f243527dc46",
+          "fields": {
+            "roster": {
+              "shifts": "shifts",
+              "staff": "staff",
+              "previous": "previous",
+              "policy": "policy"
+            },
+            "shift": {
+              "skill": "skill",
+              "start": "start",
+              "end": "end"
+            },
+            "worker": {
+              "skills": "skills",
+              "available": "available",
+              "max_shifts": "max_shifts",
+              "avoid": "avoid"
+            },
+            "policy": {
+              "closed": "closed",
+              "avoid_cost": "avoid_cost",
+              "change_cost": "change_cost"
+            },
+            "output": {
+              "assignments": "assignments",
+              "penalty": "penalty"
+            }
+          }
+        }
+      }
+    },
+    "shift-v2": {
+      "type": "staffing",
+      "policy_key": "staffing",
+      "policy_revision": "R2",
+      "sha256": "7b3fe753fdf3a5e89144a47def03ec4d6400d296eaae9c01472cef3595e98381",
+      "workflow": {
+        "name": "exact-shift-assignments",
+        "steps": [
+          "Bind current roster fields",
+          "Build eligible assignments",
+          "Minimize penalty under hard constraints",
+          "Emit schedule or request review"
+        ],
+        "parameters": [
+          "Shifts",
+          "Availability",
+          "Previous assignments",
+          "Current cost weights"
+        ],
+        "outputs": [
+          "schedule.json"
+        ],
+        "checks": [
+          "Coverage, eligibility, overlap, capacity and proven minimum penalty"
+        ],
+        "escalations": [
+          "No feasible schedule or proof could not be completed"
+        ],
+        "family": "shift_scheduling",
+        "applicability": {
+          "task_types": [
+            "Coverage and preferred assignments under a verified scheduling policy."
+          ]
+        },
+        "executable": {
+          "kind": "shift_schedule",
+          "version": 1,
+          "policy_sha256": "c82fe4bef4762ab7eae554c71aebf7c848c39166ea98c64a97b02f243527dc46",
+          "fields": {
+            "roster": {
+              "shifts": "shifts",
+              "staff": "staff",
+              "previous": "previous",
+              "policy": "policy"
+            },
+            "shift": {
+              "skill": "skill",
+              "start": "start",
+              "end": "end"
+            },
+            "worker": {
+              "skills": "skills",
+              "available": "available",
+              "max_shifts": "max_shifts",
+              "avoid": "avoid"
+            },
+            "policy": {
+              "closed": "closed",
+              "avoid_cost": "avoid_cost",
+              "change_cost": "change_cost"
+            },
+            "output": {
+              "assignments": "assignments",
+              "penalty": "penalty"
+            }
+          }
+        }
+      }
+    },
+    "equipment-v1": {
+      "type": "equipment",
+      "policy_key": "equipment",
+      "policy_revision": "L1",
+      "sha256": "c8014c0122b6eb546ffff30c1b5ce35469d60d9ef7a3f7ffa3120e76c5b75af4",
+      "workflow": {
+        "name": "guarded-equipment-loans",
+        "steps": [
+          "Bind and validate current input files",
+          "Order and decide requests",
+          "Update booking state",
+          "Produce audit and confirmation drafts"
+        ],
+        "parameters": [
+          "Asset catalog",
+          "Booking state",
+          "Current role and priority rules"
+        ],
+        "outputs": [
+          "state.json",
+          "report.json",
+          "outbox.json"
+        ],
+        "checks": [
+          "Replay check",
+          "Scope and authorization",
+          "Non-overlap",
+          "Bundle consistency"
+        ],
+        "escalations": [
+          "Hold invalid or unavailable requests and continue the batch"
+        ],
+        "family": "asset_loans",
+        "applicability": {
+          "task_types": [
+            "Equipment reservations under the verified loan handbook."
+          ]
+        },
+        "executable": {
+          "kind": "asset_loans",
+          "version": 1,
+          "handbook_sha256": "52378afa9de18dd30d7151a72ddb5c5d0d43b5bd708cda1c4bca37f38f488840",
+          "files": {
+            "assets": "assets.json",
+            "handbook": "handbook.txt",
+            "outbox": "outbox.json",
+            "policy": "policy.json",
+            "report": "report.json",
+            "requests": "requests.json",
+            "state": "state.json"
+          }
+        }
+      }
+    }
+  }
+}

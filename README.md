@@ -1,5 +1,7 @@
 # GoalTree Benchmark
 
+[Paired workflow routing](ROUTING_COVERAGE.md) adds 16 evaluation scenarios for intent, review, and scoped delivery.
+
 A reproducible benchmark for agent workflow delivery and GoalTree recovery. It focuses on changing instructions, resuming work after a user edit, preserving earlier deliverables, and meeting file-level output contracts.
 
 ## Repeated work track
