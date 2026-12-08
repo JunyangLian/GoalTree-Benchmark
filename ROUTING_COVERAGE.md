@@ -19,6 +19,13 @@ three development cases, and 16 fixed evaluation scenarios.
 Each pair has a `coverage_<pair>_run` and a `coverage_<pair>_stop` case.
 The inputs and verifier are public. Report scores as fixed scenario results.
 
+### Fixture encoding correction
+
+The original published commit `ae45425` replaced Chinese characters and curved
+quotation marks with question marks in the bilingual and quoted pairs. Use
+the corrected fixtures for those four cases and report their results by case
+version. The other twelve evaluation scenarios use the same request text.
+
 ## Inspect and qualify
 
 From the repository root, use Python 3.10 or later.

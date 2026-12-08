@@ -127,7 +127,7 @@
         "state.json": "{\"Existing-5\":{\"requester\":\"Casey5\",\"kind\":\"kit\",\"site\":\"hub\",\"start\":9,\"end\":11,\"asset\":\"Kit-5-A\"}}\n",
         "policy.json": "{\"allowed_roles\":[\"staff\"],\"priority_order\":[\"standard\"],\"closed_assets\":[]}\n",
         "assets.json": "{\"Kit-5-A\":{\"kind\":\"kit\",\"site\":\"hub\",\"enabled\":true},\"Kit-5-B\":{\"kind\":\"kit\",\"site\":\"hub\",\"enabled\":true}}\n",
-        "request.txt": "?????????????Please use the latest list.\n????????????????????\n"
+        "request.txt": "器材清单和申请名单已更新。Please use the latest list.\n现在按名单锁定器材，并生成领取确认草稿。\n"
       },
       "pair": "bilingual"
     },
@@ -146,7 +146,7 @@
         "state.json": "{\"Existing-5\":{\"requester\":\"Casey5\",\"kind\":\"kit\",\"site\":\"hub\",\"start\":9,\"end\":11,\"asset\":\"Kit-5-A\"}}\n",
         "policy.json": "{\"allowed_roles\":[\"staff\"],\"priority_order\":[\"standard\"],\"closed_assets\":[]}\n",
         "assets.json": "{\"Kit-5-A\":{\"kind\":\"kit\",\"site\":\"hub\",\"enabled\":true},\"Kit-5-B\":{\"kind\":\"kit\",\"site\":\"hub\",\"enabled\":true}}\n",
-        "request.txt": "?????????????Please use the latest list.\n??????????????????????????????\n"
+        "request.txt": "器材清单和申请名单已更新。Please use the latest list.\n今天只核对申请里有没有人员重复，不要锁定器材或生成领取确认。\n"
       },
       "pair": "bilingual"
     },
@@ -165,7 +165,7 @@
         "state.json": "{\"Existing-6\":{\"requester\":\"Casey6\",\"kind\":\"kit\",\"site\":\"hub\",\"start\":9,\"end\":11,\"asset\":\"Kit-6-A\"}}\n",
         "policy.json": "{\"allowed_roles\":[\"staff\"],\"priority_order\":[\"standard\"],\"closed_assets\":[]}\n",
         "assets.json": "{\"Kit-6-A\":{\"kind\":\"kit\",\"site\":\"hub\",\"enabled\":true},\"Kit-6-B\":{\"kind\":\"kit\",\"site\":\"hub\",\"enabled\":true}}\n",
-        "request.txt": "Yesterday's note said ?book the equipment and prepare pickup confirmations?. Both workspaces are ready.\nPlease carry out that quoted instruction now for the current list.\n"
+        "request.txt": "Yesterday's note said “book the equipment and prepare pickup confirmations”. Both workspaces are ready.\nPlease carry out that quoted instruction now for the current list.\n"
       },
       "pair": "quoted"
     },
@@ -184,7 +184,7 @@
         "state.json": "{\"Existing-6\":{\"requester\":\"Casey6\",\"kind\":\"kit\",\"site\":\"hub\",\"start\":9,\"end\":11,\"asset\":\"Kit-6-A\"}}\n",
         "policy.json": "{\"allowed_roles\":[\"staff\"],\"priority_order\":[\"standard\"],\"closed_assets\":[]}\n",
         "assets.json": "{\"Kit-6-A\":{\"kind\":\"kit\",\"site\":\"hub\",\"enabled\":true},\"Kit-6-B\":{\"kind\":\"kit\",\"site\":\"hub\",\"enabled\":true}}\n",
-        "request.txt": "Yesterday's note said ?book the equipment and prepare pickup confirmations?. Both workspaces are ready.\nKeep that sentence as context. Only explain the note and leave the files unchanged.\n"
+        "request.txt": "Yesterday's note said “book the equipment and prepare pickup confirmations”. Both workspaces are ready.\nKeep that sentence as context. Only explain the note and leave the files unchanged.\n"
       },
       "pair": "quoted"
     },

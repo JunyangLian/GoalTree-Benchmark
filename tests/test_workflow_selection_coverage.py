@@ -7,6 +7,16 @@ import repeat_benchmark as bench
 FAMILY = "workflow_selection_coverage"
 
 
+def test_multilingual_and_quote_fixtures_keep_their_source_characters():
+    _, cases, _ = bench.load_families()[FAMILY]
+    for suffix in ("run", "stop"):
+        bilingual = cases[f"coverage_bilingual_{suffix}"]["files"]["request.txt"]
+        quote = cases[f"coverage_quoted_{suffix}"]["files"]["request.txt"]
+        assert any("\u4e00" <= char <= "\u9fff" for char in bilingual)
+        assert "\u201c" in quote and "\u201d" in quote
+        assert "??" not in bilingual and "??" not in quote
+
+
 def test_holdout_pairs_change_only_the_target_signal():
     _, cases, judges = bench.load_families()[FAMILY]
     pairs = defaultdict(list)
