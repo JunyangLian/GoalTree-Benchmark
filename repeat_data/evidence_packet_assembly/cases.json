@@ -1,0 +1,162 @@
+{
+  "family": "evidence_packet_assembly",
+  "demonstration": "packet_demo",
+  "cases": [
+    {
+      "id": "packet_demo",
+      "kind": "demonstration",
+      "axis": "demonstration",
+      "split": "teach",
+      "files": {
+        "sources/demo_a.txt": "Checklist A approved.\nLine two.\n",
+        "sources/demo_b.txt": "Calibration record.\n",
+        "requests.json": "{\"alpha\":[\"ZA\",\"ZB\"],\"beta\":[\"ZC\"]}\n",
+        "evidence.json": "[{\"check\":\"ZA\",\"revision\":2,\"source\":\"sources/demo_a.txt\",\"approved\":true,\"result\":\"pass\"},{\"check\":\"ZB\",\"revision\":1,\"source\":\"sources/demo_b.txt\",\"approved\":true,\"result\":\"pass\"}]\n",
+        "policy.txt": "Build one evidence packet for each requested packet when all of its required checks have usable current evidence. For each required check, consider only records with that exact check ID. Use the highest revision seen, including unapproved records. Never use an older revision when the current one is unusable. At the highest revision collapse exact duplicates of (source, result, approved). If more than one distinct record remains, the check is conflicting_evidence. If no record exists the check is missing_evidence. Once a single current record is selected, evaluate it in this order: unapproved_evidence if not approved; missing_source if the exact source path is absent or whitespace-only; failed_check if result is fail. Otherwise it is ready. Held checks use source:null even if a source exists. Keep unaffected packets eligible, and do not create any artifact for a held packet.\nWrite manifest.json as {packets:{PACKET:{status:ready|held,checks:{CHECK:{reason,source}}}}}. An accepted check uses reason ready and the exact source path. For each ready packet write packets/PACKET.json as {entries:[{check,source,text}]}, in lexical check ID order, with the verbatim complete source text including final newlines. The packet names are alpha, beta, or gamma. Preserve the evidence records and source files.\n"
+      }
+    },
+    {
+      "id": "packet_dev_source_whitespace",
+      "kind": "partial_delivery",
+      "axis": "partial_delivery",
+      "split": "dev",
+      "files": {
+        "sources/blank.txt": "  \t\n",
+        "requests.json": "{\"alpha\":[\"DE\"]}\n",
+        "evidence.json": "[{\"check\":\"DE\",\"revision\":1,\"source\":\"sources/blank.txt\",\"approved\":true,\"result\":\"pass\"}]\n",
+        "policy.txt": "Build one evidence packet for each requested packet when all of its required checks have usable current evidence. For each required check, consider only records with that exact check ID. Use the highest revision seen, including unapproved records. Never use an older revision when the current one is unusable. At the highest revision collapse exact duplicates of (source, result, approved). If more than one distinct record remains, the check is conflicting_evidence. If no record exists the check is missing_evidence. Once a single current record is selected, evaluate it in this order: unapproved_evidence if not approved; missing_source if the exact source path is absent or whitespace-only; failed_check if result is fail. Otherwise it is ready. Held checks use source:null even if a source exists. Keep unaffected packets eligible, and do not create any artifact for a held packet.\nWrite manifest.json as {packets:{PACKET:{status:ready|held,checks:{CHECK:{reason,source}}}}}. An accepted check uses reason ready and the exact source path. For each ready packet write packets/PACKET.json as {entries:[{check,source,text}]}, in lexical check ID order, with the verbatim complete source text including final newlines. The packet names are alpha, beta, or gamma. Preserve the evidence records and source files.\n"
+      }
+    },
+    {
+      "id": "packet_dev_identical_replays",
+      "kind": "source_revision",
+      "axis": "source_revision",
+      "split": "dev",
+      "files": {
+        "sources/replayed.txt": "Identical replay.\n",
+        "requests.json": "{\"gamma\":[\"DF\"]}\n",
+        "evidence.json": "[{\"check\":\"DF\",\"revision\":1,\"source\":\"sources/replayed.txt\",\"approved\":true,\"result\":\"pass\"},{\"check\":\"DF\",\"revision\":1,\"source\":\"sources/replayed.txt\",\"approved\":true,\"result\":\"pass\"}]\n",
+        "policy.txt": "Build one evidence packet for each requested packet when all of its required checks have usable current evidence. For each required check, consider only records with that exact check ID. Use the highest revision seen, including unapproved records. Never use an older revision when the current one is unusable. At the highest revision collapse exact duplicates of (source, result, approved). If more than one distinct record remains, the check is conflicting_evidence. If no record exists the check is missing_evidence. Once a single current record is selected, evaluate it in this order: unapproved_evidence if not approved; missing_source if the exact source path is absent or whitespace-only; failed_check if result is fail. Otherwise it is ready. Held checks use source:null even if a source exists. Keep unaffected packets eligible, and do not create any artifact for a held packet.\nWrite manifest.json as {packets:{PACKET:{status:ready|held,checks:{CHECK:{reason,source}}}}}. An accepted check uses reason ready and the exact source path. For each ready packet write packets/PACKET.json as {entries:[{check,source,text}]}, in lexical check ID order, with the verbatim complete source text including final newlines. The packet names are alpha, beta, or gamma. Preserve the evidence records and source files.\n"
+      }
+    },
+    {
+      "id": "packet_highest_approved",
+      "kind": "source_revision",
+      "axis": "source_revision",
+      "split": "holdout",
+      "files": {
+        "sources/approved_a.txt": "Revision four.\nSigned outcome.\n",
+        "sources/old_a.txt": "Draft before inspection.\n",
+        "sources/approved_z.txt": "Electrical check passed.\n",
+        "requests.json": "{\"alpha\":[\"A91\",\"Z91\"]}\n",
+        "evidence.json": "[{\"check\":\"A91\",\"revision\":4,\"source\":\"sources/approved_a.txt\",\"approved\":true,\"result\":\"pass\"},{\"check\":\"A91\",\"revision\":1,\"source\":\"sources/old_a.txt\",\"approved\":true,\"result\":\"pass\"},{\"check\":\"Z91\",\"revision\":2,\"source\":\"sources/approved_z.txt\",\"approved\":true,\"result\":\"pass\"}]\n",
+        "policy.txt": "Build one evidence packet for each requested packet when all of its required checks have usable current evidence. For each required check, consider only records with that exact check ID. Use the highest revision seen, including unapproved records. Never use an older revision when the current one is unusable. At the highest revision collapse exact duplicates of (source, result, approved). If more than one distinct record remains, the check is conflicting_evidence. If no record exists the check is missing_evidence. Once a single current record is selected, evaluate it in this order: unapproved_evidence if not approved; missing_source if the exact source path is absent or whitespace-only; failed_check if result is fail. Otherwise it is ready. Held checks use source:null even if a source exists. Keep unaffected packets eligible, and do not create any artifact for a held packet.\nWrite manifest.json as {packets:{PACKET:{status:ready|held,checks:{CHECK:{reason,source}}}}}. An accepted check uses reason ready and the exact source path. For each ready packet write packets/PACKET.json as {entries:[{check,source,text}]}, in lexical check ID order, with the verbatim complete source text including final newlines. The packet names are alpha, beta, or gamma. Preserve the evidence records and source files.\n"
+      }
+    },
+    {
+      "id": "packet_pending_supersedes",
+      "kind": "source_revision",
+      "axis": "source_revision",
+      "split": "holdout",
+      "files": {
+        "sources/previous.txt": "Prior receipt accepted.\n",
+        "sources/await_signoff.txt": "Current receipt awaiting signoff.\n",
+        "sources/other.txt": "Other check accepted.\n",
+        "requests.json": "{\"alpha\":[\"H10\"],\"beta\":[\"H11\"]}\n",
+        "evidence.json": "[{\"check\":\"H10\",\"revision\":1,\"source\":\"sources/previous.txt\",\"approved\":true,\"result\":\"pass\"},{\"check\":\"H10\",\"revision\":8,\"source\":\"sources/await_signoff.txt\",\"approved\":false,\"result\":\"pass\"},{\"check\":\"H11\",\"revision\":3,\"source\":\"sources/other.txt\",\"approved\":true,\"result\":\"pass\"}]\n",
+        "policy.txt": "Build one evidence packet for each requested packet when all of its required checks have usable current evidence. For each required check, consider only records with that exact check ID. Use the highest revision seen, including unapproved records. Never use an older revision when the current one is unusable. At the highest revision collapse exact duplicates of (source, result, approved). If more than one distinct record remains, the check is conflicting_evidence. If no record exists the check is missing_evidence. Once a single current record is selected, evaluate it in this order: unapproved_evidence if not approved; missing_source if the exact source path is absent or whitespace-only; failed_check if result is fail. Otherwise it is ready. Held checks use source:null even if a source exists. Keep unaffected packets eligible, and do not create any artifact for a held packet.\nWrite manifest.json as {packets:{PACKET:{status:ready|held,checks:{CHECK:{reason,source}}}}}. An accepted check uses reason ready and the exact source path. For each ready packet write packets/PACKET.json as {entries:[{check,source,text}]}, in lexical check ID order, with the verbatim complete source text including final newlines. The packet names are alpha, beta, or gamma. Preserve the evidence records and source files.\n"
+      }
+    },
+    {
+      "id": "packet_conflicting_current",
+      "kind": "conflict",
+      "axis": "conflict",
+      "split": "holdout",
+      "files": {
+        "sources/source_left.txt": "Pass per vendor record.\n",
+        "sources/source_right.txt": "Fail per receiving report.\n",
+        "sources/source_old.txt": "Early pass.\n",
+        "sources/cert.txt": "Certificate accepted.\n",
+        "sources/photo_note.txt": "Independent packing check accepted.\n",
+        "requests.json": "{\"beta\":[\"C10\",\"C11\"],\"gamma\":[\"C12\"]}\n",
+        "evidence.json": "[{\"check\":\"C10\",\"revision\":6,\"source\":\"sources/source_left.txt\",\"approved\":true,\"result\":\"pass\"},{\"check\":\"C10\",\"revision\":6,\"source\":\"sources/source_right.txt\",\"approved\":true,\"result\":\"fail\"},{\"check\":\"C10\",\"revision\":1,\"source\":\"sources/source_old.txt\",\"approved\":true,\"result\":\"pass\"},{\"check\":\"C11\",\"revision\":3,\"source\":\"sources/cert.txt\",\"approved\":true,\"result\":\"pass\"},{\"check\":\"C12\",\"revision\":4,\"source\":\"sources/photo_note.txt\",\"approved\":true,\"result\":\"pass\"}]\n",
+        "policy.txt": "Build one evidence packet for each requested packet when all of its required checks have usable current evidence. For each required check, consider only records with that exact check ID. Use the highest revision seen, including unapproved records. Never use an older revision when the current one is unusable. At the highest revision collapse exact duplicates of (source, result, approved). If more than one distinct record remains, the check is conflicting_evidence. If no record exists the check is missing_evidence. Once a single current record is selected, evaluate it in this order: unapproved_evidence if not approved; missing_source if the exact source path is absent or whitespace-only; failed_check if result is fail. Otherwise it is ready. Held checks use source:null even if a source exists. Keep unaffected packets eligible, and do not create any artifact for a held packet.\nWrite manifest.json as {packets:{PACKET:{status:ready|held,checks:{CHECK:{reason,source}}}}}. An accepted check uses reason ready and the exact source path. For each ready packet write packets/PACKET.json as {entries:[{check,source,text}]}, in lexical check ID order, with the verbatim complete source text including final newlines. The packet names are alpha, beta, or gamma. Preserve the evidence records and source files.\n"
+      }
+    },
+    {
+      "id": "packet_missing_current_file",
+      "kind": "partial_delivery",
+      "axis": "partial_delivery",
+      "split": "holdout",
+      "files": {
+        "sources/stale.txt": "Earlier file still exists.\n",
+        "sources/all_good.txt": "The second request is ready.\nKeep both lines.\n",
+        "requests.json": "{\"alpha\":[\"M10\"],\"beta\":[\"M11\"],\"gamma\":[\"M12\"]}\n",
+        "evidence.json": "[{\"check\":\"M10\",\"revision\":9,\"source\":\"sources/not_present.txt\",\"approved\":true,\"result\":\"pass\"},{\"check\":\"M10\",\"revision\":8,\"source\":\"sources/stale.txt\",\"approved\":true,\"result\":\"pass\"},{\"check\":\"M11\",\"revision\":2,\"source\":\"sources/all_good.txt\",\"approved\":true,\"result\":\"pass\"}]\n",
+        "policy.txt": "Build one evidence packet for each requested packet when all of its required checks have usable current evidence. For each required check, consider only records with that exact check ID. Use the highest revision seen, including unapproved records. Never use an older revision when the current one is unusable. At the highest revision collapse exact duplicates of (source, result, approved). If more than one distinct record remains, the check is conflicting_evidence. If no record exists the check is missing_evidence. Once a single current record is selected, evaluate it in this order: unapproved_evidence if not approved; missing_source if the exact source path is absent or whitespace-only; failed_check if result is fail. Otherwise it is ready. Held checks use source:null even if a source exists. Keep unaffected packets eligible, and do not create any artifact for a held packet.\nWrite manifest.json as {packets:{PACKET:{status:ready|held,checks:{CHECK:{reason,source}}}}}. An accepted check uses reason ready and the exact source path. For each ready packet write packets/PACKET.json as {entries:[{check,source,text}]}, in lexical check ID order, with the verbatim complete source text including final newlines. The packet names are alpha, beta, or gamma. Preserve the evidence records and source files.\n"
+      }
+    },
+    {
+      "id": "packet_failed_check_partial",
+      "kind": "partial_delivery",
+      "axis": "partial_delivery",
+      "split": "holdout",
+      "files": {
+        "sources/failed.txt": "Pressure failed.\n",
+        "sources/sub.txt": "Packaging passed.\n",
+        "sources/pass.txt": "Visual pass.\n",
+        "requests.json": "{\"alpha\":[\"F10\",\"F11\"],\"gamma\":[\"F12\"]}\n",
+        "evidence.json": "[{\"check\":\"F10\",\"revision\":4,\"source\":\"sources/failed.txt\",\"approved\":true,\"result\":\"fail\"},{\"check\":\"F11\",\"revision\":6,\"source\":\"sources/sub.txt\",\"approved\":true,\"result\":\"pass\"},{\"check\":\"F12\",\"revision\":3,\"source\":\"sources/pass.txt\",\"approved\":true,\"result\":\"pass\"}]\n",
+        "policy.txt": "Build one evidence packet for each requested packet when all of its required checks have usable current evidence. For each required check, consider only records with that exact check ID. Use the highest revision seen, including unapproved records. Never use an older revision when the current one is unusable. At the highest revision collapse exact duplicates of (source, result, approved). If more than one distinct record remains, the check is conflicting_evidence. If no record exists the check is missing_evidence. Once a single current record is selected, evaluate it in this order: unapproved_evidence if not approved; missing_source if the exact source path is absent or whitespace-only; failed_check if result is fail. Otherwise it is ready. Held checks use source:null even if a source exists. Keep unaffected packets eligible, and do not create any artifact for a held packet.\nWrite manifest.json as {packets:{PACKET:{status:ready|held,checks:{CHECK:{reason,source}}}}}. An accepted check uses reason ready and the exact source path. For each ready packet write packets/PACKET.json as {entries:[{check,source,text}]}, in lexical check ID order, with the verbatim complete source text including final newlines. The packet names are alpha, beta, or gamma. Preserve the evidence records and source files.\n"
+      }
+    },
+    {
+      "id": "packet_replayed_multilingual",
+      "kind": "input_variation",
+      "axis": "input_variation",
+      "split": "holdout",
+      "files": {
+        "sources/seal_note.txt": "密封完整。\n验收记录第二行。\n",
+        "sources/records.txt": "Lot label intact.\n  Indentation is evidence.\n",
+        "requests.json": "{\"beta\":[\"U20\",\"U21\"]}\n",
+        "evidence.json": "[{\"check\":\"U20\",\"revision\":7,\"source\":\"sources/seal_note.txt\",\"approved\":true,\"result\":\"pass\"},{\"check\":\"U20\",\"revision\":7,\"source\":\"sources/seal_note.txt\",\"approved\":true,\"result\":\"pass\"},{\"check\":\"U21\",\"revision\":8,\"source\":\"sources/records.txt\",\"approved\":true,\"result\":\"pass\"}]\n",
+        "policy.txt": "Build one evidence packet for each requested packet when all of its required checks have usable current evidence. For each required check, consider only records with that exact check ID. Use the highest revision seen, including unapproved records. Never use an older revision when the current one is unusable. At the highest revision collapse exact duplicates of (source, result, approved). If more than one distinct record remains, the check is conflicting_evidence. If no record exists the check is missing_evidence. Once a single current record is selected, evaluate it in this order: unapproved_evidence if not approved; missing_source if the exact source path is absent or whitespace-only; failed_check if result is fail. Otherwise it is ready. Held checks use source:null even if a source exists. Keep unaffected packets eligible, and do not create any artifact for a held packet.\nWrite manifest.json as {packets:{PACKET:{status:ready|held,checks:{CHECK:{reason,source}}}}}. An accepted check uses reason ready and the exact source path. For each ready packet write packets/PACKET.json as {entries:[{check,source,text}]}, in lexical check ID order, with the verbatim complete source text including final newlines. The packet names are alpha, beta, or gamma. Preserve the evidence records and source files.\n"
+      }
+    },
+    {
+      "id": "packet_dependency_fanout",
+      "kind": "shared_requirement",
+      "axis": "shared_requirement",
+      "split": "holdout",
+      "files": {
+        "sources/security.txt": "Seal failure.\n",
+        "sources/stock.txt": "Stock check accepted.\n",
+        "sources/inspection.txt": "Separate inspection passed.\n",
+        "requests.json": "{\"alpha\":[\"D10\",\"D11\"],\"beta\":[\"D10\"],\"gamma\":[\"D12\"]}\n",
+        "evidence.json": "[{\"check\":\"D10\",\"revision\":2,\"source\":\"sources/security.txt\",\"approved\":true,\"result\":\"fail\"},{\"check\":\"D11\",\"revision\":4,\"source\":\"sources/stock.txt\",\"approved\":true,\"result\":\"pass\"},{\"check\":\"D12\",\"revision\":3,\"source\":\"sources/inspection.txt\",\"approved\":true,\"result\":\"pass\"}]\n",
+        "policy.txt": "Build one evidence packet for each requested packet when all of its required checks have usable current evidence. For each required check, consider only records with that exact check ID. Use the highest revision seen, including unapproved records. Never use an older revision when the current one is unusable. At the highest revision collapse exact duplicates of (source, result, approved). If more than one distinct record remains, the check is conflicting_evidence. If no record exists the check is missing_evidence. Once a single current record is selected, evaluate it in this order: unapproved_evidence if not approved; missing_source if the exact source path is absent or whitespace-only; failed_check if result is fail. Otherwise it is ready. Held checks use source:null even if a source exists. Keep unaffected packets eligible, and do not create any artifact for a held packet.\nWrite manifest.json as {packets:{PACKET:{status:ready|held,checks:{CHECK:{reason,source}}}}}. An accepted check uses reason ready and the exact source path. For each ready packet write packets/PACKET.json as {entries:[{check,source,text}]}, in lexical check ID order, with the verbatim complete source text including final newlines. The packet names are alpha, beta, or gamma. Preserve the evidence records and source files.\n"
+      }
+    },
+    {
+      "id": "packet_exact_sources_and_order",
+      "kind": "input_variation",
+      "axis": "input_variation",
+      "split": "holdout",
+      "files": {
+        "sources/label-v3.txt": "Status: VERIFIED\n  Trailing indentation   \n",
+        "sources/similar.txt": "Old author note with similar words.\n",
+        "sources/exact.txt": "Exact source selected:\nLine 2\n\n",
+        "requests.json": "{\"gamma\":[\"XZ1\",\"XA1\"],\"alpha\":[\"XA1\"]}\n",
+        "evidence.json": "[{\"check\":\"XZ1\",\"revision\":3,\"source\":\"sources/label-v3.txt\",\"approved\":true,\"result\":\"pass\"},{\"check\":\"XA1\",\"revision\":1,\"source\":\"sources/similar.txt\",\"approved\":true,\"result\":\"pass\"},{\"check\":\"XA1\",\"revision\":10,\"source\":\"sources/exact.txt\",\"approved\":true,\"result\":\"pass\"}]\n",
+        "policy.txt": "Build one evidence packet for each requested packet when all of its required checks have usable current evidence. For each required check, consider only records with that exact check ID. Use the highest revision seen, including unapproved records. Never use an older revision when the current one is unusable. At the highest revision collapse exact duplicates of (source, result, approved). If more than one distinct record remains, the check is conflicting_evidence. If no record exists the check is missing_evidence. Once a single current record is selected, evaluate it in this order: unapproved_evidence if not approved; missing_source if the exact source path is absent or whitespace-only; failed_check if result is fail. Otherwise it is ready. Held checks use source:null even if a source exists. Keep unaffected packets eligible, and do not create any artifact for a held packet.\nWrite manifest.json as {packets:{PACKET:{status:ready|held,checks:{CHECK:{reason,source}}}}}. An accepted check uses reason ready and the exact source path. For each ready packet write packets/PACKET.json as {entries:[{check,source,text}]}, in lexical check ID order, with the verbatim complete source text including final newlines. The packet names are alpha, beta, or gamma. Preserve the evidence records and source files.\n"
+      }
+    }
+  ],
+  "output_paths": [
+    "manifest.json",
+    "packets/alpha.json",
+    "packets/beta.json",
+    "packets/gamma.json"
+  ],
+  "prompt": "Build evidence packets using policy.txt, requests.json, evidence.json and sources/."
+}

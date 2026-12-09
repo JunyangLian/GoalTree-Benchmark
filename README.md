@@ -4,9 +4,33 @@
 
 A reproducible benchmark for agent workflow delivery and GoalTree recovery. It focuses on changing instructions, resuming work after a user edit, preserving earlier deliverables, and meeting file-level output contracts.
 
+## 作品集入口
+
+| 入口 | 需要 API | 命令 / 说明 |
+| --- | --- | --- |
+| 题库与评分器验收 | 否 | `python repeat_benchmark.py qualify --family retail_after_sales --out results/retail-final-acceptance/qualify`，17/17 |
+| 售后定向测试 | 否 | `python -m pytest tests/test_retail_after_sales.py -q`，5 passed |
+| Workbench 回放（材料归档部分批准/续跑） | 否 | [GoalTree README 的一键演示](https://github.com/JunyangLian/GoalTree#一键演示无需-api-key)，5/5 重放 + 16/16 浏览器断言 |
+| 真实模型售后实验 | 是 | [修复后 D 报告](docs/evidence/retail-after-sales-repair.md)；同一 12 题、同一流程哈希 |
+| 真实模型混合归档实验 | 是 | [material_archive A/B/C/D 报告](https://github.com/JunyangLian/GoalTree/blob/main/benchmarks/material_archive_v03/REPORT.md) |
+| 发布范围与 Git 状态 | — | [RELEASE_SCOPE.md](RELEASE_SCOPE.md) |
+
+## 售后审核主结果
+
+UCI Online Retail II 真实订单行 + 合成留言与版本化政策；12 个固定场景，18 个逐项条目。
+
+| 组 | 严格通过 | 逐项正确 | Qwen 独立条目 | DeepSeek 升级 | 执行 Token |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 原 D：Qwen 抽取 + 升级 | 12/12 | 18/18 | 0/18 | 12 | 8,718 |
+| 修复后 D：Qwen 抽取 + 程序判定 | **12/12** | **18/18** | **18/18** | **0** | **3,561（−59.2%）** |
+
+比较对象为同一 12 题、同一冻结哈希 `9936569b…`、同一模型 ID 的原 D 批次。Token 为已上报 usage 总和。Qwen 使用 SiliconFlow 免费额度并受限流影响；修复后 D 的 P50 为 50.5 秒，该耗时只代表本次免费额度下的端到端体验。逐题记录、冻结流程和复跑命令见 [修复报告](docs/evidence/retail-after-sales-repair.md)，原始逐题摘要见 [verified-comparison.json](docs/evidence/retail-after-sales-repair-verified-comparison.json)。
+
 ## Repeated work track
 
 Evaluate whether a workflow learned from one verified demonstration transfers to new inputs. The track starts with information extraction, file archiving and list reconciliation, including cases that should be escalated for review. It provides direct, workflow reuse and reviewer-assisted runs, plus offline controls and a Chat Completions adapter.
+
+The v0.4 track includes shift scheduling, ticket state updates, equipment loans and workflow selection, with separate teaching, development and holdout cases. See [Workflow transfer evaluation](WORKFLOW_TRANSFER.md).
 
 Run `python repeat_benchmark.py qualify --out results/repeat-qualification` for a no-API verifier check. See [Repeated-work benchmark](REPEATABILITY.md) for the comparison protocol and adapter commands.
 

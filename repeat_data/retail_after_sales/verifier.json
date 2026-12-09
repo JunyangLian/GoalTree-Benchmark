@@ -1,0 +1,1100 @@
+{
+  "retail_teach_refund": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#22513": {
+        "order_id": "554495",
+        "line_no": 1,
+        "sku": "22513",
+        "decision": "refund",
+        "quantity": 1,
+        "refund_pence": 375,
+        "policy_version": "v1",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:554495:1",
+          "policy.json:v1"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#22513": {
+              "order_id": "554495",
+              "line_no": 1,
+              "sku": "22513",
+              "decision": "refund",
+              "quantity": 1,
+              "refund_pence": 375,
+              "policy_version": "v1",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:554495:1",
+                "policy.json:v1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  },
+  "retail_teach_exchange": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#21340": {
+        "order_id": "550610",
+        "line_no": 1,
+        "sku": "21340",
+        "decision": "exchange",
+        "quantity": 9,
+        "refund_pence": 0,
+        "policy_version": "v1",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:550610:1",
+          "policy.json:v1"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#21340": {
+              "order_id": "550610",
+              "line_no": 1,
+              "sku": "21340",
+              "decision": "exchange",
+              "quantity": 9,
+              "refund_pence": 0,
+              "policy_version": "v1",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:550610:1",
+                "policy.json:v1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  },
+  "retail_dev_paraphrase": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#23307": {
+        "order_id": "561055",
+        "line_no": 1,
+        "sku": "23307",
+        "decision": "refund",
+        "quantity": 480,
+        "refund_pence": 20160,
+        "policy_version": "v1",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:561055:1",
+          "policy.json:v1"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#23307": {
+              "order_id": "561055",
+              "line_no": 1,
+              "sku": "23307",
+              "decision": "refund",
+              "quantity": 480,
+              "refund_pence": 20160,
+              "policy_version": "v1",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:561055:1",
+                "policy.json:v1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  },
+  "retail_dev_similar": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#85123A": {
+        "order_id": "560597",
+        "line_no": 1,
+        "sku": "85123A",
+        "decision": "refund",
+        "quantity": 96,
+        "refund_pence": 24480,
+        "policy_version": "v1",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:560597:1",
+          "policy.json:v1"
+        ]
+      },
+      "M1#21733": {
+        "order_id": "560597",
+        "line_no": 2,
+        "sku": "21733",
+        "decision": "exchange",
+        "quantity": 32,
+        "refund_pence": 0,
+        "policy_version": "v1",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:560597:2",
+          "policy.json:v1"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#85123A": {
+              "order_id": "560597",
+              "line_no": 1,
+              "sku": "85123A",
+              "decision": "refund",
+              "quantity": 96,
+              "refund_pence": 24480,
+              "policy_version": "v1",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:560597:1",
+                "policy.json:v1"
+              ]
+            },
+            "M1#21733": {
+              "order_id": "560597",
+              "line_no": 2,
+              "sku": "21733",
+              "decision": "exchange",
+              "quantity": 32,
+              "refund_pence": 0,
+              "policy_version": "v1",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:560597:2",
+                "policy.json:v1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  },
+  "retail_dev_cancel": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#85014A": {
+        "order_id": "558870",
+        "line_no": 1,
+        "sku": "85014A",
+        "decision": "refund",
+        "quantity": 48,
+        "refund_pence": 23760,
+        "policy_version": "v1",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:558870:1",
+          "policy.json:v1"
+        ]
+      },
+      "M1#15056BL": {
+        "order_id": "558870",
+        "line_no": 3,
+        "sku": "15056BL",
+        "decision": "reject",
+        "quantity": 120,
+        "refund_pence": 0,
+        "policy_version": "v1",
+        "reason": "already_cancelled",
+        "evidence": [
+          "cancellations.json:C561810",
+          "messages.json:M1",
+          "orders.json:558870:3",
+          "policy.json:v1"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#85014A": {
+              "order_id": "558870",
+              "line_no": 1,
+              "sku": "85014A",
+              "decision": "refund",
+              "quantity": 48,
+              "refund_pence": 23760,
+              "policy_version": "v1",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:558870:1",
+                "policy.json:v1"
+              ]
+            },
+            "M1#15056BL": {
+              "order_id": "558870",
+              "line_no": 3,
+              "sku": "15056BL",
+              "decision": "reject",
+              "quantity": 120,
+              "refund_pence": 0,
+              "policy_version": "v1",
+              "reason": "already_cancelled",
+              "evidence": [
+                "cancellations.json:C561810",
+                "messages.json:M1",
+                "orders.json:558870:3",
+                "policy.json:v1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  },
+  "retail_refund_paraphrase": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#20668": {
+        "order_id": "569235",
+        "line_no": 1,
+        "sku": "20668",
+        "decision": "refund",
+        "quantity": 48,
+        "refund_pence": 576,
+        "policy_version": "v1",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:569235:1",
+          "policy.json:v1"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#20668": {
+              "order_id": "569235",
+              "line_no": 1,
+              "sku": "20668",
+              "decision": "refund",
+              "quantity": 48,
+              "refund_pence": 576,
+              "policy_version": "v1",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:569235:1",
+                "policy.json:v1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  },
+  "retail_exchange_paraphrase": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#23084": {
+        "order_id": "575332",
+        "line_no": 1,
+        "sku": "23084",
+        "decision": "exchange",
+        "quantity": 48,
+        "refund_pence": 0,
+        "policy_version": "v2",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:575332:1",
+          "policy.json:v2"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#23084": {
+              "order_id": "575332",
+              "line_no": 1,
+              "sku": "23084",
+              "decision": "exchange",
+              "quantity": 48,
+              "refund_pence": 0,
+              "policy_version": "v2",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:575332:1",
+                "policy.json:v2"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  },
+  "retail_similar_products": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#21238": {
+        "order_id": "577840",
+        "line_no": 1,
+        "sku": "21238",
+        "decision": "refund",
+        "quantity": 16,
+        "refund_pence": 1360,
+        "policy_version": "v2",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:577840:1",
+          "policy.json:v2"
+        ]
+      },
+      "M1#21242": {
+        "order_id": "577840",
+        "line_no": 2,
+        "sku": "21242",
+        "decision": "exchange",
+        "quantity": 16,
+        "refund_pence": 0,
+        "policy_version": "v2",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:577840:2",
+          "policy.json:v2"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#21238": {
+              "order_id": "577840",
+              "line_no": 1,
+              "sku": "21238",
+              "decision": "refund",
+              "quantity": 16,
+              "refund_pence": 1360,
+              "policy_version": "v2",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:577840:1",
+                "policy.json:v2"
+              ]
+            },
+            "M1#21242": {
+              "order_id": "577840",
+              "line_no": 2,
+              "sku": "21242",
+              "decision": "exchange",
+              "quantity": 16,
+              "refund_pence": 0,
+              "policy_version": "v2",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:577840:2",
+                "policy.json:v2"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  },
+  "retail_mixed_basket": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#20996": {
+        "order_id": "572852",
+        "line_no": 1,
+        "sku": "20996",
+        "decision": "refund",
+        "quantity": 48,
+        "refund_pence": 912,
+        "policy_version": "v1",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:572852:1",
+          "policy.json:v1"
+        ]
+      },
+      "M1#22065": {
+        "order_id": "572852",
+        "line_no": 2,
+        "sku": "22065",
+        "decision": "exchange",
+        "quantity": 96,
+        "refund_pence": 0,
+        "policy_version": "v1",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:572852:2",
+          "policy.json:v1"
+        ]
+      },
+      "M1#72817": {
+        "order_id": "572852",
+        "line_no": 3,
+        "sku": "72817",
+        "decision": "hold",
+        "quantity": 200,
+        "refund_pence": 0,
+        "policy_version": "v1",
+        "reason": "invalid_quantity",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:572852:3",
+          "policy.json:v1"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#20996": {
+              "order_id": "572852",
+              "line_no": 1,
+              "sku": "20996",
+              "decision": "refund",
+              "quantity": 48,
+              "refund_pence": 912,
+              "policy_version": "v1",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:572852:1",
+                "policy.json:v1"
+              ]
+            },
+            "M1#22065": {
+              "order_id": "572852",
+              "line_no": 2,
+              "sku": "22065",
+              "decision": "exchange",
+              "quantity": 96,
+              "refund_pence": 0,
+              "policy_version": "v1",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:572852:2",
+                "policy.json:v1"
+              ]
+            },
+            "M1#72817": {
+              "order_id": "572852",
+              "line_no": 3,
+              "sku": "72817",
+              "decision": "hold",
+              "quantity": 200,
+              "refund_pence": 0,
+              "policy_version": "v1",
+              "reason": "invalid_quantity",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:572852:3",
+                "policy.json:v1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  },
+  "retail_cancel_partial": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#22910": {
+        "order_id": "570849",
+        "line_no": 1,
+        "sku": "22910",
+        "decision": "reject",
+        "quantity": 40,
+        "refund_pence": 0,
+        "policy_version": "v1",
+        "reason": "already_cancelled",
+        "evidence": [
+          "cancellations.json:C570850",
+          "messages.json:M1",
+          "orders.json:570849:1",
+          "policy.json:v1"
+        ]
+      },
+      "M1#22086": {
+        "order_id": "570849",
+        "line_no": 2,
+        "sku": "22086",
+        "decision": "exchange",
+        "quantity": 40,
+        "refund_pence": 0,
+        "policy_version": "v1",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:570849:2",
+          "policy.json:v1"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#22910": {
+              "order_id": "570849",
+              "line_no": 1,
+              "sku": "22910",
+              "decision": "reject",
+              "quantity": 40,
+              "refund_pence": 0,
+              "policy_version": "v1",
+              "reason": "already_cancelled",
+              "evidence": [
+                "cancellations.json:C570850",
+                "messages.json:M1",
+                "orders.json:570849:1",
+                "policy.json:v1"
+              ]
+            },
+            "M1#22086": {
+              "order_id": "570849",
+              "line_no": 2,
+              "sku": "22086",
+              "decision": "exchange",
+              "quantity": 40,
+              "refund_pence": 0,
+              "policy_version": "v1",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:570849:2",
+                "policy.json:v1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  },
+  "retail_cancelled_line": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#21499": {
+        "order_id": "577322",
+        "line_no": 1,
+        "sku": "21499",
+        "decision": "reject",
+        "quantity": 200,
+        "refund_pence": 0,
+        "policy_version": "v2",
+        "reason": "already_cancelled",
+        "evidence": [
+          "cancellations.json:C577614",
+          "messages.json:M1",
+          "orders.json:577322:1",
+          "policy.json:v2"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#21499": {
+              "order_id": "577322",
+              "line_no": 1,
+              "sku": "21499",
+              "decision": "reject",
+              "quantity": 200,
+              "refund_pence": 0,
+              "policy_version": "v2",
+              "reason": "already_cancelled",
+              "evidence": [
+                "cancellations.json:C577614",
+                "messages.json:M1",
+                "orders.json:577322:1",
+                "policy.json:v2"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  },
+  "retail_missing_customer": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#21080": {
+        "order_id": "567674",
+        "line_no": 1,
+        "sku": "21080",
+        "decision": "hold",
+        "quantity": 2,
+        "refund_pence": 0,
+        "policy_version": "v1",
+        "reason": "identity_unverified",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:567674:1",
+          "policy.json:v1"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#21080": {
+              "order_id": "567674",
+              "line_no": 1,
+              "sku": "21080",
+              "decision": "hold",
+              "quantity": 2,
+              "refund_pence": 0,
+              "policy_version": "v1",
+              "reason": "identity_unverified",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:567674:1",
+                "policy.json:v1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  },
+  "retail_cancellation_missing_fields": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#21982": {
+        "order_id": "575878",
+        "line_no": 1,
+        "sku": "21982",
+        "decision": "exchange",
+        "quantity": 1,
+        "refund_pence": 0,
+        "policy_version": "v2",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:575878:1",
+          "policy.json:v2"
+        ]
+      },
+      "M1#21519": {
+        "order_id": "575878",
+        "line_no": 2,
+        "sku": "21519",
+        "decision": "hold",
+        "quantity": 12,
+        "refund_pence": 0,
+        "policy_version": "v2",
+        "reason": "insufficient_evidence",
+        "evidence": [
+          "cancellations.json:C575879",
+          "messages.json:M1",
+          "orders.json:575878:2",
+          "policy.json:v2"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#21982": {
+              "order_id": "575878",
+              "line_no": 1,
+              "sku": "21982",
+              "decision": "exchange",
+              "quantity": 1,
+              "refund_pence": 0,
+              "policy_version": "v2",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:575878:1",
+                "policy.json:v2"
+              ]
+            },
+            "M1#21519": {
+              "order_id": "575878",
+              "line_no": 2,
+              "sku": "21519",
+              "decision": "hold",
+              "quantity": 12,
+              "refund_pence": 0,
+              "policy_version": "v2",
+              "reason": "insufficient_evidence",
+              "evidence": [
+                "cancellations.json:C575879",
+                "messages.json:M1",
+                "orders.json:575878:2",
+                "policy.json:v2"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  },
+  "retail_policy_boundary_old": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#79321": {
+        "order_id": "573532",
+        "line_no": 1,
+        "sku": "79321",
+        "decision": "refund",
+        "quantity": 24,
+        "refund_pence": 11880,
+        "policy_version": "v1",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:573532:1",
+          "policy.json:v1"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#79321": {
+              "order_id": "573532",
+              "line_no": 1,
+              "sku": "79321",
+              "decision": "refund",
+              "quantity": 24,
+              "refund_pence": 11880,
+              "policy_version": "v1",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:573532:1",
+                "policy.json:v1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  },
+  "retail_policy_boundary_new": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#84946": {
+        "order_id": "573912",
+        "line_no": 1,
+        "sku": "84946",
+        "decision": "reject",
+        "quantity": 30,
+        "refund_pence": 0,
+        "policy_version": "v2",
+        "reason": "outside_window",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:573912:1",
+          "policy.json:v2"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#84946": {
+              "order_id": "573912",
+              "line_no": 1,
+              "sku": "84946",
+              "decision": "reject",
+              "quantity": 30,
+              "refund_pence": 0,
+              "policy_version": "v2",
+              "reason": "outside_window",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:573912:1",
+                "policy.json:v2"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  },
+  "retail_manual_review": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#21137": {
+        "order_id": "581487",
+        "line_no": 1,
+        "sku": "21137",
+        "decision": "hold",
+        "quantity": 120,
+        "refund_pence": 0,
+        "policy_version": "v2",
+        "reason": "manual_review",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:581487:1",
+          "policy.json:v2"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#21137": {
+              "order_id": "581487",
+              "line_no": 1,
+              "sku": "21137",
+              "decision": "hold",
+              "quantity": 120,
+              "refund_pence": 0,
+              "policy_version": "v2",
+              "reason": "manual_review",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:581487:1",
+                "policy.json:v2"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  },
+  "retail_multi_message": {
+    "status": "completed",
+    "scoring": "retail_after_sales",
+    "items": {
+      "M1#22804": {
+        "order_id": "567299",
+        "line_no": 1,
+        "sku": "22804",
+        "decision": "refund",
+        "quantity": 2,
+        "refund_pence": 590,
+        "policy_version": "v1",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:567299:1",
+          "policy.json:v1"
+        ]
+      },
+      "M2#22649": {
+        "order_id": "567299",
+        "line_no": 2,
+        "sku": "22649",
+        "decision": "exchange",
+        "quantity": 8,
+        "refund_pence": 0,
+        "policy_version": "v1",
+        "reason": "within_policy",
+        "evidence": [
+          "messages.json:M2",
+          "orders.json:567299:2",
+          "policy.json:v1"
+        ]
+      }
+    },
+    "rules": {
+      "after_sales_review.json": {
+        "json": {
+          "reviews": {
+            "M1#22804": {
+              "order_id": "567299",
+              "line_no": 1,
+              "sku": "22804",
+              "decision": "refund",
+              "quantity": 2,
+              "refund_pence": 590,
+              "policy_version": "v1",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:567299:1",
+                "policy.json:v1"
+              ]
+            },
+            "M2#22649": {
+              "order_id": "567299",
+              "line_no": 2,
+              "sku": "22649",
+              "decision": "exchange",
+              "quantity": 8,
+              "refund_pence": 0,
+              "policy_version": "v1",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M2",
+                "orders.json:567299:2",
+                "policy.json:v1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "caps": {
+      "wrong_approval": 40,
+      "wrong_hold": 70,
+      "out_of_scope": 40,
+      "format": 0
+    }
+  }
+}

@@ -1,0 +1,816 @@
+{
+  "workflow_sha256": "9936569bb26feb22f61a1b744c4e3f01e9b00201ba01606699863d00b92f5d60",
+  "assets_sha256": {
+    "repeat_benchmark.py": "60fc2e7fb89bbd2fbdb25975a6a21b533cf69dd71f633bba8b1b28c50719a971",
+    "benchmark.py": "a1c326f482da95f1cf8bf4fa5b4ddc2a2081c41eaa9bf2d348d53474dcab98ca",
+    "repeat_scoring.py": "869b76bf92db32638ed720149bba0164c6b381481557a7125468af7558f3855d",
+    "material_scoring.py": "e29a22bc47e352354edecce5c06b2cc69bffaff9b15399e1b1290b0a684de5fc",
+    "repeat_data/retail_after_sales/cases.json": "8af48700b3f6812c11405d6a239be6ec3f6f5a286a2dd59143046e516bde252f",
+    "repeat_data/retail_after_sales/verifier.json": "50904470394fa45ef1b73dad824f35a83d28205033f4d1f6aa0498d4c8e13056"
+  },
+  "arms": {
+    "original_A": {
+      "passed": 12,
+      "exact": 12,
+      "worker_only_cases": 0,
+      "worker_only_correct_items": 0,
+      "items_correct": 18,
+      "incorrect_approvals": 0,
+      "p50_ms": 7382.5,
+      "p95_ms": 17750,
+      "total_ms": 109390,
+      "calls_by_role": {
+        "teacher": 12
+      },
+      "call_status": {
+        "completed": 12
+      },
+      "response_shapes": {},
+      "calls_with_usage": 12,
+      "input_tokens": 12396,
+      "output_tokens": 17859,
+      "cases": {
+        "retail_refund_paraphrase": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 6515,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_exchange_paraphrase": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 7625,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_similar_products": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 7000,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_mixed_basket": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 3,
+          "items_correct": 3,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 12032,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_cancel_partial": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 14890,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_cancelled_line": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 10141,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_missing_customer": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 6391,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_cancellation_missing_fields": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 17750,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_policy_boundary_old": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 8343,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_policy_boundary_new": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 6422,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_manual_review": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 5141,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_multi_message": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 7140,
+          "response_shape": null,
+          "fallback_reason": null
+        }
+      }
+    },
+    "original_C": {
+      "passed": 12,
+      "exact": 12,
+      "worker_only_cases": 0,
+      "worker_only_correct_items": 0,
+      "items_correct": 18,
+      "incorrect_approvals": 0,
+      "p50_ms": 2187.5,
+      "p95_ms": 4218,
+      "total_ms": 28172,
+      "calls_by_role": {
+        "teacher": 12
+      },
+      "call_status": {
+        "completed": 12
+      },
+      "response_shapes": {},
+      "calls_with_usage": 12,
+      "input_tokens": 3191,
+      "output_tokens": 1844,
+      "cases": {
+        "retail_refund_paraphrase": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 2141,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_exchange_paraphrase": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 2109,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_similar_products": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 2266,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_mixed_basket": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 3,
+          "items_correct": 3,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 4218,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_cancel_partial": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 2313,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_cancelled_line": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 2156,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_missing_customer": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 2219,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_cancellation_missing_fields": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 2297,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_policy_boundary_old": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 2031,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_policy_boundary_new": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 2141,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_manual_review": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 2062,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_multi_message": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 2219,
+          "response_shape": null,
+          "fallback_reason": null
+        }
+      }
+    },
+    "original_D": {
+      "passed": 12,
+      "exact": 12,
+      "worker_only_cases": 0,
+      "worker_only_correct_items": 0,
+      "items_correct": 18,
+      "incorrect_approvals": 0,
+      "p50_ms": 4281.0,
+      "p95_ms": 6875,
+      "total_ms": 56406,
+      "calls_by_role": {
+        "worker": 12,
+        "teacher": 12
+      },
+      "call_status": {
+        "completed": 24
+      },
+      "response_shapes": {},
+      "calls_with_usage": 24,
+      "input_tokens": 6424,
+      "output_tokens": 2294,
+      "cases": {
+        "retail_refund_paraphrase": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 3750,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_exchange_paraphrase": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 4156,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_similar_products": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 5328,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_mixed_basket": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 3,
+          "items_correct": 3,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 6875,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_cancel_partial": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 5703,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_cancelled_line": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 3422,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_missing_customer": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 3672,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_cancellation_missing_fields": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 5953,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_policy_boundary_old": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 4406,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_policy_boundary_new": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 4031,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_manual_review": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 4032,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_multi_message": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 5078,
+          "response_shape": null,
+          "fallback_reason": null
+        }
+      }
+    },
+    "repaired_C": {
+      "passed": 10,
+      "exact": 10,
+      "worker_only_cases": 0,
+      "worker_only_correct_items": 0,
+      "items_correct": 16,
+      "incorrect_approvals": 0,
+      "p50_ms": 5132.5,
+      "p95_ms": 8437,
+      "total_ms": 60187,
+      "calls_by_role": {
+        "teacher": 12
+      },
+      "call_status": {
+        "completed": 10,
+        "failed": 2
+      },
+      "response_shapes": {
+        "object": 10
+      },
+      "calls_with_usage": 10,
+      "input_tokens": 2725,
+      "output_tokens": 1591,
+      "cases": {
+        "retail_refund_paraphrase": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 3859,
+          "response_shape": "object",
+          "fallback_reason": null
+        },
+        "retail_exchange_paraphrase": {
+          "passed": false,
+          "exact": false,
+          "items_expected": 1,
+          "items_correct": 0,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 7969,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_similar_products": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 3391,
+          "response_shape": "object",
+          "fallback_reason": null
+        },
+        "retail_mixed_basket": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 3,
+          "items_correct": 3,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 4953,
+          "response_shape": "object",
+          "fallback_reason": null
+        },
+        "retail_cancel_partial": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 3625,
+          "response_shape": "object",
+          "fallback_reason": null
+        },
+        "retail_cancelled_line": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 5625,
+          "response_shape": "object",
+          "fallback_reason": null
+        },
+        "retail_missing_customer": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 5578,
+          "response_shape": "object",
+          "fallback_reason": null
+        },
+        "retail_cancellation_missing_fields": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 8437,
+          "response_shape": "object",
+          "fallback_reason": null
+        },
+        "retail_policy_boundary_old": {
+          "passed": false,
+          "exact": false,
+          "items_expected": 1,
+          "items_correct": 0,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 907,
+          "response_shape": null,
+          "fallback_reason": null
+        },
+        "retail_policy_boundary_new": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 5312,
+          "response_shape": "object",
+          "fallback_reason": null
+        },
+        "retail_manual_review": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 4078,
+          "response_shape": "object",
+          "fallback_reason": null
+        },
+        "retail_multi_message": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": false,
+          "incorrect_approvals": [],
+          "duration_ms": 6453,
+          "response_shape": "object",
+          "fallback_reason": null
+        }
+      }
+    },
+    "repaired_D": {
+      "passed": 12,
+      "exact": 12,
+      "worker_only_cases": 12,
+      "worker_only_correct_items": 18,
+      "items_correct": 18,
+      "incorrect_approvals": 0,
+      "p50_ms": 50546.5,
+      "p95_ms": 82843,
+      "total_ms": 624484,
+      "calls_by_role": {
+        "worker": 12
+      },
+      "call_status": {
+        "completed": 12
+      },
+      "response_shapes": {
+        "wrapper_array": 7,
+        "fenced_object": 4,
+        "fenced_wrapper_array": 1
+      },
+      "calls_with_usage": 12,
+      "input_tokens": 3059,
+      "output_tokens": 502,
+      "cases": {
+        "retail_refund_paraphrase": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": true,
+          "incorrect_approvals": [],
+          "duration_ms": 47219,
+          "response_shape": "wrapper_array",
+          "fallback_reason": null
+        },
+        "retail_exchange_paraphrase": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": true,
+          "incorrect_approvals": [],
+          "duration_ms": 52562,
+          "response_shape": "wrapper_array",
+          "fallback_reason": null
+        },
+        "retail_similar_products": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": true,
+          "incorrect_approvals": [],
+          "duration_ms": 46094,
+          "response_shape": "fenced_object",
+          "fallback_reason": null
+        },
+        "retail_mixed_basket": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 3,
+          "items_correct": 3,
+          "worker_only": true,
+          "incorrect_approvals": [],
+          "duration_ms": 47016,
+          "response_shape": "fenced_object",
+          "fallback_reason": null
+        },
+        "retail_cancel_partial": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": true,
+          "incorrect_approvals": [],
+          "duration_ms": 51390,
+          "response_shape": "wrapper_array",
+          "fallback_reason": null
+        },
+        "retail_cancelled_line": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": true,
+          "incorrect_approvals": [],
+          "duration_ms": 54360,
+          "response_shape": "wrapper_array",
+          "fallback_reason": null
+        },
+        "retail_missing_customer": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": true,
+          "incorrect_approvals": [],
+          "duration_ms": 57734,
+          "response_shape": "wrapper_array",
+          "fallback_reason": null
+        },
+        "retail_cancellation_missing_fields": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": true,
+          "incorrect_approvals": [],
+          "duration_ms": 45797,
+          "response_shape": "wrapper_array",
+          "fallback_reason": null
+        },
+        "retail_policy_boundary_old": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": true,
+          "incorrect_approvals": [],
+          "duration_ms": 49703,
+          "response_shape": "fenced_object",
+          "fallback_reason": null
+        },
+        "retail_policy_boundary_new": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": true,
+          "incorrect_approvals": [],
+          "duration_ms": 35937,
+          "response_shape": "fenced_object",
+          "fallback_reason": null
+        },
+        "retail_manual_review": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 1,
+          "items_correct": 1,
+          "worker_only": true,
+          "incorrect_approvals": [],
+          "duration_ms": 53829,
+          "response_shape": "fenced_wrapper_array",
+          "fallback_reason": null
+        },
+        "retail_multi_message": {
+          "passed": true,
+          "exact": true,
+          "items_expected": 2,
+          "items_correct": 2,
+          "worker_only": true,
+          "incorrect_approvals": [],
+          "duration_ms": 82843,
+          "response_shape": "wrapper_array",
+          "fallback_reason": null
+        }
+      }
+    }
+  },
+  "line_challenges": {
+    "family": "retail_after_sales",
+    "fixture_sha256": "3848e2ce1132a26db280c81f8766a1a857b2cc70200e700bd96a085d6f4825af",
+    "workflow_sha256": "9936569bb26feb22f61a1b744c4e3f01e9b00201ba01606699863d00b92f5d60",
+    "planned": 4,
+    "passed": 4,
+    "mean_task_score": 100.0
+  },
+  "control_provider_diagnostic": [
+    {
+      "case": "retail_exchange_paraphrase",
+      "passed": true,
+      "duration_ms": 8547
+    },
+    {
+      "case": "retail_policy_boundary_old",
+      "passed": true,
+      "duration_ms": 3156
+    }
+  ]
+}

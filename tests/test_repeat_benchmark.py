@@ -22,7 +22,7 @@ class RepeatBenchmarkTests(unittest.TestCase):
         families = bench.load_families()
         checks = [bench.qualify_case(case, judges[case["id"]])
                   for _, cases, judges in families.values() for case in cases.values()]
-        self.assertEqual(len(checks), 38)
+        self.assertEqual(len(checks), 247)
         self.assertTrue(all(row["passed"] for row in checks))
 
     def test_qualification_cli_produces_summary_without_adapter_calls(self):
@@ -30,27 +30,30 @@ class RepeatBenchmarkTests(unittest.TestCase):
             out = Path(directory) / "qualification"
             self.assertEqual(bench.main(["qualify", "--out", str(out)]), 0)
             summary = bench.load(out / "summary.json")
-        self.assertEqual((summary["passed"], summary["planned"]), (38, 38))
+        self.assertEqual((summary["passed"], summary["planned"]), (247, 247))
         self.assertEqual(summary["total"]["calls"], 0)
 
     def test_frozen_workflows_and_correct_exceptions(self):
         with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()):
             out = Path(directory) / "results"
-            self.assertEqual(bench.main(["run", "--mode", "reuse", "--label", "fixture", "--out", str(out),
+            self.assertEqual(bench.main(["run", "--mode", "reuse", "--label", "fixture",
+                                         "--family", "records", "--family", "archive",
+                                         "--family", "reconciliation", "--family", "dispatch_ledger",
+                                         "--out", str(out),
                                          "--adapter", sys.executable, str(FIXTURE)]), 0)
             rows = [json.loads(line) for line in (out / "runs.jsonl").read_text().splitlines()]
             summary = json.loads((out / "summary.json").read_text())
             hashes = {path.stem: bench.sha(bench.encode(bench.load(path)))
                       for path in (out / "workflows").glob("*.json")}
-        self.assertEqual([row["stage"] for row in rows[:6]], ["demonstrate", "learn"] * 3)
-        self.assertEqual(len(rows), 21)
+        self.assertEqual([row["stage"] for row in rows[:8]], ["demonstrate", "learn"] * 4)
+        self.assertEqual(len(rows), 31)
         for row in rows:
             if row["stage"] != "demonstrate":
                 self.assertEqual(row["workflow_sha256"], hashes[row["family"]])
-        self.assertEqual(summary["demonstrations_passed"], 3)
+        self.assertEqual(summary["demonstrations_passed"], 4)
         self.assertEqual(summary["mean_demonstration_score"], 100)
         self.assertEqual(set(report["quality_score"] for report in summary["workflows"].values()), {100})
-        self.assertEqual((summary["correct_deliveries"], summary["correct_escalations"]), (9, 6))
+        self.assertEqual((summary["correct_deliveries"], summary["correct_escalations"]), (16, 7))
         self.assertIsNone(summary["cost_usd_per_correct_delivery_including_learning"])
 
     def test_review_arm_reuses_the_same_verified_workflow_and_rejects_tampering(self):

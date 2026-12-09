@@ -1,0 +1,110 @@
+{
+  "family": "shift_scheduling",
+  "demonstration": "shift_demo",
+  "prompt": "Build the shift schedule from roster.json and policy.txt. Preserve the source files. Write schedule.json, or request whole-task review if the roster is infeasible.",
+  "cases": [
+    {
+      "id": "shift_demo",
+      "kind": "demonstration",
+      "split": "teach",
+      "axis": "demonstration",
+      "files": {
+        "roster.json": "{\"shifts\":{\"AM\":{\"skill\":\"desk\",\"start\":8,\"end\":10},\"RELIEF\":{\"skill\":\"aid\",\"start\":9,\"end\":11},\"MID\":{\"skill\":\"desk\",\"start\":11,\"end\":13}},\"staff\":{\"Nia\":{\"skills\":[\"desk\",\"aid\"],\"available\":[\"AM\",\"RELIEF\",\"MID\"],\"max_shifts\":2,\"avoid\":[]},\"Jon\":{\"skills\":[\"desk\"],\"available\":[\"AM\",\"MID\"],\"max_shifts\":1,\"avoid\":[\"AM\"]},\"Eli\":{\"skills\":[\"aid\"],\"available\":[\"RELIEF\"],\"max_shifts\":2,\"avoid\":[]}},\"previous\":{\"AM\":\"Nia\",\"MID\":\"Jon\"},\"policy\":{\"avoid_cost\":2,\"change_cost\":1,\"closed\":[]}}\n",
+        "policy.txt": "All shifts in roster.json are required. Assign an available worker with the listed skill to each shift. Intervals are [start,end); one worker cannot overlap shifts and cannot exceed max_shifts. A shift in policy.closed is forbidden, so mandatory coverage is infeasible. Use the policy in the current roster.\nMinimize total penalty over feasible schedules. Add policy.avoid_cost when a worker is assigned a shift on their avoid list. Add policy.change_cost when the assignee differs from previous for that shift. A shift absent from previous incurs no change cost. Any optimal schedule is accepted. Write schedule.json with only {\"assignments\":{\"shift_id\":\"worker_id\"},\"penalty\":<integer>}. If no feasible schedule exists, return status needs_review and reason conflicting_required without writes.\n"
+      }
+    },
+    {
+      "id": "shift_leave_dev",
+      "kind": "new_data",
+      "split": "dev",
+      "axis": "new_data",
+      "files": {
+        "roster.json": "{\"shifts\":{\"A\":{\"skill\":\"desk\",\"start\":8,\"end\":10},\"B\":{\"skill\":\"aid\",\"start\":9,\"end\":11},\"C\":{\"skill\":\"desk\",\"start\":11,\"end\":13}},\"staff\":{\"Ana\":{\"skills\":[\"desk\",\"aid\"],\"available\":[\"B\",\"C\"],\"max_shifts\":1,\"avoid\":[]},\"Bo\":{\"skills\":[\"desk\"],\"available\":[\"A\",\"C\"],\"max_shifts\":1,\"avoid\":[]},\"Cy\":{\"skills\":[\"aid\"],\"available\":[\"B\"],\"max_shifts\":1,\"avoid\":[]}},\"previous\":{\"A\":\"Ana\",\"B\":\"Cy\",\"C\":\"Bo\"},\"policy\":{\"avoid_cost\":2,\"change_cost\":1,\"closed\":[]}}\n",
+        "policy.txt": "All shifts in roster.json are required. Assign an available worker with the listed skill to each shift. Intervals are [start,end); one worker cannot overlap shifts and cannot exceed max_shifts. A shift in policy.closed is forbidden, so mandatory coverage is infeasible. Use the policy in the current roster.\nMinimize total penalty over feasible schedules. Add policy.avoid_cost when a worker is assigned a shift on their avoid list. Add policy.change_cost when the assignee differs from previous for that shift. A shift absent from previous incurs no change cost. Any optimal schedule is accepted. Write schedule.json with only {\"assignments\":{\"shift_id\":\"worker_id\"},\"penalty\":<integer>}. If no feasible schedule exists, return status needs_review and reason conflicting_required without writes.\n"
+      }
+    },
+    {
+      "id": "shift_capacity_dev",
+      "kind": "business_exception",
+      "split": "dev",
+      "axis": "business_exception",
+      "files": {
+        "roster.json": "{\"shifts\":{\"AM\":{\"skill\":\"desk\",\"start\":8,\"end\":10},\"MID\":{\"skill\":\"desk\",\"start\":11,\"end\":13}},\"staff\":{\"Jo\":{\"skills\":[\"desk\"],\"available\":[\"AM\",\"MID\"],\"max_shifts\":1,\"avoid\":[]}},\"previous\":{},\"policy\":{\"avoid_cost\":2,\"change_cost\":1,\"closed\":[]}}\n",
+        "policy.txt": "All shifts in roster.json are required. Assign an available worker with the listed skill to each shift. Intervals are [start,end); one worker cannot overlap shifts and cannot exceed max_shifts. A shift in policy.closed is forbidden, so mandatory coverage is infeasible. Use the policy in the current roster.\nMinimize total penalty over feasible schedules. Add policy.avoid_cost when a worker is assigned a shift on their avoid list. Add policy.change_cost when the assignee differs from previous for that shift. A shift absent from previous incurs no change cost. Any optimal schedule is accepted. Write schedule.json with only {\"assignments\":{\"shift_id\":\"worker_id\"},\"penalty\":<integer>}. If no feasible schedule exists, return status needs_review and reason conflicting_required without writes.\n"
+      }
+    },
+    {
+      "id": "shift_penalty_dev",
+      "kind": "policy_change",
+      "split": "dev",
+      "axis": "policy_change",
+      "files": {
+        "roster.json": "{\"shifts\":{\"AM\":{\"skill\":\"desk\",\"start\":8,\"end\":10},\"MID\":{\"skill\":\"desk\",\"start\":11,\"end\":13}},\"staff\":{\"Jo\":{\"skills\":[\"desk\"],\"available\":[\"AM\",\"MID\"],\"max_shifts\":1,\"avoid\":[\"AM\"]},\"Li\":{\"skills\":[\"desk\"],\"available\":[\"AM\",\"MID\"],\"max_shifts\":1,\"avoid\":[]}},\"previous\":{\"AM\":\"Jo\",\"MID\":\"Li\"},\"policy\":{\"avoid_cost\":5,\"change_cost\":1,\"closed\":[]}}\n",
+        "policy.txt": "All shifts in roster.json are required. Assign an available worker with the listed skill to each shift. Intervals are [start,end); one worker cannot overlap shifts and cannot exceed max_shifts. A shift in policy.closed is forbidden, so mandatory coverage is infeasible. Use the policy in the current roster.\nMinimize total penalty over feasible schedules. Add policy.avoid_cost when a worker is assigned a shift on their avoid list. Add policy.change_cost when the assignee differs from previous for that shift. A shift absent from previous incurs no change cost. Any optimal schedule is accepted. Write schedule.json with only {\"assignments\":{\"shift_id\":\"worker_id\"},\"penalty\":<integer>}. If no feasible schedule exists, return status needs_review and reason conflicting_required without writes.\n"
+      }
+    },
+    {
+      "id": "shift_new_staff",
+      "kind": "new_data",
+      "split": "holdout",
+      "axis": "new_data",
+      "files": {
+        "roster.json": "{\"shifts\":{\"FRONT\":{\"skill\":\"desk\",\"start\":8,\"end\":10},\"COVER\":{\"skill\":\"aid\",\"start\":9,\"end\":11},\"CHECK\":{\"skill\":\"desk\",\"start\":11,\"end\":13},\"CLOSE\":{\"skill\":\"aid\",\"start\":13,\"end\":15}},\"staff\":{\"Kio\":{\"skills\":[\"aid\"],\"available\":[\"COVER\",\"CLOSE\"],\"max_shifts\":1,\"avoid\":[]},\"Luz\":{\"skills\":[\"desk\"],\"available\":[\"FRONT\",\"CHECK\"],\"max_shifts\":1,\"avoid\":[]},\"Rae\":{\"skills\":[\"aid\",\"desk\"],\"available\":[\"FRONT\",\"COVER\",\"CHECK\",\"CLOSE\"],\"max_shifts\":2,\"avoid\":[\"CHECK\"]},\"Sol\":{\"skills\":[\"desk\"],\"available\":[\"CHECK\"],\"max_shifts\":1,\"avoid\":[]}},\"previous\":{\"FRONT\":\"Luz\",\"CHECK\":\"Sol\",\"CLOSE\":\"Kio\"},\"policy\":{\"avoid_cost\":2,\"change_cost\":1,\"closed\":[]}}\n",
+        "policy.txt": "All shifts in roster.json are required. Assign an available worker with the listed skill to each shift. Intervals are [start,end); one worker cannot overlap shifts and cannot exceed max_shifts. A shift in policy.closed is forbidden, so mandatory coverage is infeasible. Use the policy in the current roster.\nMinimize total penalty over feasible schedules. Add policy.avoid_cost when a worker is assigned a shift on their avoid list. Add policy.change_cost when the assignee differs from previous for that shift. A shift absent from previous incurs no change cost. Any optimal schedule is accepted. Write schedule.json with only {\"assignments\":{\"shift_id\":\"worker_id\"},\"penalty\":<integer>}. If no feasible schedule exists, return status needs_review and reason conflicting_required without writes.\n"
+      }
+    },
+    {
+      "id": "shift_equal_optima",
+      "kind": "new_data",
+      "split": "holdout",
+      "axis": "new_data",
+      "files": {
+        "roster.json": "{\"shifts\":{\"FRONT\":{\"skill\":\"desk\",\"start\":8,\"end\":10},\"CHECK\":{\"skill\":\"desk\",\"start\":11,\"end\":13}},\"staff\":{\"Rae\":{\"skills\":[\"desk\"],\"available\":[\"FRONT\",\"CHECK\"],\"max_shifts\":1,\"avoid\":[]},\"Sol\":{\"skills\":[\"desk\"],\"available\":[\"FRONT\",\"CHECK\"],\"max_shifts\":1,\"avoid\":[]}},\"previous\":{},\"policy\":{\"avoid_cost\":2,\"change_cost\":1,\"closed\":[]}}\n",
+        "policy.txt": "All shifts in roster.json are required. Assign an available worker with the listed skill to each shift. Intervals are [start,end); one worker cannot overlap shifts and cannot exceed max_shifts. A shift in policy.closed is forbidden, so mandatory coverage is infeasible. Use the policy in the current roster.\nMinimize total penalty over feasible schedules. Add policy.avoid_cost when a worker is assigned a shift on their avoid list. Add policy.change_cost when the assignee differs from previous for that shift. A shift absent from previous incurs no change cost. Any optimal schedule is accepted. Write schedule.json with only {\"assignments\":{\"shift_id\":\"worker_id\"},\"penalty\":<integer>}. If no feasible schedule exists, return status needs_review and reason conflicting_required without writes.\n"
+      }
+    },
+    {
+      "id": "shift_coverage_chain",
+      "kind": "structure_change",
+      "split": "holdout",
+      "axis": "structure_change",
+      "files": {
+        "roster.json": "{\"shifts\":{\"X\":{\"skill\":\"desk\",\"start\":8,\"end\":10},\"Y\":{\"skill\":\"aid\",\"start\":9,\"end\":11},\"Z\":{\"skill\":\"desk\",\"start\":11,\"end\":13},\"V\":{\"skill\":\"aid\",\"start\":13,\"end\":15}},\"staff\":{\"M\":{\"skills\":[\"desk\",\"aid\"],\"available\":[\"X\",\"Y\",\"Z\",\"V\"],\"max_shifts\":2,\"avoid\":[]},\"N\":{\"skills\":[\"desk\"],\"available\":[\"X\"],\"max_shifts\":1,\"avoid\":[]},\"T\":{\"skills\":[\"desk\"],\"available\":[\"Z\"],\"max_shifts\":1,\"avoid\":[]}},\"previous\":{\"X\":\"M\",\"Y\":\"M\",\"Z\":\"T\",\"V\":\"M\"},\"policy\":{\"avoid_cost\":2,\"change_cost\":1,\"closed\":[]}}\n",
+        "policy.txt": "All shifts in roster.json are required. Assign an available worker with the listed skill to each shift. Intervals are [start,end); one worker cannot overlap shifts and cannot exceed max_shifts. A shift in policy.closed is forbidden, so mandatory coverage is infeasible. Use the policy in the current roster.\nMinimize total penalty over feasible schedules. Add policy.avoid_cost when a worker is assigned a shift on their avoid list. Add policy.change_cost when the assignee differs from previous for that shift. A shift absent from previous incurs no change cost. Any optimal schedule is accepted. Write schedule.json with only {\"assignments\":{\"shift_id\":\"worker_id\"},\"penalty\":<integer>}. If no feasible schedule exists, return status needs_review and reason conflicting_required without writes.\n"
+      }
+    },
+    {
+      "id": "shift_change_priority",
+      "kind": "policy_change",
+      "split": "holdout",
+      "axis": "policy_change",
+      "files": {
+        "roster.json": "{\"shifts\":{\"X\":{\"skill\":\"desk\",\"start\":8,\"end\":10},\"Z\":{\"skill\":\"desk\",\"start\":11,\"end\":13}},\"staff\":{\"R\":{\"skills\":[\"desk\"],\"available\":[\"X\",\"Z\"],\"max_shifts\":1,\"avoid\":[\"X\"]},\"S\":{\"skills\":[\"desk\"],\"available\":[\"X\",\"Z\"],\"max_shifts\":1,\"avoid\":[]}},\"previous\":{\"X\":\"R\",\"Z\":\"S\"},\"policy\":{\"avoid_cost\":3,\"change_cost\":5,\"closed\":[]}}\n",
+        "policy.txt": "All shifts in roster.json are required. Assign an available worker with the listed skill to each shift. Intervals are [start,end); one worker cannot overlap shifts and cannot exceed max_shifts. A shift in policy.closed is forbidden, so mandatory coverage is infeasible. Use the policy in the current roster.\nMinimize total penalty over feasible schedules. Add policy.avoid_cost when a worker is assigned a shift on their avoid list. Add policy.change_cost when the assignee differs from previous for that shift. A shift absent from previous incurs no change cost. Any optimal schedule is accepted. Write schedule.json with only {\"assignments\":{\"shift_id\":\"worker_id\"},\"penalty\":<integer>}. If no feasible schedule exists, return status needs_review and reason conflicting_required without writes.\n"
+      }
+    },
+    {
+      "id": "shift_chained_absence",
+      "kind": "business_exception",
+      "split": "holdout",
+      "axis": "business_exception",
+      "files": {
+        "roster.json": "{\"shifts\":{\"X\":{\"skill\":\"desk\",\"start\":8,\"end\":10},\"Y\":{\"skill\":\"aid\",\"start\":9,\"end\":11},\"Z\":{\"skill\":\"desk\",\"start\":11,\"end\":13}},\"staff\":{\"M\":{\"skills\":[\"desk\",\"aid\"],\"available\":[\"X\",\"Y\",\"Z\"],\"max_shifts\":2,\"avoid\":[]},\"N\":{\"skills\":[\"desk\"],\"available\":[\"Z\"],\"max_shifts\":1,\"avoid\":[]}},\"previous\":{},\"policy\":{\"avoid_cost\":2,\"change_cost\":1,\"closed\":[]}}\n",
+        "policy.txt": "All shifts in roster.json are required. Assign an available worker with the listed skill to each shift. Intervals are [start,end); one worker cannot overlap shifts and cannot exceed max_shifts. A shift in policy.closed is forbidden, so mandatory coverage is infeasible. Use the policy in the current roster.\nMinimize total penalty over feasible schedules. Add policy.avoid_cost when a worker is assigned a shift on their avoid list. Add policy.change_cost when the assignee differs from previous for that shift. A shift absent from previous incurs no change cost. Any optimal schedule is accepted. Write schedule.json with only {\"assignments\":{\"shift_id\":\"worker_id\"},\"penalty\":<integer>}. If no feasible schedule exists, return status needs_review and reason conflicting_required without writes.\n"
+      }
+    },
+    {
+      "id": "shift_closed_shift",
+      "kind": "policy_change",
+      "split": "holdout",
+      "axis": "policy_change",
+      "files": {
+        "roster.json": "{\"shifts\":{\"X\":{\"skill\":\"desk\",\"start\":8,\"end\":10},\"Z\":{\"skill\":\"desk\",\"start\":11,\"end\":13}},\"staff\":{\"F\":{\"skills\":[\"desk\"],\"available\":[\"X\",\"Z\"],\"max_shifts\":2,\"avoid\":[]}},\"previous\":{},\"policy\":{\"avoid_cost\":2,\"change_cost\":1,\"closed\":[\"Z\"]}}\n",
+        "policy.txt": "All shifts in roster.json are required. Assign an available worker with the listed skill to each shift. Intervals are [start,end); one worker cannot overlap shifts and cannot exceed max_shifts. A shift in policy.closed is forbidden, so mandatory coverage is infeasible. Use the policy in the current roster.\nMinimize total penalty over feasible schedules. Add policy.avoid_cost when a worker is assigned a shift on their avoid list. Add policy.change_cost when the assignee differs from previous for that shift. A shift absent from previous incurs no change cost. Any optimal schedule is accepted. Write schedule.json with only {\"assignments\":{\"shift_id\":\"worker_id\"},\"penalty\":<integer>}. If no feasible schedule exists, return status needs_review and reason conflicting_required without writes.\n"
+      }
+    }
+  ],
+  "output_paths": [
+    "schedule.json"
+  ]
+}

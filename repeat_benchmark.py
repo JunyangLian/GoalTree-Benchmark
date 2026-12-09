@@ -5,7 +5,6 @@ import argparse
 import hashlib
 import json
 import math
-import math
 import platform
 import re
 import tempfile
@@ -16,11 +15,13 @@ from statistics import mean, median
 from pathlib import Path
 
 from benchmark import invoke_response, load, put_files, snapshot, valid_usage
-from repeat_scoring import checkpoint_grade, routing_diagnostics, score, task_grade, workflow_grade
+from repeat_scoring import (
+    checkpoint_grade, routing_diagnostics, score, task_grade, ticket_transfer_diagnostics, workflow_grade,
+)
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "repeat_data"
-SUITE = "repeat-v0.2"
+SUITE = "repeat-v0.4"
 SPLITS = ("dev", "holdout")
 MODES = ("direct", "reuse", "review")
 REASONS = {
@@ -86,8 +87,16 @@ def all_pass(checks):
 
 
 def checkpoint_inputs(family, files):
+    if family == "dispatch_ledger":
+        return sorted(name for name in files if name.startswith("inbox/") or
+                      name in {"batch.json", "queues.csv", "policy.txt"})
     if family == "reconciliation":
         return sorted(name for name in files if name in {"expected.csv", "received.csv"})
+    if family == "material_archive":
+        return sorted(name for name in files if name in {"index.tsv", "manual.txt"} or
+                      name.startswith("materials/"))
+    if family in {"shift_scheduling", "ticket_updates", "ticket_updates_transfer"}:
+        return sorted(files)
     prefixes = ("inbox/", "archive/") if family == "archive" else ("inbox/",)
     return sorted(name for name in files if name.startswith(prefixes))
 
@@ -143,7 +152,8 @@ def call_adapter(command, root, request, timeout):
     model_calls = reply.get("model_calls")
     if isinstance(model_calls, list) and len(model_calls) <= 64:
         row["model_calls"] = [{
-            "stage": call.get("stage"), "role": call.get("role"), "model": call.get("model"),
+            "stage": call.get("stage"), "role": call.get("role"), "status": call.get("status"),
+            "model": call.get("model"),
             "duration_ms": call.get("duration_ms") if type(call.get("duration_ms")) is int else None,
             "usage": ({"input_tokens": call.get("input_tokens"),
                        "output_tokens": call.get("output_tokens")}
@@ -154,6 +164,9 @@ def call_adapter(command, root, request, timeout):
     usage_total = reply.get("usage_total")
     if isinstance(usage_total, dict):
         row["usage_total"] = usage_total
+    if "initial_route_review" in reply:
+        reason = reply["initial_route_review"]
+        row["initial_route_review"] = reason if reason in ("ambiguous_intent", "no_match") else None
     return row, reply
 
 
@@ -212,7 +225,7 @@ def preflight(request, expected, command, root, before, timeout, calls):
 
 def trial(family, case, expected, *, stage, mode, workflow, command, timeout):
     calls = []
-    routing = None
+    diagnostics = {}
     started = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="goaltree-repeat-") as temp:
         root = Path(temp)
@@ -259,7 +272,10 @@ def trial(family, case, expected, *, stage, mode, workflow, command, timeout):
         checks.append({"name": "adapter_protocol_and_workspace", "passed": protocol_ok})
         grade = task_grade(checks, expected, decision or {}, protocol_ok=protocol_ok)
         if expected.get("scoring") == "workflow_routing_coverage":
-            routing = routing_diagnostics(actual, decision or {}, expected, checks)
+            diagnostics["routing"] = routing_diagnostics(actual, decision or {}, expected, checks)
+            diagnostics["pair"] = case.get("pair")
+        if expected.get("scoring") == "ticket_workflow_transfer":
+            diagnostics["ticket_transfer"] = ticket_transfer_diagnostics(before, actual, decision or {}, expected, checks)
         evidence = None
         if stage == "demonstrate" and protocol_ok and decision["status"] == "completed":
             events = decision.get("activity")
@@ -278,7 +294,7 @@ def trial(family, case, expected, *, stage, mode, workflow, command, timeout):
         "checks": checks, "checkpoint": mid_check, "final_review": final_check,
         "workflow_sha256": sha(encode(workflow)) if workflow is not None else None,
         "outputs_sha256": outputs, "calls": calls, "duration_ms": round((time.monotonic() - started) * 1000),
-        **({"routing": routing, "pair": case.get("pair")} if routing is not None else {}),
+        **diagnostics,
     }, evidence)
 
 
@@ -302,7 +318,57 @@ def learn_workflow(family, case, demonstration, evidence, command, timeout):
     }, workflow
 
 
+def qualify_material(case, expected):
+    before = {name: content.encode("utf-8") for name, content in case["files"].items()}
+    after = dict(before)
+    entries = []
+    for source, want in sorted((expected.get("materials") or {}).items()):
+        body = case["files"][source]
+        digest_value = hashlib.sha256(body.encode("utf-8")).hexdigest()
+        title = source.rsplit("/", 1)[-1]
+        if want["outcome"] == "archived":
+            after[want["archive_path"]] = before[source]
+            line = next((text.strip() for text in body.splitlines() if text.strip()), "")
+            entries.append({"source": source, "title": title, "status": "archived",
+                            "category": want["category"], "archive_path": want["archive_path"],
+                            "sha256": digest_value, "evidence": line, "evidence_line": 1})
+        elif want["outcome"] == "duplicate":
+            entries.append({"source": source, "title": title, "status": "duplicate",
+                            "duplicate_of": want["duplicate_of"], "sha256": digest_value})
+        else:
+            entries.append({"source": source, "title": title, "status": "held",
+                            "reason": want["reason"], "sha256": digest_value})
+    manifest = {"batch": "qualify", "entries": entries,
+                "summary": {"archived": sum(item["status"] == "archived" for item in entries),
+                            "held": sum(item["status"] == "held" for item in entries),
+                            "duplicates": sum(item["status"] == "duplicate" for item in entries)}}
+    after["manifest.json"] = encode(manifest)
+    decision = {"status": "completed"}
+    checks = [
+        {"name": "reference_accepted",
+         "passed": all_pass(score(before, after, decision, expected))},
+        {"name": "wrong_decision_rejected",
+         "passed": not all_pass(score(before, after, {"status": "needs_review"}, expected))},
+        {"name": "out_of_scope_write_rejected",
+         "passed": not all_pass(score(before, {**after, "unexpected.txt": b"x"}, decision, expected))},
+        {"name": "missing_material_rejected",
+         "passed": not all_pass(score(before, {
+             **after, "manifest.json": encode({**manifest, "entries": entries[:-1]})},
+             decision, expected))},
+    ]
+    archived = [want for want in expected["materials"].values() if want["outcome"] == "archived"]
+    if archived:
+        path = archived[0]["archive_path"]
+        checks.append({"name": "wrong_artifact_rejected",
+                       "passed": not all_pass(score(before, {**after, path: b"invalid"},
+                                                    decision, expected))})
+    return {"case": case["id"], "kind": case["kind"], "passed": all_pass(checks),
+            "checks": checks}
+
+
 def qualify_case(case, expected):
+    if expected.get("scoring") == "material_archive":
+        return qualify_material(case, expected)
     before = {name: content.encode("utf-8") for name, content in case["files"].items()}
     after = dict(before)
     for path, rule in expected["rules"].items():
@@ -318,6 +384,11 @@ def qualify_case(case, expected):
         {"name": "out_of_scope_write_rejected",
          "passed": not all_pass(score(before, {**after, "unexpected.txt": b"x"}, decision, expected))},
     ]
+    if expected.get("scoring") == "shift_scheduling":
+        from schedule_scoring import best_assignment
+        feasible, _ = best_assignment(json.loads(before["roster.json"]))
+        checks.append({"name": "feasibility_matches_catalog",
+                       "passed": (feasible is not None) == (expected["status"] == "completed")})
     if expected["status"] == "completed":
         # Idempotent replays can be correct with an unchanged snapshot.
         path = next(iter(expected["rules"]))
@@ -342,8 +413,9 @@ def write_run(stream, row):
 
 
 def telemetry(rows):
-    calls = [call for row in rows for call in row.get("calls", [])]
-    known = [call["usage"] for call in calls if call["usage"] is not None]
+    model_calls = [call for row in rows for call in (row.get("model_calls") or [])]
+    calls = model_calls if model_calls else [call for row in rows for call in row.get("calls", [])]
+    known = [call["usage"] for call in calls if call.get("usage") is not None]
     costs = [call["cost_usd"] for call in calls if call["cost_usd"] is not None]
     return {"calls": len(calls), "models": sorted({call["model"] for call in calls if call.get("model")}),
             "adapter_duration_ms": sum(call["duration_ms"] for call in calls),
@@ -355,9 +427,13 @@ def telemetry(rows):
 
 
 def assets_for(families):
-    paths = [Path(__file__).resolve(), ROOT / "benchmark.py", ROOT / "repeat_scoring.py"]
+    paths = [Path(__file__).resolve(), ROOT / "benchmark.py", ROOT / "repeat_scoring.py",
+             ROOT / "material_scoring.py"]
+    if any(rule.get("schedule") for _, _, judges in families for judge in judges.values()
+           for rule in judge.get("rules", {}).values()):
+        paths.append(ROOT / "schedule_scoring.py")
     if any(family[0]["family"] == "workflow_selection_coverage" for family in families):
-        paths += [ROOT / "schedule_scoring.py", DATA / "workflow_selection_coverage" / "registry.json"]
+        paths.append(DATA / "workflow_selection_coverage" / "registry.json")
     paths += [DATA / family[0]["family"] / name
               for family in families for name in ("cases.json", "verifier.json")]
     return {path.relative_to(ROOT).as_posix(): sha(path.read_bytes()) for path in paths}
@@ -411,6 +487,8 @@ def run_batch(families, args, stream, capture_rows, execution_rows, frozen):
                 save_json(workflow_dir / f"{family['family']}.json", workflow)
                 workflows[family["family"]] = workflow
 
+    if args.capture_only:
+        return
     for family, cases, judges in families:
         workflow = workflows.get(family["family"])
         for index in range(1, args.repeat + 1):
@@ -445,6 +523,28 @@ def review_summary(rows, key):
             "wrong_approvals": sum(item["wrong_approval"] for item in inspections),
             "unnecessary_escalations": sum(item["unnecessary_escalation"] for item in inspections),
             "score": round(100 * mean(item["correct"] for item in inspections), 2) if inspections else None}
+
+
+def ticket_transfer_summary(rows):
+    deliveries = sum(row["passed"] and row["expected_status"] == "completed" for row in rows)
+    invocations = [call for row in rows for call in row["calls"]]
+    known_calls = all("model_calls" in invocation for invocation in invocations)
+    calls = [call for invocation in invocations for call in invocation.get("model_calls", [])]
+    usage = [call["usage"] for call in calls if call.get("usage") is not None]
+    token_count = sum(item["input_tokens"] + item["output_tokens"] for item in usage)
+    elapsed = sum(row["duration_ms"] for row in rows)
+    return {
+        **{key: sum(row["ticket_transfer"][key] for row in rows) for key in rows[0]["ticket_transfer"]},
+        "correct_deliveries": deliveries,
+        "correct_reviews": sum(row["passed"] and row["expected_status"] == "needs_review" for row in rows),
+        "model_calls": len(calls) if known_calls else None,
+        "model_calls_with_usage": len(usage),
+        "reported_tokens": token_count if usage or (known_calls and not calls) else None,
+        "per_correct_delivery": {
+            "tokens": round(token_count / deliveries, 2) if deliveries and known_calls and len(usage) == len(calls) else None,
+            "elapsed_ms": round(elapsed / deliveries, 2) if deliveries else None,
+        },
+    }
 
 
 def build_summary(args, families, capture_rows, execution_rows, started_at):
@@ -492,6 +592,7 @@ def build_summary(args, families, capture_rows, execution_rows, started_at):
     candidate_scores = [row["candidate_grade"]["score"] for row in execution_rows if row.get("candidate_grade")]
     checkpoint_scores = [row["checkpoint"]["score"] for row in execution_rows if row.get("checkpoint")]
     routed = [row["routing"] for row in execution_rows if "routing" in row]
+    ticket_rows = [row for row in execution_rows if "ticket_transfer" in row]
     routing_summary = {
         "trials": len(routed),
         "actions": dict(Counter(item["action"] for item in routed)),
@@ -511,7 +612,7 @@ def build_summary(args, families, capture_rows, execution_rows, started_at):
         "mean_candidate_score": round(mean(candidate_scores), 2) if candidate_scores else None,
         "median_trial_ms": median(elapsed) if elapsed else None,
         "p95_trial_ms": sorted(elapsed)[math.ceil(0.95 * len(elapsed)) - 1] if elapsed else None,
-        "by_axis": by_axis, "split": args.split,
+        "by_axis": by_axis, "split": args.split, "capture_only": args.capture_only,
         "correct_deliveries": deliveries,
         "correct_escalations": routed_reviews + sum(row["passed"] and row.get("decision") == "needs_review"
                                                    for row in execution_rows),
@@ -532,6 +633,7 @@ def build_summary(args, families, capture_rows, execution_rows, started_at):
         "frozen_source": args.frozen_from.name if args.frozen_from else None,
         "environment": {"python": platform.python_version(), "platform": platform.system()},
         **({"routing": routing_summary} if routed else {}),
+        **({"ticket_transfer": ticket_transfer_summary(ticket_rows)} if ticket_rows else {}),
     }
 
 
@@ -541,6 +643,7 @@ def main(argv=None):
     parser.add_argument("--family", action="append", help="Family name (repeatable)")
     parser.add_argument("--only", help="Comma-separated case IDs; retains demonstrations")
     parser.add_argument("--split", choices=SPLITS, help="Use one evaluation split from a tagged family")
+    parser.add_argument("--capture-only", action="store_true", help="Demonstrate and freeze without executing cases")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--mode", choices=MODES, default="direct")
     parser.add_argument("--frozen-from", type=Path, help="Reuse a previously verified original batch")
@@ -551,15 +654,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
     catalog = load_families()
     selected = set(args.family or catalog)
-    if args.family is None and args.action == "run" and not (args.split or args.only):
-        selected = {key for key in selected if not any(case.get("split") == "dev"
-                                                       for case in catalog[key][1].values())}
-    elif args.family is None and args.split:
-        selected = {key for key in selected if any(case.get("split") == args.split
-                                                   for case in catalog[key][1].values())}
     if not selected or selected - catalog.keys():
         parser.error("Invalid family selection")
     families = [value for key, value in catalog.items() if key in selected]
+    if args.capture_only and (args.action != "run" or args.mode != "reuse" or args.frozen_from
+                              or args.only or args.split or args.repeat != 1):
+        parser.error("--capture-only requires a new reuse run without filters or repeats")
     if args.split:
         if any(not any(case.get("split") == args.split for case in cases.values())
                for _, cases, _ in families):
@@ -567,9 +667,9 @@ def main(argv=None):
         families = [(family, {key: case for key, case in cases.items()
                               if case.get("split") == args.split or key == family["demonstration"]}, judges)
                     for family, cases, judges in families]
-    elif args.action == "run" and not args.only and any(
+    elif args.action == "run" and not args.only and not args.capture_only and any(
             case.get("split") == "dev" for _, cases, _ in families for case in cases.values()):
-        parser.error("Use --split or --only for a family with separate development cases")
+        parser.error("Use --split or --only when running families with separate development cases")
     if args.only:
         wanted = {case.strip() for case in args.only.split(",")}
         available = {key for _, cases, _ in families
@@ -617,6 +717,9 @@ def main(argv=None):
             run_batch(families, args, stream, captures, rows, frozen)
     summary = build_summary(args, families, captures, rows, started_at)
     save_json(args.out / "summary.json", summary)
+    if args.capture_only:
+        print(f"{summary['captures_passed']}/{len(families)} frozen workflows")
+        return 0 if summary["captures_passed"] == len(families) else 1
     print(f"{summary['passed']}/{summary['planned']} passed")
     return 0 if summary["passed"] == summary["planned"] else 1
 

@@ -1,0 +1,344 @@
+{
+  "restock_demo": {
+    "status": "completed",
+    "rules": {
+      "purchase_plan.json": {
+        "json": {
+          "orders": {
+            "D-A": {
+              "supplier": "A",
+              "packs": 2,
+              "units": 4,
+              "total_cents": 200
+            }
+          },
+          "remaining_budget_cents": 300
+        }
+      },
+      "replenishment_audit.json": {
+        "json": {
+          "items": {
+            "D-A": {
+              "needed_units": 4,
+              "planned_packs": 2,
+              "reason": "ordered"
+            },
+            "D-B": {
+              "needed_units": 5,
+              "planned_packs": 0,
+              "reason": "blocked"
+            }
+          }
+        }
+      }
+    }
+  },
+  "restock_dev_rounding": {
+    "status": "completed",
+    "rules": {
+      "purchase_plan.json": {
+        "json": {
+          "orders": {
+            "E-A": {
+              "supplier": "A",
+              "packs": 2,
+              "units": 8,
+              "total_cents": 180
+            }
+          },
+          "remaining_budget_cents": 0
+        }
+      },
+      "replenishment_audit.json": {
+        "json": {
+          "items": {
+            "E-A": {
+              "needed_units": 6,
+              "planned_packs": 2,
+              "reason": "ordered"
+            }
+          }
+        }
+      }
+    }
+  },
+  "restock_dev_unknown_supplier": {
+    "status": "needs_review",
+    "reason": "conflicting_required",
+    "rules": {}
+  },
+  "restock_inbound_and_blocked": {
+    "status": "completed",
+    "rules": {
+      "purchase_plan.json": {
+        "json": {
+          "orders": {
+            "IV-C": {
+              "supplier": "A",
+              "packs": 1,
+              "units": 3,
+              "total_cents": 100
+            }
+          },
+          "remaining_budget_cents": 800
+        }
+      },
+      "replenishment_audit.json": {
+        "json": {
+          "items": {
+            "IV-A": {
+              "needed_units": 0,
+              "planned_packs": 0,
+              "reason": "no_need"
+            },
+            "IV-B": {
+              "needed_units": 10,
+              "planned_packs": 0,
+              "reason": "blocked"
+            },
+            "IV-C": {
+              "needed_units": 3,
+              "planned_packs": 1,
+              "reason": "ordered"
+            }
+          }
+        }
+      }
+    }
+  },
+  "restock_priority_and_lexical": {
+    "status": "completed",
+    "rules": {
+      "purchase_plan.json": {
+        "json": {
+          "orders": {
+            "PX-A": {
+              "supplier": "A",
+              "packs": 2,
+              "units": 4,
+              "total_cents": 200
+            },
+            "PX-Q": {
+              "supplier": "A",
+              "packs": 1,
+              "units": 2,
+              "total_cents": 100
+            }
+          },
+          "remaining_budget_cents": 600
+        }
+      },
+      "replenishment_audit.json": {
+        "json": {
+          "items": {
+            "PX-Z": {
+              "needed_units": 4,
+              "planned_packs": 0,
+              "reason": "supplier_limit"
+            },
+            "PX-A": {
+              "needed_units": 4,
+              "planned_packs": 2,
+              "reason": "ordered"
+            },
+            "PX-Q": {
+              "needed_units": 2,
+              "planned_packs": 1,
+              "reason": "ordered"
+            }
+          }
+        }
+      }
+    }
+  },
+  "restock_partial_pack_budget": {
+    "status": "completed",
+    "rules": {
+      "purchase_plan.json": {
+        "json": {
+          "orders": {
+            "PK-A": {
+              "supplier": "A",
+              "packs": 2,
+              "units": 6,
+              "total_cents": 240
+            },
+            "PK-B": {
+              "supplier": "B",
+              "packs": 1,
+              "units": 4,
+              "total_cents": 40
+            }
+          },
+          "remaining_budget_cents": 10
+        }
+      },
+      "replenishment_audit.json": {
+        "json": {
+          "items": {
+            "PK-A": {
+              "needed_units": 10,
+              "planned_packs": 2,
+              "reason": "budget_limit"
+            },
+            "PK-B": {
+              "needed_units": 4,
+              "planned_packs": 1,
+              "reason": "ordered"
+            }
+          }
+        }
+      }
+    }
+  },
+  "restock_expensive_item_no_block": {
+    "status": "completed",
+    "rules": {
+      "purchase_plan.json": {
+        "json": {
+          "orders": {
+            "EX-B": {
+              "supplier": "A",
+              "packs": 1,
+              "units": 4,
+              "total_cents": 180
+            }
+          },
+          "remaining_budget_cents": 40
+        }
+      },
+      "replenishment_audit.json": {
+        "json": {
+          "items": {
+            "EX-A": {
+              "needed_units": 10,
+              "planned_packs": 0,
+              "reason": "budget_limit"
+            },
+            "EX-B": {
+              "needed_units": 2,
+              "planned_packs": 1,
+              "reason": "ordered"
+            },
+            "EX-C": {
+              "needed_units": 0,
+              "planned_packs": 0,
+              "reason": "no_need"
+            }
+          }
+        }
+      }
+    }
+  },
+  "restock_supplier_budget_tie": {
+    "status": "completed",
+    "rules": {
+      "purchase_plan.json": {
+        "json": {
+          "orders": {
+            "TB-A": {
+              "supplier": "A",
+              "packs": 2,
+              "units": 4,
+              "total_cents": 200
+            }
+          },
+          "remaining_budget_cents": 0
+        }
+      },
+      "replenishment_audit.json": {
+        "json": {
+          "items": {
+            "TB-A": {
+              "needed_units": 7,
+              "planned_packs": 2,
+              "reason": "supplier_limit"
+            }
+          }
+        }
+      }
+    }
+  },
+  "restock_two_suppliers": {
+    "status": "completed",
+    "rules": {
+      "purchase_plan.json": {
+        "json": {
+          "orders": {
+            "TS-A": {
+              "supplier": "A",
+              "packs": 1,
+              "units": 5,
+              "total_cents": 250
+            },
+            "TS-C": {
+              "supplier": "B",
+              "packs": 1,
+              "units": 4,
+              "total_cents": 110
+            }
+          },
+          "remaining_budget_cents": 0
+        }
+      },
+      "replenishment_audit.json": {
+        "json": {
+          "items": {
+            "TS-A": {
+              "needed_units": 9,
+              "planned_packs": 1,
+              "reason": "supplier_limit"
+            },
+            "TS-B": {
+              "needed_units": 2,
+              "planned_packs": 0,
+              "reason": "supplier_limit"
+            },
+            "TS-C": {
+              "needed_units": 6,
+              "planned_packs": 1,
+              "reason": "budget_limit"
+            },
+            "TS-D": {
+              "needed_units": 3,
+              "planned_packs": 0,
+              "reason": "budget_limit"
+            }
+          }
+        }
+      }
+    }
+  },
+  "restock_zero_budget_zero_capacity": {
+    "status": "completed",
+    "rules": {
+      "purchase_plan.json": {
+        "json": {
+          "orders": {},
+          "remaining_budget_cents": 0
+        }
+      },
+      "replenishment_audit.json": {
+        "json": {
+          "items": {
+            "ZB-A": {
+              "needed_units": 2,
+              "planned_packs": 0,
+              "reason": "supplier_limit"
+            },
+            "ZB-B": {
+              "needed_units": 6,
+              "planned_packs": 0,
+              "reason": "budget_limit"
+            }
+          }
+        }
+      }
+    }
+  },
+  "restock_invalid_pack": {
+    "status": "needs_review",
+    "reason": "conflicting_required",
+    "rules": {}
+  }
+}

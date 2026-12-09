@@ -1,0 +1,739 @@
+{
+  "dispatch_demo": {
+    "status": "completed",
+    "rules": {
+      "dispatch.json": {
+        "json": {
+          "batch": "batch-dispatch_demo",
+          "ready": {
+            "T101": {
+              "owner": "Lee",
+              "due": "2027-03-11",
+              "priority": "normal",
+              "queue": "north",
+              "source": {
+                "owner": "inbox/changes-a.csv:2",
+                "due": "inbox/original-east.tsv:2",
+                "priority": "inbox/original-east.tsv:2",
+                "queue": "inbox/original-east.tsv:2"
+              }
+            },
+            "T102": {
+              "owner": "Finn",
+              "due": "2027-03-19",
+              "priority": "low",
+              "queue": "east",
+              "source": {
+                "owner": "inbox/original-west.tsv:2",
+                "due": "inbox/changes-a.txt:2",
+                "priority": "inbox/original-west.tsv:2",
+                "queue": "inbox/original-west.tsv:2"
+              }
+            },
+            "T105": {
+              "owner": "Kei",
+              "due": "2027-03-13",
+              "priority": "high",
+              "queue": "port",
+              "source": {
+                "owner": "inbox/original-east.tsv:3",
+                "due": "inbox/original-east.tsv:3",
+                "priority": "inbox/original-east.tsv:3",
+                "queue": "inbox/original-east.tsv:3"
+              }
+            }
+          },
+          "held": {},
+          "summary": {
+            "ready": 3,
+            "held": 0,
+            "by_queue": {
+              "north": 1,
+              "east": 1,
+              "port": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "dispatch_cutoff": {
+    "status": "completed",
+    "rules": {
+      "dispatch.json": {
+        "json": {
+          "batch": "batch-dispatch_cutoff",
+          "ready": {
+            "T101": {
+              "owner": "Jo",
+              "due": "2027-03-11",
+              "priority": "normal",
+              "queue": "north",
+              "source": {
+                "owner": "inbox/changes-a.csv:2",
+                "due": "inbox/original-east.tsv:2",
+                "priority": "inbox/original-east.tsv:2",
+                "queue": "inbox/original-east.tsv:2"
+              }
+            },
+            "T102": {
+              "owner": "Finn",
+              "due": "2027-03-12",
+              "priority": "low",
+              "queue": "west",
+              "source": {
+                "owner": "inbox/original-west.tsv:2",
+                "due": "inbox/original-west.tsv:2",
+                "priority": "inbox/original-west.tsv:2",
+                "queue": "inbox/changes-a.txt:2"
+              }
+            },
+            "T105": {
+              "owner": "Kei",
+              "due": "2027-02-28",
+              "priority": "high",
+              "queue": "port",
+              "source": {
+                "owner": "inbox/original-east.tsv:3",
+                "due": "inbox/changes-a.csv:5",
+                "priority": "inbox/original-east.tsv:3",
+                "queue": "inbox/original-east.tsv:3"
+              }
+            },
+            "T110": {
+              "owner": "Rae",
+              "due": "2027-03-14",
+              "priority": "high",
+              "queue": "south",
+              "source": {
+                "owner": "inbox/changes-a.csv:6",
+                "due": "inbox/original-west.tsv:3",
+                "priority": "inbox/changes-a.txt:4",
+                "queue": "inbox/original-west.tsv:3"
+              }
+            },
+            "T117": {
+              "owner": "Sami",
+              "due": "2027-03-15",
+              "priority": "low",
+              "queue": "north",
+              "source": {
+                "owner": "inbox/original-east.tsv:4",
+                "due": "inbox/original-east.tsv:4",
+                "priority": "inbox/original-east.tsv:4",
+                "queue": "inbox/original-east.tsv:4"
+              }
+            },
+            "T126": {
+              "owner": "Luz",
+              "due": "2027-03-16",
+              "priority": "high",
+              "queue": "east",
+              "source": {
+                "owner": "inbox/original-west.tsv:4",
+                "due": "inbox/original-west.tsv:4",
+                "priority": "inbox/original-west.tsv:4",
+                "queue": "inbox/original-west.tsv:4"
+              }
+            }
+          },
+          "held": {},
+          "summary": {
+            "ready": 6,
+            "held": 0,
+            "by_queue": {
+              "north": 2,
+              "west": 1,
+              "port": 1,
+              "south": 1,
+              "east": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "dispatch_revisions": {
+    "status": "completed",
+    "rules": {
+      "dispatch.json": {
+        "json": {
+          "batch": "batch-dispatch_revisions",
+          "ready": {
+            "T101": {
+              "owner": "Inez",
+              "due": "2027-03-01",
+              "priority": "normal",
+              "queue": "north",
+              "source": {
+                "owner": "inbox/changes-z.csv:2",
+                "due": "inbox/changes-a.txt:2",
+                "priority": "inbox/original-east.tsv:2",
+                "queue": "inbox/original-east.tsv:2"
+              }
+            },
+            "T102": {
+              "owner": "Finn",
+              "due": "2027-03-12",
+              "priority": "low",
+              "queue": "east",
+              "source": {
+                "owner": "inbox/original-west.tsv:2",
+                "due": "inbox/original-west.tsv:2",
+                "priority": "inbox/original-west.tsv:2",
+                "queue": "inbox/original-west.tsv:2"
+              }
+            },
+            "T105": {
+              "owner": "Eli",
+              "due": "2027-03-13",
+              "priority": "low",
+              "queue": "port",
+              "source": {
+                "owner": "inbox/changes-a.csv:2",
+                "due": "inbox/original-east.tsv:3",
+                "priority": "inbox/changes-a.txt:3",
+                "queue": "inbox/original-east.tsv:3"
+              }
+            },
+            "T110": {
+              "owner": "Nora",
+              "due": "2027-03-14",
+              "priority": "normal",
+              "queue": "west",
+              "source": {
+                "owner": "inbox/original-west.tsv:3",
+                "due": "inbox/original-west.tsv:3",
+                "priority": "inbox/original-west.tsv:3",
+                "queue": "inbox/changes-a.csv:3"
+              }
+            },
+            "T117": {
+              "owner": "Sami",
+              "due": "2027-03-15",
+              "priority": "low",
+              "queue": "north",
+              "source": {
+                "owner": "inbox/original-east.tsv:4",
+                "due": "inbox/original-east.tsv:4",
+                "priority": "inbox/original-east.tsv:4",
+                "queue": "inbox/original-east.tsv:4"
+              }
+            },
+            "T126": {
+              "owner": "Luz",
+              "due": "2027-03-16",
+              "priority": "high",
+              "queue": "east",
+              "source": {
+                "owner": "inbox/original-west.tsv:4",
+                "due": "inbox/original-west.tsv:4",
+                "priority": "inbox/changes-a.csv:4",
+                "queue": "inbox/original-west.tsv:4"
+              }
+            },
+            "T137": {
+              "owner": "Kai",
+              "due": "2027-04-01",
+              "priority": "normal",
+              "queue": "port",
+              "source": {
+                "owner": "inbox/changes-a.txt:4",
+                "due": "inbox/changes-z.csv:4",
+                "priority": "inbox/original-east.tsv:5",
+                "queue": "inbox/original-east.tsv:5"
+              }
+            }
+          },
+          "held": {},
+          "summary": {
+            "ready": 7,
+            "held": 0,
+            "by_queue": {
+              "north": 2,
+              "east": 2,
+              "port": 2,
+              "west": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "dispatch_ties": {
+    "status": "completed",
+    "rules": {
+      "dispatch.json": {
+        "json": {
+          "batch": "batch-dispatch_ties",
+          "ready": {
+            "T102": {
+              "owner": "Finn",
+              "due": "2027-03-21",
+              "priority": "low",
+              "queue": "east",
+              "source": {
+                "owner": "inbox/original-west.tsv:2",
+                "due": "inbox/changes-a.txt:2",
+                "priority": "inbox/original-west.tsv:2",
+                "queue": "inbox/original-west.tsv:2"
+              }
+            },
+            "T105": {
+              "owner": "Kei",
+              "due": "2027-03-13",
+              "priority": "high",
+              "queue": "east",
+              "source": {
+                "owner": "inbox/original-east.tsv:3",
+                "due": "inbox/original-east.tsv:3",
+                "priority": "inbox/original-east.tsv:3",
+                "queue": "inbox/changes-a.csv:3"
+              }
+            },
+            "T110": {
+              "owner": "Nora",
+              "due": "2027-03-14",
+              "priority": "low",
+              "queue": "south",
+              "source": {
+                "owner": "inbox/original-west.tsv:3",
+                "due": "inbox/original-west.tsv:3",
+                "priority": "inbox/changes-a.csv:4",
+                "queue": "inbox/original-west.tsv:3"
+              }
+            },
+            "T117": {
+              "owner": "Sami",
+              "due": "2027-03-15",
+              "priority": "low",
+              "queue": "north",
+              "source": {
+                "owner": "inbox/original-east.tsv:4",
+                "due": "inbox/original-east.tsv:4",
+                "priority": "inbox/original-east.tsv:4",
+                "queue": "inbox/original-east.tsv:4"
+              }
+            },
+            "T126": {
+              "owner": "Luz",
+              "due": "2027-03-16",
+              "priority": "high",
+              "queue": "port",
+              "source": {
+                "owner": "inbox/original-west.tsv:4",
+                "due": "inbox/original-west.tsv:4",
+                "priority": "inbox/original-west.tsv:4",
+                "queue": "inbox/changes-a.txt:4"
+              }
+            }
+          },
+          "held": {
+            "T101": {
+              "reason": "conflicting_required",
+              "fields": [
+                "owner"
+              ]
+            }
+          },
+          "summary": {
+            "ready": 5,
+            "held": 1,
+            "by_queue": {
+              "east": 2,
+              "south": 1,
+              "north": 1,
+              "port": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "dispatch_clears": {
+    "status": "completed",
+    "rules": {
+      "dispatch.json": {
+        "json": {
+          "batch": "batch-dispatch_clears",
+          "ready": {
+            "T110": {
+              "owner": "Nora",
+              "due": "2027-03-18",
+              "priority": "normal",
+              "queue": "south",
+              "source": {
+                "owner": "inbox/original-west.tsv:3",
+                "due": "inbox/changes-a.txt:4",
+                "priority": "inbox/original-west.tsv:3",
+                "queue": "inbox/original-west.tsv:3"
+              }
+            },
+            "T126": {
+              "owner": "Luz",
+              "due": "2027-03-16",
+              "priority": "high",
+              "queue": "east",
+              "source": {
+                "owner": "inbox/original-west.tsv:4",
+                "due": "inbox/original-west.tsv:4",
+                "priority": "inbox/original-west.tsv:4",
+                "queue": "inbox/original-west.tsv:4"
+              }
+            }
+          },
+          "held": {
+            "T101": {
+              "reason": "missing_required",
+              "fields": [
+                "owner"
+              ]
+            },
+            "T102": {
+              "reason": "missing_required",
+              "fields": [
+                "due"
+              ]
+            },
+            "T105": {
+              "reason": "unsupported_category",
+              "fields": [
+                "queue"
+              ]
+            },
+            "T117": {
+              "reason": "conflicting_required",
+              "fields": [
+                "owner"
+              ]
+            }
+          },
+          "summary": {
+            "ready": 2,
+            "held": 4,
+            "by_queue": {
+              "south": 1,
+              "east": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "dispatch_sources": {
+    "status": "completed",
+    "rules": {
+      "dispatch.json": {
+        "json": {
+          "batch": "batch-dispatch_sources",
+          "ready": {
+            "T101": {
+              "owner": "Mira",
+              "due": "2027-03-11",
+              "priority": "normal",
+              "queue": "north",
+              "source": {
+                "owner": "inbox/changes-a.txt:2",
+                "due": "inbox/original-east.tsv:2",
+                "priority": "inbox/original-east.tsv:2",
+                "queue": "inbox/original-east.tsv:2"
+              }
+            },
+            "T102": {
+              "owner": "Bea",
+              "due": "2027-03-12",
+              "priority": "low",
+              "queue": "east",
+              "source": {
+                "owner": "inbox/changes-b.csv:2",
+                "due": "inbox/original-west.tsv:2",
+                "priority": "inbox/original-west.tsv:2",
+                "queue": "inbox/original-west.tsv:2"
+              }
+            },
+            "T105": {
+              "owner": "Kei",
+              "due": "2027-04-02",
+              "priority": "high",
+              "queue": "port",
+              "source": {
+                "owner": "inbox/original-east.tsv:3",
+                "due": "inbox/changes-b.txt:2",
+                "priority": "inbox/original-east.tsv:3",
+                "queue": "inbox/original-east.tsv:3"
+              }
+            },
+            "T110": {
+              "owner": "Nora",
+              "due": "2027-03-14",
+              "priority": "normal",
+              "queue": "port",
+              "source": {
+                "owner": "inbox/original-west.tsv:3",
+                "due": "inbox/original-west.tsv:3",
+                "priority": "inbox/original-west.tsv:3",
+                "queue": "inbox/changes-b.txt:3"
+              }
+            },
+            "T117": {
+              "owner": "Sami",
+              "due": "2027-03-15",
+              "priority": "high",
+              "queue": "north",
+              "source": {
+                "owner": "inbox/original-east.tsv:4",
+                "due": "inbox/original-east.tsv:4",
+                "priority": "inbox/changes-b.csv:3",
+                "queue": "inbox/original-east.tsv:4"
+              }
+            },
+            "T126": {
+              "owner": "Luz",
+              "due": "2027-04-03",
+              "priority": "high",
+              "queue": "east",
+              "source": {
+                "owner": "inbox/original-west.tsv:4",
+                "due": "inbox/changes-a.csv:3",
+                "priority": "inbox/original-west.tsv:4",
+                "queue": "inbox/original-west.tsv:4"
+              }
+            },
+            "T137": {
+              "owner": "Mio",
+              "due": "2027-03-17",
+              "priority": "normal",
+              "queue": "port",
+              "source": {
+                "owner": "inbox/changes-a.csv:4",
+                "due": "inbox/original-east.tsv:5",
+                "priority": "inbox/original-east.tsv:5",
+                "queue": "inbox/original-east.tsv:5"
+              }
+            },
+            "T150": {
+              "owner": "Alix",
+              "due": "2027-03-18",
+              "priority": "low",
+              "queue": "port",
+              "source": {
+                "owner": "inbox/original-west.tsv:5",
+                "due": "inbox/original-west.tsv:5",
+                "priority": "inbox/original-west.tsv:5",
+                "queue": "inbox/changes-a.txt:3"
+              }
+            }
+          },
+          "held": {},
+          "summary": {
+            "ready": 8,
+            "held": 0,
+            "by_queue": {
+              "north": 2,
+              "east": 2,
+              "port": 4
+            }
+          }
+        }
+      }
+    }
+  },
+  "dispatch_new_cutoff": {
+    "status": "completed",
+    "rules": {
+      "dispatch.json": {
+        "json": {
+          "batch": "batch-dispatch_new_cutoff",
+          "ready": {
+            "T101": {
+              "owner": "Mira",
+              "due": "2027-03-11",
+              "priority": "normal",
+              "queue": "west",
+              "source": {
+                "owner": "inbox/original-east.tsv:2",
+                "due": "inbox/original-east.tsv:2",
+                "priority": "inbox/original-east.tsv:2",
+                "queue": "inbox/changes-a.csv:2"
+              }
+            },
+            "T102": {
+              "owner": "Vik",
+              "due": "2027-03-12",
+              "priority": "low",
+              "queue": "east",
+              "source": {
+                "owner": "inbox/changes-a.txt:2",
+                "due": "inbox/original-west.tsv:2",
+                "priority": "inbox/original-west.tsv:2",
+                "queue": "inbox/original-west.tsv:2"
+              }
+            },
+            "T105": {
+              "owner": "Kei",
+              "due": "2027-03-13",
+              "priority": "high",
+              "queue": "port",
+              "source": {
+                "owner": "inbox/original-east.tsv:3",
+                "due": "inbox/original-east.tsv:3",
+                "priority": "inbox/original-east.tsv:3",
+                "queue": "inbox/original-east.tsv:3"
+              }
+            },
+            "T110": {
+              "owner": "Nora",
+              "due": "2027-03-14",
+              "priority": "normal",
+              "queue": "south",
+              "source": {
+                "owner": "inbox/original-west.tsv:3",
+                "due": "inbox/original-west.tsv:3",
+                "priority": "inbox/original-west.tsv:3",
+                "queue": "inbox/changes-a.txt:3"
+              }
+            },
+            "T126": {
+              "owner": "Luz",
+              "due": "2027-03-16",
+              "priority": "high",
+              "queue": "east",
+              "source": {
+                "owner": "inbox/original-west.tsv:4",
+                "due": "inbox/original-west.tsv:4",
+                "priority": "inbox/changes-a.csv:6",
+                "queue": "inbox/original-west.tsv:4"
+              }
+            },
+            "T137": {
+              "owner": "Teo",
+              "due": "2027-03-17",
+              "priority": "low",
+              "queue": "port",
+              "source": {
+                "owner": "inbox/original-east.tsv:5",
+                "due": "inbox/original-east.tsv:5",
+                "priority": "inbox/changes-a.csv:7",
+                "queue": "inbox/original-east.tsv:5"
+              }
+            },
+            "T150": {
+              "owner": "Liu",
+              "due": "2027-04-07",
+              "priority": "low",
+              "queue": "south",
+              "source": {
+                "owner": "inbox/changes-a.txt:4",
+                "due": "inbox/changes-a.txt:5",
+                "priority": "inbox/original-west.tsv:5",
+                "queue": "inbox/original-west.tsv:5"
+              }
+            }
+          },
+          "held": {
+            "T117": {
+              "reason": "missing_required",
+              "fields": [
+                "due"
+              ]
+            }
+          },
+          "summary": {
+            "ready": 7,
+            "held": 1,
+            "by_queue": {
+              "west": 1,
+              "east": 2,
+              "port": 2,
+              "south": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "dispatch_mixed_exceptions": {
+    "status": "completed",
+    "rules": {
+      "dispatch.json": {
+        "json": {
+          "batch": "batch-dispatch_mixed_exceptions",
+          "ready": {
+            "T110": {
+              "owner": "Maya",
+              "due": "2027-03-17",
+              "priority": "normal",
+              "queue": "south",
+              "source": {
+                "owner": "inbox/changes-a.csv:6",
+                "due": "inbox/changes-a.txt:3",
+                "priority": "inbox/original-west.tsv:3",
+                "queue": "inbox/original-west.tsv:3"
+              }
+            },
+            "T117": {
+              "owner": "Sami",
+              "due": "2027-03-15",
+              "priority": "low",
+              "queue": "port",
+              "source": {
+                "owner": "inbox/original-east.tsv:4",
+                "due": "inbox/original-east.tsv:4",
+                "priority": "inbox/original-east.tsv:4",
+                "queue": "inbox/changes-a.csv:7"
+              }
+            },
+            "T126": {
+              "owner": "Luz",
+              "due": "2027-03-16",
+              "priority": "high",
+              "queue": "east",
+              "source": {
+                "owner": "inbox/original-west.tsv:4",
+                "due": "inbox/original-west.tsv:4",
+                "priority": "inbox/original-west.tsv:4",
+                "queue": "inbox/original-west.tsv:4"
+              }
+            }
+          },
+          "held": {
+            "T101": {
+              "reason": "unsupported_category",
+              "fields": [
+                "priority",
+                "queue"
+              ]
+            },
+            "T102": {
+              "reason": "missing_required",
+              "fields": [
+                "owner",
+                "queue"
+              ]
+            },
+            "T105": {
+              "reason": "conflicting_required",
+              "fields": [
+                "queue"
+              ]
+            }
+          },
+          "summary": {
+            "ready": 3,
+            "held": 3,
+            "by_queue": {
+              "south": 1,
+              "port": 1,
+              "east": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "dispatch_duplicate": {
+    "status": "needs_review",
+    "reason": "conflicting_required",
+    "rules": {}
+  }
+}

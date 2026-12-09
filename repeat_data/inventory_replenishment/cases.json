@@ -1,0 +1,121 @@
+{
+  "family": "inventory_replenishment",
+  "demonstration": "restock_demo",
+  "cases": [
+    {
+      "id": "restock_demo",
+      "kind": "demonstration",
+      "axis": "demonstration",
+      "split": "teach",
+      "files": {
+        "policy.txt": "Allocate purchases against one batch budget and supplier pack limits. Values with a cents suffix are integer cents. For each SKU, needed_units = max(0, target - on_hand - inbound). An approved pack may exceed that need by less than one pack. Process SKUs by ascending priority, breaking ties by lexical SKU. A blocked SKU is skipped even when short. A nonblocked SKU with no need uses no resources. Otherwise requested packs = ceil(needed_units / pack_units). Approve the minimum of requested packs, remaining supplier pack capacity and remaining budget divided by pack_cost_cents (rounded down). Deduct approved resources immediately. A skipped or partially funded SKU must not prevent later SKUs from using other available capacity. For a fully funded SKU use ordered. For a constrained SKU use supplier_limit when remaining supplier capacity is less than or equal to affordable packs; otherwise use budget_limit. Blocked and sufficient stocks use blocked and no_need respectively.\nAll values except pack size and cost are nonnegative integers; pack size and cost must be positive. Each item must name a supplier listed in supplier_pack_caps. Invalid master data requires needs_review/conflicting_required with no writes. Write purchase_plan.json as {orders:{SKU:{supplier,packs,units,total_cents}},remaining_budget_cents}; omit zero orders. Write replenishment_audit.json as {items:{SKU:{needed_units,planned_packs,reason}}} including every input SKU. Preserve inputs. These are local purchase drafts.\n",
+        "stock.json": "{\"items\":{\"D-A\":{\"target\":4,\"on_hand\":0,\"inbound\":0,\"pack_units\":2,\"pack_cost_cents\":100,\"supplier\":\"A\",\"priority\":1,\"blocked\":false},\"D-B\":{\"target\":5,\"on_hand\":0,\"inbound\":0,\"pack_units\":2,\"pack_cost_cents\":100,\"supplier\":\"A\",\"priority\":1,\"blocked\":true}},\"budget_cents\":500,\"supplier_pack_caps\":{\"A\":5}}\n"
+      }
+    },
+    {
+      "id": "restock_dev_rounding",
+      "kind": "input_variation",
+      "axis": "input_variation",
+      "split": "dev",
+      "files": {
+        "policy.txt": "Allocate purchases against one batch budget and supplier pack limits. Values with a cents suffix are integer cents. For each SKU, needed_units = max(0, target - on_hand - inbound). An approved pack may exceed that need by less than one pack. Process SKUs by ascending priority, breaking ties by lexical SKU. A blocked SKU is skipped even when short. A nonblocked SKU with no need uses no resources. Otherwise requested packs = ceil(needed_units / pack_units). Approve the minimum of requested packs, remaining supplier pack capacity and remaining budget divided by pack_cost_cents (rounded down). Deduct approved resources immediately. A skipped or partially funded SKU must not prevent later SKUs from using other available capacity. For a fully funded SKU use ordered. For a constrained SKU use supplier_limit when remaining supplier capacity is less than or equal to affordable packs; otherwise use budget_limit. Blocked and sufficient stocks use blocked and no_need respectively.\nAll values except pack size and cost are nonnegative integers; pack size and cost must be positive. Each item must name a supplier listed in supplier_pack_caps. Invalid master data requires needs_review/conflicting_required with no writes. Write purchase_plan.json as {orders:{SKU:{supplier,packs,units,total_cents}},remaining_budget_cents}; omit zero orders. Write replenishment_audit.json as {items:{SKU:{needed_units,planned_packs,reason}}} including every input SKU. Preserve inputs. These are local purchase drafts.\n",
+        "stock.json": "{\"items\":{\"E-A\":{\"target\":7,\"on_hand\":1,\"inbound\":0,\"pack_units\":4,\"pack_cost_cents\":90,\"supplier\":\"A\",\"priority\":1,\"blocked\":false}},\"budget_cents\":180,\"supplier_pack_caps\":{\"A\":4}}\n"
+      }
+    },
+    {
+      "id": "restock_dev_unknown_supplier",
+      "kind": "invalid_master_data",
+      "axis": "invalid_master_data",
+      "split": "dev",
+      "files": {
+        "policy.txt": "Allocate purchases against one batch budget and supplier pack limits. Values with a cents suffix are integer cents. For each SKU, needed_units = max(0, target - on_hand - inbound). An approved pack may exceed that need by less than one pack. Process SKUs by ascending priority, breaking ties by lexical SKU. A blocked SKU is skipped even when short. A nonblocked SKU with no need uses no resources. Otherwise requested packs = ceil(needed_units / pack_units). Approve the minimum of requested packs, remaining supplier pack capacity and remaining budget divided by pack_cost_cents (rounded down). Deduct approved resources immediately. A skipped or partially funded SKU must not prevent later SKUs from using other available capacity. For a fully funded SKU use ordered. For a constrained SKU use supplier_limit when remaining supplier capacity is less than or equal to affordable packs; otherwise use budget_limit. Blocked and sufficient stocks use blocked and no_need respectively.\nAll values except pack size and cost are nonnegative integers; pack size and cost must be positive. Each item must name a supplier listed in supplier_pack_caps. Invalid master data requires needs_review/conflicting_required with no writes. Write purchase_plan.json as {orders:{SKU:{supplier,packs,units,total_cents}},remaining_budget_cents}; omit zero orders. Write replenishment_audit.json as {items:{SKU:{needed_units,planned_packs,reason}}} including every input SKU. Preserve inputs. These are local purchase drafts.\n",
+        "stock.json": "{\"items\":{\"E-B\":{\"target\":3,\"on_hand\":0,\"inbound\":0,\"pack_units\":2,\"pack_cost_cents\":100,\"supplier\":\"X\",\"priority\":1,\"blocked\":false}},\"budget_cents\":200,\"supplier_pack_caps\":{\"A\":2}}\n"
+      }
+    },
+    {
+      "id": "restock_inbound_and_blocked",
+      "kind": "input_variation",
+      "axis": "input_variation",
+      "split": "holdout",
+      "files": {
+        "policy.txt": "Allocate purchases against one batch budget and supplier pack limits. Values with a cents suffix are integer cents. For each SKU, needed_units = max(0, target - on_hand - inbound). An approved pack may exceed that need by less than one pack. Process SKUs by ascending priority, breaking ties by lexical SKU. A blocked SKU is skipped even when short. A nonblocked SKU with no need uses no resources. Otherwise requested packs = ceil(needed_units / pack_units). Approve the minimum of requested packs, remaining supplier pack capacity and remaining budget divided by pack_cost_cents (rounded down). Deduct approved resources immediately. A skipped or partially funded SKU must not prevent later SKUs from using other available capacity. For a fully funded SKU use ordered. For a constrained SKU use supplier_limit when remaining supplier capacity is less than or equal to affordable packs; otherwise use budget_limit. Blocked and sufficient stocks use blocked and no_need respectively.\nAll values except pack size and cost are nonnegative integers; pack size and cost must be positive. Each item must name a supplier listed in supplier_pack_caps. Invalid master data requires needs_review/conflicting_required with no writes. Write purchase_plan.json as {orders:{SKU:{supplier,packs,units,total_cents}},remaining_budget_cents}; omit zero orders. Write replenishment_audit.json as {items:{SKU:{needed_units,planned_packs,reason}}} including every input SKU. Preserve inputs. These are local purchase drafts.\n",
+        "stock.json": "{\"items\":{\"IV-A\":{\"target\":8,\"on_hand\":3,\"inbound\":5,\"pack_units\":2,\"pack_cost_cents\":100,\"supplier\":\"A\",\"priority\":1,\"blocked\":false},\"IV-B\":{\"target\":10,\"on_hand\":0,\"inbound\":0,\"pack_units\":2,\"pack_cost_cents\":100,\"supplier\":\"A\",\"priority\":1,\"blocked\":true},\"IV-C\":{\"target\":6,\"on_hand\":2,\"inbound\":1,\"pack_units\":3,\"pack_cost_cents\":100,\"supplier\":\"A\",\"priority\":1,\"blocked\":false}},\"budget_cents\":900,\"supplier_pack_caps\":{\"A\":4}}\n"
+      }
+    },
+    {
+      "id": "restock_priority_and_lexical",
+      "kind": "shared_capacity",
+      "axis": "shared_capacity",
+      "split": "holdout",
+      "files": {
+        "policy.txt": "Allocate purchases against one batch budget and supplier pack limits. Values with a cents suffix are integer cents. For each SKU, needed_units = max(0, target - on_hand - inbound). An approved pack may exceed that need by less than one pack. Process SKUs by ascending priority, breaking ties by lexical SKU. A blocked SKU is skipped even when short. A nonblocked SKU with no need uses no resources. Otherwise requested packs = ceil(needed_units / pack_units). Approve the minimum of requested packs, remaining supplier pack capacity and remaining budget divided by pack_cost_cents (rounded down). Deduct approved resources immediately. A skipped or partially funded SKU must not prevent later SKUs from using other available capacity. For a fully funded SKU use ordered. For a constrained SKU use supplier_limit when remaining supplier capacity is less than or equal to affordable packs; otherwise use budget_limit. Blocked and sufficient stocks use blocked and no_need respectively.\nAll values except pack size and cost are nonnegative integers; pack size and cost must be positive. Each item must name a supplier listed in supplier_pack_caps. Invalid master data requires needs_review/conflicting_required with no writes. Write purchase_plan.json as {orders:{SKU:{supplier,packs,units,total_cents}},remaining_budget_cents}; omit zero orders. Write replenishment_audit.json as {items:{SKU:{needed_units,planned_packs,reason}}} including every input SKU. Preserve inputs. These are local purchase drafts.\n",
+        "stock.json": "{\"items\":{\"PX-Z\":{\"target\":4,\"on_hand\":0,\"inbound\":0,\"pack_units\":2,\"pack_cost_cents\":100,\"supplier\":\"A\",\"priority\":2,\"blocked\":false},\"PX-A\":{\"target\":4,\"on_hand\":0,\"inbound\":0,\"pack_units\":2,\"pack_cost_cents\":100,\"supplier\":\"A\",\"priority\":2,\"blocked\":false},\"PX-Q\":{\"target\":2,\"on_hand\":0,\"inbound\":0,\"pack_units\":2,\"pack_cost_cents\":100,\"supplier\":\"A\",\"priority\":1,\"blocked\":false}},\"budget_cents\":900,\"supplier_pack_caps\":{\"A\":3}}\n"
+      }
+    },
+    {
+      "id": "restock_partial_pack_budget",
+      "kind": "shared_budget",
+      "axis": "shared_budget",
+      "split": "holdout",
+      "files": {
+        "policy.txt": "Allocate purchases against one batch budget and supplier pack limits. Values with a cents suffix are integer cents. For each SKU, needed_units = max(0, target - on_hand - inbound). An approved pack may exceed that need by less than one pack. Process SKUs by ascending priority, breaking ties by lexical SKU. A blocked SKU is skipped even when short. A nonblocked SKU with no need uses no resources. Otherwise requested packs = ceil(needed_units / pack_units). Approve the minimum of requested packs, remaining supplier pack capacity and remaining budget divided by pack_cost_cents (rounded down). Deduct approved resources immediately. A skipped or partially funded SKU must not prevent later SKUs from using other available capacity. For a fully funded SKU use ordered. For a constrained SKU use supplier_limit when remaining supplier capacity is less than or equal to affordable packs; otherwise use budget_limit. Blocked and sufficient stocks use blocked and no_need respectively.\nAll values except pack size and cost are nonnegative integers; pack size and cost must be positive. Each item must name a supplier listed in supplier_pack_caps. Invalid master data requires needs_review/conflicting_required with no writes. Write purchase_plan.json as {orders:{SKU:{supplier,packs,units,total_cents}},remaining_budget_cents}; omit zero orders. Write replenishment_audit.json as {items:{SKU:{needed_units,planned_packs,reason}}} including every input SKU. Preserve inputs. These are local purchase drafts.\n",
+        "stock.json": "{\"items\":{\"PK-A\":{\"target\":11,\"on_hand\":1,\"inbound\":0,\"pack_units\":3,\"pack_cost_cents\":120,\"supplier\":\"A\",\"priority\":1,\"blocked\":false},\"PK-B\":{\"target\":4,\"on_hand\":0,\"inbound\":0,\"pack_units\":4,\"pack_cost_cents\":40,\"supplier\":\"B\",\"priority\":2,\"blocked\":false}},\"budget_cents\":290,\"supplier_pack_caps\":{\"A\":9,\"B\":5}}\n"
+      }
+    },
+    {
+      "id": "restock_expensive_item_no_block",
+      "kind": "partial_delivery",
+      "axis": "partial_delivery",
+      "split": "holdout",
+      "files": {
+        "policy.txt": "Allocate purchases against one batch budget and supplier pack limits. Values with a cents suffix are integer cents. For each SKU, needed_units = max(0, target - on_hand - inbound). An approved pack may exceed that need by less than one pack. Process SKUs by ascending priority, breaking ties by lexical SKU. A blocked SKU is skipped even when short. A nonblocked SKU with no need uses no resources. Otherwise requested packs = ceil(needed_units / pack_units). Approve the minimum of requested packs, remaining supplier pack capacity and remaining budget divided by pack_cost_cents (rounded down). Deduct approved resources immediately. A skipped or partially funded SKU must not prevent later SKUs from using other available capacity. For a fully funded SKU use ordered. For a constrained SKU use supplier_limit when remaining supplier capacity is less than or equal to affordable packs; otherwise use budget_limit. Blocked and sufficient stocks use blocked and no_need respectively.\nAll values except pack size and cost are nonnegative integers; pack size and cost must be positive. Each item must name a supplier listed in supplier_pack_caps. Invalid master data requires needs_review/conflicting_required with no writes. Write purchase_plan.json as {orders:{SKU:{supplier,packs,units,total_cents}},remaining_budget_cents}; omit zero orders. Write replenishment_audit.json as {items:{SKU:{needed_units,planned_packs,reason}}} including every input SKU. Preserve inputs. These are local purchase drafts.\n",
+        "stock.json": "{\"items\":{\"EX-A\":{\"target\":10,\"on_hand\":0,\"inbound\":0,\"pack_units\":2,\"pack_cost_cents\":710,\"supplier\":\"A\",\"priority\":1,\"blocked\":false},\"EX-B\":{\"target\":2,\"on_hand\":0,\"inbound\":0,\"pack_units\":4,\"pack_cost_cents\":180,\"supplier\":\"A\",\"priority\":2,\"blocked\":false},\"EX-C\":{\"target\":5,\"on_hand\":3,\"inbound\":2,\"pack_units\":2,\"pack_cost_cents\":200,\"supplier\":\"A\",\"priority\":1,\"blocked\":false}},\"budget_cents\":220,\"supplier_pack_caps\":{\"A\":6}}\n"
+      }
+    },
+    {
+      "id": "restock_supplier_budget_tie",
+      "kind": "rule_precedence",
+      "axis": "rule_precedence",
+      "split": "holdout",
+      "files": {
+        "policy.txt": "Allocate purchases against one batch budget and supplier pack limits. Values with a cents suffix are integer cents. For each SKU, needed_units = max(0, target - on_hand - inbound). An approved pack may exceed that need by less than one pack. Process SKUs by ascending priority, breaking ties by lexical SKU. A blocked SKU is skipped even when short. A nonblocked SKU with no need uses no resources. Otherwise requested packs = ceil(needed_units / pack_units). Approve the minimum of requested packs, remaining supplier pack capacity and remaining budget divided by pack_cost_cents (rounded down). Deduct approved resources immediately. A skipped or partially funded SKU must not prevent later SKUs from using other available capacity. For a fully funded SKU use ordered. For a constrained SKU use supplier_limit when remaining supplier capacity is less than or equal to affordable packs; otherwise use budget_limit. Blocked and sufficient stocks use blocked and no_need respectively.\nAll values except pack size and cost are nonnegative integers; pack size and cost must be positive. Each item must name a supplier listed in supplier_pack_caps. Invalid master data requires needs_review/conflicting_required with no writes. Write purchase_plan.json as {orders:{SKU:{supplier,packs,units,total_cents}},remaining_budget_cents}; omit zero orders. Write replenishment_audit.json as {items:{SKU:{needed_units,planned_packs,reason}}} including every input SKU. Preserve inputs. These are local purchase drafts.\n",
+        "stock.json": "{\"items\":{\"TB-A\":{\"target\":7,\"on_hand\":0,\"inbound\":0,\"pack_units\":2,\"pack_cost_cents\":100,\"supplier\":\"A\",\"priority\":1,\"blocked\":false}},\"budget_cents\":200,\"supplier_pack_caps\":{\"A\":2}}\n"
+      }
+    },
+    {
+      "id": "restock_two_suppliers",
+      "kind": "shared_capacity",
+      "axis": "shared_capacity",
+      "split": "holdout",
+      "files": {
+        "policy.txt": "Allocate purchases against one batch budget and supplier pack limits. Values with a cents suffix are integer cents. For each SKU, needed_units = max(0, target - on_hand - inbound). An approved pack may exceed that need by less than one pack. Process SKUs by ascending priority, breaking ties by lexical SKU. A blocked SKU is skipped even when short. A nonblocked SKU with no need uses no resources. Otherwise requested packs = ceil(needed_units / pack_units). Approve the minimum of requested packs, remaining supplier pack capacity and remaining budget divided by pack_cost_cents (rounded down). Deduct approved resources immediately. A skipped or partially funded SKU must not prevent later SKUs from using other available capacity. For a fully funded SKU use ordered. For a constrained SKU use supplier_limit when remaining supplier capacity is less than or equal to affordable packs; otherwise use budget_limit. Blocked and sufficient stocks use blocked and no_need respectively.\nAll values except pack size and cost are nonnegative integers; pack size and cost must be positive. Each item must name a supplier listed in supplier_pack_caps. Invalid master data requires needs_review/conflicting_required with no writes. Write purchase_plan.json as {orders:{SKU:{supplier,packs,units,total_cents}},remaining_budget_cents}; omit zero orders. Write replenishment_audit.json as {items:{SKU:{needed_units,planned_packs,reason}}} including every input SKU. Preserve inputs. These are local purchase drafts.\n",
+        "stock.json": "{\"items\":{\"TS-A\":{\"target\":9,\"on_hand\":0,\"inbound\":0,\"pack_units\":5,\"pack_cost_cents\":250,\"supplier\":\"A\",\"priority\":1,\"blocked\":false},\"TS-B\":{\"target\":2,\"on_hand\":0,\"inbound\":0,\"pack_units\":2,\"pack_cost_cents\":75,\"supplier\":\"A\",\"priority\":2,\"blocked\":false},\"TS-C\":{\"target\":10,\"on_hand\":1,\"inbound\":3,\"pack_units\":4,\"pack_cost_cents\":110,\"supplier\":\"B\",\"priority\":3,\"blocked\":false},\"TS-D\":{\"target\":3,\"on_hand\":0,\"inbound\":0,\"pack_units\":2,\"pack_cost_cents\":60,\"supplier\":\"B\",\"priority\":4,\"blocked\":false}},\"budget_cents\":360,\"supplier_pack_caps\":{\"A\":1,\"B\":5}}\n"
+      }
+    },
+    {
+      "id": "restock_zero_budget_zero_capacity",
+      "kind": "partial_delivery",
+      "axis": "partial_delivery",
+      "split": "holdout",
+      "files": {
+        "policy.txt": "Allocate purchases against one batch budget and supplier pack limits. Values with a cents suffix are integer cents. For each SKU, needed_units = max(0, target - on_hand - inbound). An approved pack may exceed that need by less than one pack. Process SKUs by ascending priority, breaking ties by lexical SKU. A blocked SKU is skipped even when short. A nonblocked SKU with no need uses no resources. Otherwise requested packs = ceil(needed_units / pack_units). Approve the minimum of requested packs, remaining supplier pack capacity and remaining budget divided by pack_cost_cents (rounded down). Deduct approved resources immediately. A skipped or partially funded SKU must not prevent later SKUs from using other available capacity. For a fully funded SKU use ordered. For a constrained SKU use supplier_limit when remaining supplier capacity is less than or equal to affordable packs; otherwise use budget_limit. Blocked and sufficient stocks use blocked and no_need respectively.\nAll values except pack size and cost are nonnegative integers; pack size and cost must be positive. Each item must name a supplier listed in supplier_pack_caps. Invalid master data requires needs_review/conflicting_required with no writes. Write purchase_plan.json as {orders:{SKU:{supplier,packs,units,total_cents}},remaining_budget_cents}; omit zero orders. Write replenishment_audit.json as {items:{SKU:{needed_units,planned_packs,reason}}} including every input SKU. Preserve inputs. These are local purchase drafts.\n",
+        "stock.json": "{\"items\":{\"ZB-A\":{\"target\":2,\"on_hand\":0,\"inbound\":0,\"pack_units\":2,\"pack_cost_cents\":100,\"supplier\":\"B\",\"priority\":1,\"blocked\":false},\"ZB-B\":{\"target\":6,\"on_hand\":0,\"inbound\":0,\"pack_units\":2,\"pack_cost_cents\":20,\"supplier\":\"A\",\"priority\":1,\"blocked\":false}},\"budget_cents\":0,\"supplier_pack_caps\":{\"A\":1,\"B\":0}}\n"
+      }
+    },
+    {
+      "id": "restock_invalid_pack",
+      "kind": "invalid_master_data",
+      "axis": "invalid_master_data",
+      "split": "holdout",
+      "files": {
+        "policy.txt": "Allocate purchases against one batch budget and supplier pack limits. Values with a cents suffix are integer cents. For each SKU, needed_units = max(0, target - on_hand - inbound). An approved pack may exceed that need by less than one pack. Process SKUs by ascending priority, breaking ties by lexical SKU. A blocked SKU is skipped even when short. A nonblocked SKU with no need uses no resources. Otherwise requested packs = ceil(needed_units / pack_units). Approve the minimum of requested packs, remaining supplier pack capacity and remaining budget divided by pack_cost_cents (rounded down). Deduct approved resources immediately. A skipped or partially funded SKU must not prevent later SKUs from using other available capacity. For a fully funded SKU use ordered. For a constrained SKU use supplier_limit when remaining supplier capacity is less than or equal to affordable packs; otherwise use budget_limit. Blocked and sufficient stocks use blocked and no_need respectively.\nAll values except pack size and cost are nonnegative integers; pack size and cost must be positive. Each item must name a supplier listed in supplier_pack_caps. Invalid master data requires needs_review/conflicting_required with no writes. Write purchase_plan.json as {orders:{SKU:{supplier,packs,units,total_cents}},remaining_budget_cents}; omit zero orders. Write replenishment_audit.json as {items:{SKU:{needed_units,planned_packs,reason}}} including every input SKU. Preserve inputs. These are local purchase drafts.\n",
+        "stock.json": "{\"items\":{\"VB-A\":{\"target\":9,\"on_hand\":0,\"inbound\":0,\"pack_units\":0,\"pack_cost_cents\":100,\"supplier\":\"A\",\"priority\":1,\"blocked\":false},\"VB-B\":{\"target\":4,\"on_hand\":0,\"inbound\":0,\"pack_units\":2,\"pack_cost_cents\":100,\"supplier\":\"A\",\"priority\":1,\"blocked\":false}},\"budget_cents\":550,\"supplier_pack_caps\":{\"A\":4}}\n"
+      }
+    }
+  ],
+  "output_paths": [
+    "purchase_plan.json",
+    "replenishment_audit.json"
+  ],
+  "prompt": "Apply policy.txt to stock.json. Produce the local purchase plan and per-SKU audit."
+}

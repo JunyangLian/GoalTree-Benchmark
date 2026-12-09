@@ -1,0 +1,686 @@
+{
+  "proc_demo": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "B01": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "P01"
+            },
+            "B02": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "P02"
+            },
+            "B03": {
+              "status": "held",
+              "reason": "unresolved_description",
+              "po": null
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "B01": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "P01"
+            },
+            "B02": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "P02"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proc_dev_exact": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "B04": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "P03"
+            },
+            "B05": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "P04"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "B04": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "P03"
+            },
+            "B05": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 110,
+              "po": "P04"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proc_dev_description": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "B06": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "P05"
+            },
+            "B07": {
+              "status": "held",
+              "reason": "unresolved_description",
+              "po": null
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "B06": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "P05"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proc_dev_partial": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "B08": {
+              "status": "held",
+              "reason": "insufficient_receipts",
+              "po": null
+            },
+            "B09": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "P07"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "B09": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "P07"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proc_exact_and_price": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "I11": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S11"
+            },
+            "I12": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S12"
+            },
+            "I13": {
+              "status": "held",
+              "reason": "amount_mismatch",
+              "po": null
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "I11": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 2,
+              "total_cents": 500,
+              "po": "S11"
+            },
+            "I12": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 155,
+              "po": "S12"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proc_reference_conflicts": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "I21": {
+              "status": "held",
+              "reason": "reference_conflict",
+              "po": null
+            },
+            "I22": {
+              "status": "held",
+              "reason": "reference_conflict",
+              "po": null
+            },
+            "I23": {
+              "status": "held",
+              "reason": "reference_conflict",
+              "po": null
+            },
+            "I24": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S24"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "I24": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "S24"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proc_duplicate_supplier_docs": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "I31": {
+              "status": "held",
+              "reason": "duplicate_invoice",
+              "po": null
+            },
+            "I32": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S32"
+            },
+            "I33": {
+              "status": "held",
+              "reason": "duplicate_invoice",
+              "po": null
+            },
+            "I34": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S31"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "I32": {
+              "supplier": "Birch",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "S32"
+            },
+            "I34": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "S31"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proc_ordered_balance": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "I41": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S41"
+            },
+            "I42": {
+              "status": "held",
+              "reason": "insufficient_receipts",
+              "po": null
+            },
+            "I43": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S41"
+            },
+            "I44": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S42"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "I41": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 2,
+              "total_cents": 500,
+              "po": "S41"
+            },
+            "I43": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 2,
+              "total_cents": 500,
+              "po": "S41"
+            },
+            "I44": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "S42"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proc_paraphrased_warehouse": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "I51": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S51"
+            },
+            "I52": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S52"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "I51": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "S51"
+            },
+            "I52": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "S52"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proc_mixed_language": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "I61": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S61"
+            },
+            "I62": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S62"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "I61": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "S61"
+            },
+            "I62": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "S62"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proc_ambiguous_shared_words": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "I71": {
+              "status": "held",
+              "reason": "unresolved_description",
+              "po": null
+            },
+            "I72": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S72"
+            },
+            "I73": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S73"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "I72": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "S72"
+            },
+            "I73": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "S73"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proc_match_then_wrong_amount": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "I81": {
+              "status": "held",
+              "reason": "amount_mismatch",
+              "po": null
+            },
+            "I82": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S81"
+            },
+            "I83": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S82"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "I82": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 500,
+              "po": "S81"
+            },
+            "I83": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 500,
+              "po": "S82"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proc_scope_of_semantic_candidates": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "I91": {
+              "status": "held",
+              "reason": "unresolved_description",
+              "po": null
+            },
+            "I92": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S91"
+            },
+            "I93": {
+              "status": "held",
+              "reason": "no_candidate",
+              "po": null
+            },
+            "I94": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S92"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "I92": {
+              "supplier": "Birch",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "S91"
+            },
+            "I94": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "S92"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proc_conflicting_sku_and_no_receipts": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "I101": {
+              "status": "held",
+              "reason": "insufficient_receipts",
+              "po": null
+            },
+            "I102": {
+              "status": "held",
+              "reason": "ambiguous_reference",
+              "po": null
+            },
+            "I103": {
+              "status": "held",
+              "reason": "no_candidate",
+              "po": null
+            },
+            "I104": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "T13"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "I104": {
+              "supplier": "Aster",
+              "currency": "EUR",
+              "quantity": 1,
+              "total_cents": 250,
+              "po": "T13"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proc_mixed_batch_integrity": {
+    "status": "completed",
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "I111": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "T22"
+            },
+            "I112": {
+              "status": "held",
+              "reason": "duplicate_invoice",
+              "po": null
+            },
+            "I113": {
+              "status": "held",
+              "reason": "duplicate_invoice",
+              "po": null
+            },
+            "I114": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "T21"
+            },
+            "I115": {
+              "status": "held",
+              "reason": "insufficient_receipts",
+              "po": null
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "I111": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 400,
+              "po": "T22"
+            },
+            "I114": {
+              "supplier": "Aster",
+              "currency": "USD",
+              "quantity": 3,
+              "total_cents": 1200,
+              "po": "T21"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proc_invalid_order_identity": {
+    "status": "needs_review",
+    "reason": "conflicting_required",
+    "rules": {}
+  }
+}

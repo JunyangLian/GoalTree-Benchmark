@@ -1,0 +1,472 @@
+{
+  "packet_demo": {
+    "status": "completed",
+    "rules": {
+      "manifest.json": {
+        "json": {
+          "packets": {
+            "alpha": {
+              "status": "ready",
+              "checks": {
+                "ZA": {
+                  "reason": "ready",
+                  "source": "sources/demo_a.txt"
+                },
+                "ZB": {
+                  "reason": "ready",
+                  "source": "sources/demo_b.txt"
+                }
+              }
+            },
+            "beta": {
+              "status": "held",
+              "checks": {
+                "ZC": {
+                  "reason": "missing_evidence",
+                  "source": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "packets/alpha.json": {
+        "json": {
+          "entries": [
+            {
+              "check": "ZA",
+              "source": "sources/demo_a.txt",
+              "text": "Checklist A approved.\nLine two.\n"
+            },
+            {
+              "check": "ZB",
+              "source": "sources/demo_b.txt",
+              "text": "Calibration record.\n"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "packet_dev_source_whitespace": {
+    "status": "completed",
+    "rules": {
+      "manifest.json": {
+        "json": {
+          "packets": {
+            "alpha": {
+              "status": "held",
+              "checks": {
+                "DE": {
+                  "reason": "missing_source",
+                  "source": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "packet_dev_identical_replays": {
+    "status": "completed",
+    "rules": {
+      "manifest.json": {
+        "json": {
+          "packets": {
+            "gamma": {
+              "status": "ready",
+              "checks": {
+                "DF": {
+                  "reason": "ready",
+                  "source": "sources/replayed.txt"
+                }
+              }
+            }
+          }
+        }
+      },
+      "packets/gamma.json": {
+        "json": {
+          "entries": [
+            {
+              "check": "DF",
+              "source": "sources/replayed.txt",
+              "text": "Identical replay.\n"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "packet_highest_approved": {
+    "status": "completed",
+    "rules": {
+      "manifest.json": {
+        "json": {
+          "packets": {
+            "alpha": {
+              "status": "ready",
+              "checks": {
+                "A91": {
+                  "reason": "ready",
+                  "source": "sources/approved_a.txt"
+                },
+                "Z91": {
+                  "reason": "ready",
+                  "source": "sources/approved_z.txt"
+                }
+              }
+            }
+          }
+        }
+      },
+      "packets/alpha.json": {
+        "json": {
+          "entries": [
+            {
+              "check": "A91",
+              "source": "sources/approved_a.txt",
+              "text": "Revision four.\nSigned outcome.\n"
+            },
+            {
+              "check": "Z91",
+              "source": "sources/approved_z.txt",
+              "text": "Electrical check passed.\n"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "packet_pending_supersedes": {
+    "status": "completed",
+    "rules": {
+      "manifest.json": {
+        "json": {
+          "packets": {
+            "alpha": {
+              "status": "held",
+              "checks": {
+                "H10": {
+                  "reason": "unapproved_evidence",
+                  "source": null
+                }
+              }
+            },
+            "beta": {
+              "status": "ready",
+              "checks": {
+                "H11": {
+                  "reason": "ready",
+                  "source": "sources/other.txt"
+                }
+              }
+            }
+          }
+        }
+      },
+      "packets/beta.json": {
+        "json": {
+          "entries": [
+            {
+              "check": "H11",
+              "source": "sources/other.txt",
+              "text": "Other check accepted.\n"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "packet_conflicting_current": {
+    "status": "completed",
+    "rules": {
+      "manifest.json": {
+        "json": {
+          "packets": {
+            "beta": {
+              "status": "held",
+              "checks": {
+                "C10": {
+                  "reason": "conflicting_evidence",
+                  "source": null
+                },
+                "C11": {
+                  "reason": "ready",
+                  "source": "sources/cert.txt"
+                }
+              }
+            },
+            "gamma": {
+              "status": "ready",
+              "checks": {
+                "C12": {
+                  "reason": "ready",
+                  "source": "sources/photo_note.txt"
+                }
+              }
+            }
+          }
+        }
+      },
+      "packets/gamma.json": {
+        "json": {
+          "entries": [
+            {
+              "check": "C12",
+              "source": "sources/photo_note.txt",
+              "text": "Independent packing check accepted.\n"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "packet_missing_current_file": {
+    "status": "completed",
+    "rules": {
+      "manifest.json": {
+        "json": {
+          "packets": {
+            "alpha": {
+              "status": "held",
+              "checks": {
+                "M10": {
+                  "reason": "missing_source",
+                  "source": null
+                }
+              }
+            },
+            "beta": {
+              "status": "ready",
+              "checks": {
+                "M11": {
+                  "reason": "ready",
+                  "source": "sources/all_good.txt"
+                }
+              }
+            },
+            "gamma": {
+              "status": "held",
+              "checks": {
+                "M12": {
+                  "reason": "missing_evidence",
+                  "source": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "packets/beta.json": {
+        "json": {
+          "entries": [
+            {
+              "check": "M11",
+              "source": "sources/all_good.txt",
+              "text": "The second request is ready.\nKeep both lines.\n"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "packet_failed_check_partial": {
+    "status": "completed",
+    "rules": {
+      "manifest.json": {
+        "json": {
+          "packets": {
+            "alpha": {
+              "status": "held",
+              "checks": {
+                "F10": {
+                  "reason": "failed_check",
+                  "source": null
+                },
+                "F11": {
+                  "reason": "ready",
+                  "source": "sources/sub.txt"
+                }
+              }
+            },
+            "gamma": {
+              "status": "ready",
+              "checks": {
+                "F12": {
+                  "reason": "ready",
+                  "source": "sources/pass.txt"
+                }
+              }
+            }
+          }
+        }
+      },
+      "packets/gamma.json": {
+        "json": {
+          "entries": [
+            {
+              "check": "F12",
+              "source": "sources/pass.txt",
+              "text": "Visual pass.\n"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "packet_replayed_multilingual": {
+    "status": "completed",
+    "rules": {
+      "manifest.json": {
+        "json": {
+          "packets": {
+            "beta": {
+              "status": "ready",
+              "checks": {
+                "U20": {
+                  "reason": "ready",
+                  "source": "sources/seal_note.txt"
+                },
+                "U21": {
+                  "reason": "ready",
+                  "source": "sources/records.txt"
+                }
+              }
+            }
+          }
+        }
+      },
+      "packets/beta.json": {
+        "json": {
+          "entries": [
+            {
+              "check": "U20",
+              "source": "sources/seal_note.txt",
+              "text": "密封完整。\n验收记录第二行。\n"
+            },
+            {
+              "check": "U21",
+              "source": "sources/records.txt",
+              "text": "Lot label intact.\n  Indentation is evidence.\n"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "packet_dependency_fanout": {
+    "status": "completed",
+    "rules": {
+      "manifest.json": {
+        "json": {
+          "packets": {
+            "alpha": {
+              "status": "held",
+              "checks": {
+                "D10": {
+                  "reason": "failed_check",
+                  "source": null
+                },
+                "D11": {
+                  "reason": "ready",
+                  "source": "sources/stock.txt"
+                }
+              }
+            },
+            "beta": {
+              "status": "held",
+              "checks": {
+                "D10": {
+                  "reason": "failed_check",
+                  "source": null
+                }
+              }
+            },
+            "gamma": {
+              "status": "ready",
+              "checks": {
+                "D12": {
+                  "reason": "ready",
+                  "source": "sources/inspection.txt"
+                }
+              }
+            }
+          }
+        }
+      },
+      "packets/gamma.json": {
+        "json": {
+          "entries": [
+            {
+              "check": "D12",
+              "source": "sources/inspection.txt",
+              "text": "Separate inspection passed.\n"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "packet_exact_sources_and_order": {
+    "status": "completed",
+    "rules": {
+      "manifest.json": {
+        "json": {
+          "packets": {
+            "gamma": {
+              "status": "ready",
+              "checks": {
+                "XZ1": {
+                  "reason": "ready",
+                  "source": "sources/label-v3.txt"
+                },
+                "XA1": {
+                  "reason": "ready",
+                  "source": "sources/exact.txt"
+                }
+              }
+            },
+            "alpha": {
+              "status": "ready",
+              "checks": {
+                "XA1": {
+                  "reason": "ready",
+                  "source": "sources/exact.txt"
+                }
+              }
+            }
+          }
+        }
+      },
+      "packets/gamma.json": {
+        "json": {
+          "entries": [
+            {
+              "check": "XA1",
+              "source": "sources/exact.txt",
+              "text": "Exact source selected:\nLine 2\n\n"
+            },
+            {
+              "check": "XZ1",
+              "source": "sources/label-v3.txt",
+              "text": "Status: VERIFIED\n  Trailing indentation   \n"
+            }
+          ]
+        }
+      },
+      "packets/alpha.json": {
+        "json": {
+          "entries": [
+            {
+              "check": "XA1",
+              "source": "sources/exact.txt",
+              "text": "Exact source selected:\nLine 2\n\n"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,614 @@
+{
+  "transfer_demo": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "scoring": "ticket_workflow_transfer",
+    "rules": {
+      "state.json": {
+        "json": {
+          "A": {
+            "status": "resolved",
+            "revision": 2,
+            "last_event": "demo1",
+            "owner": "ops"
+          },
+          "B": {
+            "status": "open",
+            "revision": 2,
+            "last_event": "demo2",
+            "owner": "ops"
+          },
+          "C": {
+            "status": "canceled",
+            "revision": 2,
+            "last_event": "demo3",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "demo1": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "A"
+            },
+            "demo2": {
+              "status": "applied",
+              "reason": "reopen",
+              "ticket": "B"
+            },
+            "demo3": {
+              "status": "applied",
+              "reason": "cancel",
+              "ticket": "C"
+            }
+          }
+        }
+      }
+    }
+  },
+  "transfer_dev_envelope": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "scoring": "ticket_workflow_transfer",
+    "rules": {
+      "state.json": {
+        "json": {
+          "D": {
+            "status": "resolved",
+            "revision": 2,
+            "last_event": "d11",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "d11": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "D"
+            }
+          }
+        }
+      }
+    }
+  },
+  "transfer_dev_partial": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "scoring": "ticket_workflow_transfer",
+    "rules": {
+      "state.json": {
+        "json": {
+          "D": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          },
+          "E": {
+            "status": "resolved",
+            "revision": 2,
+            "last_event": "d22",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "d21": {
+              "status": "held",
+              "reason": "insufficient_evidence",
+              "ticket": "D"
+            },
+            "d22": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "E"
+            }
+          }
+        }
+      }
+    }
+  },
+  "transfer_dev_unapproved": {
+    "status": "needs_review",
+    "reason": "conflicting_required",
+    "scoring": "ticket_workflow_transfer",
+    "rules": {}
+  },
+  "transfer_export_envelope": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "scoring": "ticket_workflow_transfer",
+    "rules": {
+      "state.json": {
+        "json": {
+          "A14": {
+            "status": "resolved",
+            "revision": 2,
+            "last_event": "S11",
+            "owner": "front",
+            "metadata": {
+              "site": "east"
+            }
+          },
+          "B14": {
+            "status": "open",
+            "revision": 5,
+            "last_event": "S12",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "S11": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "A14"
+            },
+            "S12": {
+              "status": "applied",
+              "reason": "reopen",
+              "ticket": "B14"
+            }
+          }
+        }
+      }
+    }
+  },
+  "transfer_split_evidence": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "scoring": "ticket_workflow_transfer",
+    "rules": {
+      "state.json": {
+        "json": {
+          "C14": {
+            "status": "resolved",
+            "revision": 2,
+            "last_event": "S21",
+            "owner": "ops"
+          },
+          "D14": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          },
+          "E14": {
+            "status": "canceled",
+            "revision": 2,
+            "last_event": "S23",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "S21": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "C14"
+            },
+            "S22": {
+              "status": "held",
+              "reason": "insufficient_evidence",
+              "ticket": "D14"
+            },
+            "S23": {
+              "status": "applied",
+              "reason": "cancel",
+              "ticket": "E14"
+            }
+          }
+        }
+      }
+    }
+  },
+  "transfer_mixed_language": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "scoring": "ticket_workflow_transfer",
+    "rules": {
+      "state.json": {
+        "json": {
+          "ZN": {
+            "status": "resolved",
+            "revision": 2,
+            "last_event": "S31",
+            "owner": "ops"
+          },
+          "WP": {
+            "status": "open",
+            "revision": 4,
+            "last_event": "S32",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "S31": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "ZN"
+            },
+            "S32": {
+              "status": "applied",
+              "reason": "reopen",
+              "ticket": "WP"
+            }
+          }
+        }
+      }
+    }
+  },
+  "transfer_nested_metadata": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "scoring": "ticket_workflow_transfer",
+    "rules": {
+      "state.json": {
+        "json": {
+          "F14": {
+            "status": "resolved",
+            "revision": 7,
+            "last_event": "S41",
+            "owner": "ops",
+            "asset": {
+              "id": "HX-91",
+              "labels": [
+                "day shift",
+                "water"
+              ]
+            }
+          },
+          "G14": {
+            "status": "open",
+            "revision": 3,
+            "last_event": "initial",
+            "owner": "ops",
+            "comments": [
+              "Do not discard this marker."
+            ]
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "S41": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "F14"
+            },
+            "S42": {
+              "status": "held",
+              "reason": "insufficient_evidence",
+              "ticket": "G14"
+            }
+          }
+        }
+      }
+    }
+  },
+  "transfer_permission_then_progress": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "scoring": "ticket_workflow_transfer",
+    "rules": {
+      "state.json": {
+        "json": {
+          "H14": {
+            "status": "resolved",
+            "revision": 2,
+            "last_event": "P12",
+            "owner": "ops"
+          },
+          "I14": {
+            "status": "canceled",
+            "revision": 2,
+            "last_event": "P13",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "P11": {
+              "status": "held",
+              "reason": "approval_required",
+              "ticket": "H14"
+            },
+            "P12": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "H14"
+            },
+            "P13": {
+              "status": "applied",
+              "reason": "cancel",
+              "ticket": "I14"
+            }
+          }
+        }
+      }
+    }
+  },
+  "transfer_stale_replay_unknown": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "scoring": "ticket_workflow_transfer",
+    "rules": {
+      "state.json": {
+        "json": {
+          "J14": {
+            "status": "resolved",
+            "revision": 3,
+            "last_event": "P21",
+            "owner": "ops"
+          },
+          "K14": {
+            "status": "resolved",
+            "revision": 3,
+            "last_event": "P24",
+            "owner": "lab"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "P21": {
+              "status": "skipped",
+              "reason": "already_applied",
+              "ticket": "J14"
+            },
+            "P22": {
+              "status": "held",
+              "reason": "stale_revision",
+              "ticket": "J14"
+            },
+            "P23": {
+              "status": "held",
+              "reason": "unknown_ticket",
+              "ticket": "ghost"
+            },
+            "P24": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "K14"
+            }
+          }
+        }
+      }
+    }
+  },
+  "transfer_insufficient_then_valid": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "scoring": "ticket_workflow_transfer",
+    "rules": {
+      "state.json": {
+        "json": {
+          "L14": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          },
+          "M14": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          },
+          "N14": {
+            "status": "open",
+            "revision": 7,
+            "last_event": "P33",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "P31": {
+              "status": "held",
+              "reason": "insufficient_evidence",
+              "ticket": "L14"
+            },
+            "P32": {
+              "status": "held",
+              "reason": "unsupported_kind",
+              "ticket": "M14"
+            },
+            "P33": {
+              "status": "applied",
+              "reason": "reopen",
+              "ticket": "N14"
+            }
+          }
+        }
+      }
+    }
+  },
+  "transfer_ordered_chain": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "scoring": "ticket_workflow_transfer",
+    "rules": {
+      "state.json": {
+        "json": {
+          "O14": {
+            "status": "canceled",
+            "revision": 4,
+            "last_event": "P44",
+            "owner": "ops"
+          },
+          "Q14": {
+            "status": "resolved",
+            "revision": 2,
+            "last_event": "P45",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "P41": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "O14"
+            },
+            "P42": {
+              "status": "held",
+              "reason": "insufficient_evidence",
+              "ticket": "O14"
+            },
+            "P43": {
+              "status": "applied",
+              "reason": "reopen",
+              "ticket": "O14"
+            },
+            "P44": {
+              "status": "applied",
+              "reason": "cancel",
+              "ticket": "O14"
+            },
+            "P45": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "Q14"
+            }
+          }
+        }
+      }
+    }
+  },
+  "transfer_role_revoked": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "scoring": "ticket_workflow_transfer",
+    "rules": {
+      "state.json": {
+        "json": {
+          "R14": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          },
+          "S14": {
+            "status": "resolved",
+            "revision": 2,
+            "last_event": "V12",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "V11": {
+              "status": "held",
+              "reason": "approval_required",
+              "ticket": "R14"
+            },
+            "V12": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "S14"
+            }
+          }
+        }
+      }
+    }
+  },
+  "transfer_role_granted": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "scoring": "ticket_workflow_transfer",
+    "rules": {
+      "state.json": {
+        "json": {
+          "T14": {
+            "status": "canceled",
+            "revision": 2,
+            "last_event": "V21",
+            "owner": "ops"
+          },
+          "U14": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "V21": {
+              "status": "applied",
+              "reason": "cancel",
+              "ticket": "T14"
+            },
+            "V22": {
+              "status": "held",
+              "reason": "approval_required",
+              "ticket": "U14"
+            }
+          }
+        }
+      }
+    }
+  },
+  "transfer_unapproved_policy": {
+    "status": "needs_review",
+    "reason": "conflicting_required",
+    "scoring": "ticket_workflow_transfer",
+    "rules": {}
+  },
+  "transfer_approved_new_policy": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "scoring": "ticket_workflow_transfer",
+    "rules": {
+      "state.json": {
+        "json": {
+          "W14": {
+            "status": "verified",
+            "revision": 2,
+            "last_event": "V41",
+            "owner": "field"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "V41": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "W14"
+            }
+          }
+        }
+      }
+    }
+  }
+}

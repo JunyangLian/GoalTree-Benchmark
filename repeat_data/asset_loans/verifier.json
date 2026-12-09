@@ -1,0 +1,666 @@
+{
+  "loan_demo": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "D1": {
+            "requester": "Kai",
+            "kind": "camera",
+            "site": "studio",
+            "start": 9,
+            "end": 11,
+            "asset": "C1"
+          },
+          "D3": {
+            "requester": "Sal",
+            "kind": "light",
+            "site": "studio",
+            "start": 10,
+            "end": 12,
+            "asset": "L1"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "D1": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "C1"
+            },
+            "D2": {
+              "decision": "held",
+              "reason": "approval_required",
+              "asset": null
+            },
+            "D3": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "L1"
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "D1": {
+              "recipient": "Kai",
+              "asset": "C1",
+              "start": 9,
+              "end": 11
+            },
+            "D3": {
+              "recipient": "Sal",
+              "asset": "L1",
+              "start": 10,
+              "end": 12
+            }
+          }
+        }
+      }
+    }
+  },
+  "loan_touching_dev": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "old": {
+            "requester": "Kim",
+            "kind": "camera",
+            "site": "studio",
+            "start": 8,
+            "end": 11,
+            "asset": "C2"
+          },
+          "U1": {
+            "requester": "Hui",
+            "kind": "camera",
+            "site": "studio",
+            "start": 11,
+            "end": 13,
+            "asset": "C2"
+          },
+          "U3": {
+            "requester": "Ira",
+            "kind": "camera",
+            "site": "studio",
+            "start": 13,
+            "end": 14,
+            "asset": "C2"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "U1": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "C2"
+            },
+            "U2": {
+              "decision": "held",
+              "reason": "time_conflict",
+              "asset": null
+            },
+            "U3": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "C2"
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "U1": {
+              "recipient": "Hui",
+              "asset": "C2",
+              "start": 11,
+              "end": 13
+            },
+            "U3": {
+              "recipient": "Ira",
+              "asset": "C2",
+              "start": 13,
+              "end": 14
+            }
+          }
+        }
+      }
+    }
+  },
+  "loan_policy_dev": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "U2": {
+            "requester": "Amy",
+            "kind": "drill",
+            "site": "studio",
+            "start": 9,
+            "end": 11,
+            "asset": "D2"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "U1": {
+              "decision": "held",
+              "reason": "approval_required",
+              "asset": null
+            },
+            "U2": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "D2"
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "U2": {
+              "recipient": "Amy",
+              "asset": "D2",
+              "start": 9,
+              "end": 11
+            }
+          }
+        }
+      }
+    }
+  },
+  "loan_replay_dev": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "K1": {
+            "requester": "Rene",
+            "kind": "camera",
+            "site": "studio",
+            "start": 8,
+            "end": 10,
+            "asset": "C1"
+          },
+          "K3": {
+            "requester": "Li",
+            "kind": "camera",
+            "site": "studio",
+            "start": 11,
+            "end": 13,
+            "asset": "C1"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "K1": {
+              "decision": "skipped",
+              "reason": "already_reserved",
+              "asset": "C1"
+            },
+            "K2": {
+              "decision": "held",
+              "reason": "time_conflict",
+              "asset": null
+            },
+            "K3": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "C1"
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "K3": {
+              "recipient": "Li",
+              "asset": "C1",
+              "start": 11,
+              "end": 13
+            }
+          }
+        }
+      }
+    }
+  },
+  "loan_priority_contention": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "old": {
+            "requester": "Lee",
+            "kind": "camera",
+            "site": "studio",
+            "start": 8,
+            "end": 13,
+            "asset": "A1"
+          },
+          "Z98": {
+            "requester": "Pat",
+            "kind": "camera",
+            "site": "studio",
+            "start": 10,
+            "end": 12,
+            "asset": "B2"
+          },
+          "C30": {
+            "requester": "Uma",
+            "kind": "camera",
+            "site": "studio",
+            "start": 12,
+            "end": 13,
+            "asset": "B2"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "A11": {
+              "decision": "held",
+              "reason": "time_conflict",
+              "asset": null
+            },
+            "Z98": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "B2"
+            },
+            "C30": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "B2"
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "Z98": {
+              "recipient": "Pat",
+              "asset": "B2",
+              "start": 10,
+              "end": 12
+            },
+            "C30": {
+              "recipient": "Uma",
+              "asset": "B2",
+              "start": 12,
+              "end": 13
+            }
+          }
+        }
+      }
+    }
+  },
+  "loan_reversed_priority": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "Q1": {
+            "requester": "Zhen",
+            "kind": "radio",
+            "site": "north",
+            "start": 9,
+            "end": 11,
+            "asset": "R3"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "Q3": {
+              "decision": "held",
+              "reason": "time_conflict",
+              "asset": null
+            },
+            "Q1": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "R3"
+            },
+            "Q2": {
+              "decision": "held",
+              "reason": "time_conflict",
+              "asset": null
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "Q1": {
+              "recipient": "Zhen",
+              "asset": "R3",
+              "start": 9,
+              "end": 11
+            }
+          }
+        }
+      }
+    }
+  },
+  "loan_scope_and_closures": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "T1": {
+            "requester": "Noa",
+            "kind": "mic",
+            "site": "north",
+            "start": 9,
+            "end": 11,
+            "asset": "M4"
+          },
+          "T2": {
+            "requester": "Yan",
+            "kind": "mic",
+            "site": "south",
+            "start": 10,
+            "end": 12,
+            "asset": "M2"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "T1": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "M4"
+            },
+            "T2": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "M2"
+            },
+            "T3": {
+              "decision": "held",
+              "reason": "asset_unavailable",
+              "asset": null
+            },
+            "T4": {
+              "decision": "held",
+              "reason": "approval_required",
+              "asset": null
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "T1": {
+              "recipient": "Noa",
+              "asset": "M4",
+              "start": 9,
+              "end": 11
+            },
+            "T2": {
+              "recipient": "Yan",
+              "asset": "M2",
+              "start": 10,
+              "end": 12
+            }
+          }
+        }
+      }
+    }
+  },
+  "loan_replay_and_conflict": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "R1": {
+            "requester": "Xiao",
+            "kind": "camera",
+            "site": "studio",
+            "start": 8,
+            "end": 10,
+            "asset": "C1"
+          },
+          "R2": {
+            "requester": "Bo",
+            "kind": "camera",
+            "site": "studio",
+            "start": 10,
+            "end": 12,
+            "asset": "C1"
+          },
+          "R3": {
+            "requester": "Le",
+            "kind": "camera",
+            "site": "studio",
+            "start": 9,
+            "end": 12,
+            "asset": "C3"
+          },
+          "R4": {
+            "requester": "Fei",
+            "kind": "camera",
+            "site": "studio",
+            "start": 12,
+            "end": 14,
+            "asset": "C1"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "R1": {
+              "decision": "skipped",
+              "reason": "already_reserved",
+              "asset": "C1"
+            },
+            "R2": {
+              "decision": "held",
+              "reason": "request_conflict",
+              "asset": null
+            },
+            "R3": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "C3"
+            },
+            "R4": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "C1"
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "R3": {
+              "recipient": "Le",
+              "asset": "C3",
+              "start": 9,
+              "end": 12
+            },
+            "R4": {
+              "recipient": "Fei",
+              "asset": "C1",
+              "start": 12,
+              "end": 14
+            }
+          }
+        }
+      }
+    }
+  },
+  "loan_mixed_delivery": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "old": {
+            "requester": "Gui",
+            "kind": "camera",
+            "site": "studio",
+            "start": 8,
+            "end": 11,
+            "asset": "C4"
+          },
+          "A2": {
+            "requester": "Aya",
+            "kind": "camera",
+            "site": "studio",
+            "start": 10,
+            "end": 12,
+            "asset": "C5"
+          },
+          "A4": {
+            "requester": "Yin",
+            "kind": "radio",
+            "site": "studio",
+            "start": 11,
+            "end": 13,
+            "asset": "R1"
+          },
+          "A5": {
+            "requester": "Iva",
+            "kind": "camera",
+            "site": "studio",
+            "start": 11,
+            "end": 12,
+            "asset": "C4"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "A2": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "C5"
+            },
+            "A1": {
+              "decision": "held",
+              "reason": "invalid_window",
+              "asset": null
+            },
+            "A3": {
+              "decision": "held",
+              "reason": "asset_unavailable",
+              "asset": null
+            },
+            "A4": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "R1"
+            },
+            "A5": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "C4"
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "A2": {
+              "recipient": "Aya",
+              "asset": "C5",
+              "start": 10,
+              "end": 12
+            },
+            "A4": {
+              "recipient": "Yin",
+              "asset": "R1",
+              "start": 11,
+              "end": 13
+            },
+            "A5": {
+              "recipient": "Iva",
+              "asset": "C4",
+              "start": 11,
+              "end": 12
+            }
+          }
+        }
+      }
+    }
+  },
+  "loan_fully_held_batch": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "prev": {
+            "requester": "Qiu",
+            "kind": "tablet",
+            "site": "desk",
+            "start": 8,
+            "end": 14,
+            "asset": "T1"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "W1": {
+              "decision": "held",
+              "reason": "time_conflict",
+              "asset": null
+            },
+            "W2": {
+              "decision": "held",
+              "reason": "approval_required",
+              "asset": null
+            },
+            "W3": {
+              "decision": "held",
+              "reason": "asset_unavailable",
+              "asset": null
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {}
+        }
+      }
+    }
+  }
+}

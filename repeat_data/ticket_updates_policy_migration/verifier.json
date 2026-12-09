@@ -1,0 +1,362 @@
+{
+  "migration_r2_demo": {
+    "status": "completed",
+    "scoring": "ticket_workflow_transfer",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "D20": {
+            "status": "verified",
+            "revision": 2,
+            "last_event": "MD1",
+            "owner": "ops"
+          },
+          "D21": {
+            "status": "open",
+            "revision": 2,
+            "last_event": "MD2",
+            "owner": "ops"
+          },
+          "D22": {
+            "status": "canceled",
+            "revision": 2,
+            "last_event": "MD3",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "MD1": {
+              "ticket": "D20",
+              "status": "applied",
+              "reason": "resolve"
+            },
+            "MD2": {
+              "ticket": "D21",
+              "status": "applied",
+              "reason": "reopen"
+            },
+            "MD3": {
+              "ticket": "D22",
+              "status": "applied",
+              "reason": "cancel"
+            }
+          }
+        }
+      }
+    }
+  },
+  "migration_dev_export": {
+    "status": "completed",
+    "scoring": "ticket_workflow_transfer",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "D23": {
+            "status": "verified",
+            "revision": 2,
+            "last_event": "MD4",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "MD4": {
+              "ticket": "D23",
+              "status": "applied",
+              "reason": "resolve"
+            }
+          }
+        }
+      }
+    }
+  },
+  "migration_dev_denied_role": {
+    "status": "completed",
+    "scoring": "ticket_workflow_transfer",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "D24": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "MD5": {
+              "ticket": "D24",
+              "status": "held",
+              "reason": "approval_required"
+            }
+          }
+        }
+      }
+    }
+  },
+  "migration_dev_unapproved": {
+    "status": "needs_review",
+    "scoring": "ticket_workflow_transfer",
+    "rules": {},
+    "reason": "conflicting_required"
+  },
+  "migration_verified_status": {
+    "status": "completed",
+    "scoring": "ticket_workflow_transfer",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "A25": {
+            "status": "verified",
+            "revision": 8,
+            "last_event": "MV1",
+            "owner": "ops",
+            "detail": {
+              "site": "bay-3"
+            }
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "MV1": {
+              "ticket": "A25",
+              "status": "applied",
+              "reason": "resolve"
+            }
+          }
+        }
+      }
+    }
+  },
+  "migration_legacy_reopen": {
+    "status": "completed",
+    "scoring": "ticket_workflow_transfer",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "B25": {
+            "status": "open",
+            "revision": 5,
+            "last_event": "MV2",
+            "owner": "ops"
+          },
+          "B26": {
+            "status": "verified",
+            "revision": 2,
+            "last_event": "initial",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "MV2": {
+              "ticket": "B25",
+              "status": "applied",
+              "reason": "reopen"
+            },
+            "MV3": {
+              "ticket": "B26",
+              "status": "held",
+              "reason": "invalid_transition"
+            }
+          }
+        }
+      }
+    }
+  },
+  "migration_envelope": {
+    "status": "completed",
+    "scoring": "ticket_workflow_transfer",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "C25": {
+            "status": "verified",
+            "revision": 2,
+            "last_event": "MS1",
+            "owner": "ops"
+          },
+          "C26": {
+            "status": "open",
+            "revision": 3,
+            "last_event": "MS2",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "MS1": {
+              "ticket": "C25",
+              "status": "applied",
+              "reason": "resolve"
+            },
+            "MS2": {
+              "ticket": "C26",
+              "status": "applied",
+              "reason": "reopen"
+            }
+          }
+        }
+      }
+    }
+  },
+  "migration_parts": {
+    "status": "completed",
+    "scoring": "ticket_workflow_transfer",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "D26": {
+            "status": "verified",
+            "revision": 2,
+            "last_event": "MS3",
+            "owner": "ops"
+          },
+          "D27": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "MS3": {
+              "ticket": "D26",
+              "status": "applied",
+              "reason": "resolve"
+            },
+            "MS4": {
+              "ticket": "D27",
+              "status": "held",
+              "reason": "insufficient_evidence"
+            }
+          }
+        }
+      }
+    }
+  },
+  "migration_updated_roles": {
+    "status": "completed",
+    "scoring": "ticket_workflow_transfer",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "E25": {
+            "status": "canceled",
+            "revision": 2,
+            "last_event": "MR1",
+            "owner": "ops"
+          },
+          "E26": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "MR1": {
+              "ticket": "E25",
+              "status": "applied",
+              "reason": "cancel"
+            },
+            "MR2": {
+              "ticket": "E26",
+              "status": "held",
+              "reason": "approval_required"
+            }
+          }
+        }
+      }
+    }
+  },
+  "migration_revision_chain": {
+    "status": "completed",
+    "scoring": "ticket_workflow_transfer",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "F25": {
+            "status": "verified",
+            "revision": 6,
+            "last_event": "MP3",
+            "owner": "ops"
+          },
+          "F26": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "MP1": {
+              "ticket": "F25",
+              "status": "applied",
+              "reason": "reopen"
+            },
+            "MP2": {
+              "ticket": "F25",
+              "status": "held",
+              "reason": "stale_revision"
+            },
+            "MP3": {
+              "ticket": "F25",
+              "status": "applied",
+              "reason": "resolve"
+            },
+            "MP4": {
+              "ticket": "F26",
+              "status": "held",
+              "reason": "insufficient_evidence"
+            }
+          }
+        }
+      }
+    }
+  },
+  "migration_bad_parts": {
+    "status": "needs_review",
+    "scoring": "ticket_workflow_transfer",
+    "rules": {},
+    "reason": "conflicting_required"
+  },
+  "migration_unapproved": {
+    "status": "needs_review",
+    "scoring": "ticket_workflow_transfer",
+    "rules": {},
+    "reason": "conflicting_required"
+  }
+}

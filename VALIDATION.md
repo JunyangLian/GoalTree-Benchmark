@@ -1,5 +1,36 @@
 # Release validation
 
+## Workflow transfer v0.4
+
+- The verifier qualification passed all 55 cases, including 20 new scheduling
+  and ticket-update cases.
+- The benchmark regression suite passed 28 tests and 34 subtests with a GoalTree
+  checkout configured. Loopback tests exercised both direct model roles and
+  verified demonstration capture and frozen reuse through the GoalTree adapter.
+- Offline controls checked alternate optimal rosters, infeasible assignments,
+  unsafe ticket mutations, and isolation of teaching from holdout execution.
+  The new families are ready for live baseline calibration.
+
+## Repeated-work v0.3
+
+- The combined verifier qualification passed 27/27 fixtures. The independent
+  dispatch reference passed the demonstration plus all eight evaluation cases;
+  reuse and review controls each passed 8/8. Ignoring amendments failed all
+  seven deliverable cases. A same-value result with an obsolete source also fails.
+- A single direct run per case with SiliconFlow Qwen/Qwen3.5-4B, JSON mode,
+  1,024 reasoning tokens, 4,096 output tokens and a 105-second HTTP timeout
+  passed 3/5 basic cases (71.00 points) and 1/8 dispatch cases (28.78 points).
+  Of the eight dispatch cases, two returned scored but incorrect deliveries
+  (66.07 and 64.14), one escalated correctly, two had protocol errors and three
+  had adapter errors. The adapter and protocol failures are not evidence of an
+  incorrect content decision; the valid-decision average was 76.74.
+- In a separate two-case check with reasoning disabled, both advanced calls
+  produced structured but incorrect deliveries (67.27 and 62.13). A pilot using default provider
+  reasoning settings was stopped after observing repeated adapter errors.
+- This calibration evaluates the direct API adapter, with one attempt per case.
+  It is neither a GoalTree Workbench score nor a comparison of workflow reuse.
+  No stronger-model results or production accuracy estimates are claimed.
+
 ## Repeated-work v0.2
 
 - The verifier controls passed 18/18 fixtures across three task families.

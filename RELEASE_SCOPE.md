@@ -1,0 +1,87 @@
+# Release scope
+
+Status: local release candidate, not committed or pushed. Branch `main`, HEAD
+`042e774f5781e3d05c7c67a008bc0083917ca936`.
+
+## Include in the public package
+
+Entry points:
+
+- `README.md` — portfolio entry points, offline/API split, retail main result.
+- `docs/evidence/` — de-identified reports and per-case artifacts (see its README).
+- `repeat_data/*/cases.json` and `verifier.json` — task banks and independent verifiers.
+- `repeat_benchmark.py`, `repeat_scoring.py`, `retail_scoring.py`, `material_scoring.py`, `schedule_scoring.py`, `compare_repeat.py`, `analyze_procurement.py` — runner and scorers.
+- `adapters/`, `tests/`, `*.md` protocol documents — reproduction instructions.
+- `results/retail-after-sales-uci/analyze_retail.py` and `results/retail-after-sales-repair-*/audit_retail_repair.py` — audit scripts (copy into the package; `results/` itself is ignored).
+
+Modified tracked files:
+
+```
+README.md
+REPEATABILITY.md
+VALIDATION.md
+adapters/repeat_fixture.py
+adapters/repeat_openai.py
+compare_repeat.py
+repeat_benchmark.py
+repeat_scoring.py
+tests/test_goaltree_adapter.py
+tests/test_repeat_benchmark.py
+```
+
+New untracked files/directories currently in the worktree:
+
+```
+ADVANCED_RECORDS.md
+BUSINESS_EXPANSION.md
+PROCUREMENT_RECONCILIATION.md
+WORKFLOW_TRANSFER.md
+adapters/dispatch_reference.py
+analyze_procurement.py
+material_scoring.py
+prepare_routing_registry.py
+procurement_timeout_replay.py
+repeat_data/{asset_loans,dispatch_ledger,evidence_packet_assembly,inventory_replenishment,
+  lot_quality_disposition,material_archive,procurement_guardrails,procurement_reconciliation,
+  retail_after_sales,shift_scheduling,ticket_updates,ticket_updates_policy_migration,
+  ticket_updates_transfer,workflow_selection,workflow_selection_coverage,
+  workflow_selection_hold_recheck,workflow_selection_language,workflow_selection_live_holds}
+retail_scoring.py
+run_live_holds.py
+run_ticket_policy_migration.py
+schedule_scoring.py
+tests/test_asset_loans.py
+tests/test_business_expansion.py
+tests/test_dispatch_advanced.py
+tests/test_live_hold_runner.py
+tests/test_procurement_reconciliation.py
+tests/test_retail_after_sales.py
+tests/test_ticket_workflow_transfer.py
+tests/test_transfer_families.py
+tests/test_workflow_selection.py
+tests/test_workflow_selection_coverage.py
+tests/test_workflow_selection_language.py
+docs/evidence/README.md
+docs/evidence/retail-after-sales-repair.md
+docs/evidence/retail-after-sales-repair-verified-comparison.json
+docs/evidence/retail-after-sales-repair-holdout-D-runs.jsonl
+docs/evidence/retail-after-sales-per-case.csv
+```
+
+## Exclude
+
+- `results/` (ignored by Git) — full local batches, state, raw provider traces.
+- `results/retail-after-sales-uci/data/` — 45 MB UCI archive and workbook; the build script re-downloads and verifies SHA-256.
+- `*.log`, `__pycache__/`, `.pytest_cache/`, `.env*`.
+- `results/**/state/`, `.pico/`, and any directory containing prompts or credentials.
+
+## Rebuild and acceptance
+
+```
+python repeat_data/retail_after_sales/build_cases.py
+python repeat_benchmark.py qualify --family retail_after_sales --out results/retail-final-acceptance/qualify
+python -m pytest tests/test_retail_after_sales.py -q
+python results/retail-after-sales-repair-1796796746385/audit_retail_repair.py
+```
+
+Current results: qualify 17/17; tests 5 passed; offline audit reproduces repaired D 12/12, 18/18 items, 0 DeepSeek escalations, 3,561 tokens (59.2% below the original mixed D baseline of 8,718). The audit only reads saved artifacts and the frozen workflow; no API key is used.

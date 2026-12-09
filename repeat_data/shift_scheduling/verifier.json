@@ -1,0 +1,138 @@
+{
+  "shift_demo": {
+    "status": "completed",
+    "rules": {
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "AM": "Nia",
+            "RELIEF": "Eli",
+            "MID": "Jon"
+          },
+          "penalty": 0
+        }
+      }
+    },
+    "scoring": "shift_scheduling"
+  },
+  "shift_leave_dev": {
+    "status": "completed",
+    "rules": {
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "A": "Bo",
+            "B": "Cy",
+            "C": "Ana"
+          },
+          "penalty": 2
+        }
+      }
+    },
+    "scoring": "shift_scheduling"
+  },
+  "shift_capacity_dev": {
+    "status": "needs_review",
+    "reason": "conflicting_required",
+    "rules": {},
+    "scoring": "shift_scheduling"
+  },
+  "shift_penalty_dev": {
+    "status": "completed",
+    "rules": {
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "AM": "Li",
+            "MID": "Jo"
+          },
+          "penalty": 2
+        }
+      }
+    },
+    "scoring": "shift_scheduling"
+  },
+  "shift_new_staff": {
+    "status": "completed",
+    "rules": {
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "FRONT": "Luz",
+            "COVER": "Rae",
+            "CHECK": "Sol",
+            "CLOSE": "Kio"
+          },
+          "penalty": 0
+        }
+      }
+    },
+    "scoring": "shift_scheduling"
+  },
+  "shift_equal_optima": {
+    "status": "completed",
+    "rules": {
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "FRONT": "Rae",
+            "CHECK": "Sol"
+          },
+          "penalty": 0
+        }
+      }
+    },
+    "scoring": "shift_scheduling"
+  },
+  "shift_coverage_chain": {
+    "status": "completed",
+    "rules": {
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "X": "N",
+            "Y": "M",
+            "Z": "T",
+            "V": "M"
+          },
+          "penalty": 1
+        }
+      }
+    },
+    "scoring": "shift_scheduling"
+  },
+  "shift_change_priority": {
+    "status": "completed",
+    "rules": {
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "X": "R",
+            "Z": "S"
+          },
+          "penalty": 3
+        }
+      }
+    },
+    "scoring": "shift_scheduling"
+  },
+  "shift_chained_absence": {
+    "status": "needs_review",
+    "reason": "conflicting_required",
+    "rules": {},
+    "scoring": "shift_scheduling"
+  },
+  "shift_closed_shift": {
+    "status": "needs_review",
+    "reason": "conflicting_required",
+    "rules": {},
+    "scoring": "shift_scheduling"
+  }
+}

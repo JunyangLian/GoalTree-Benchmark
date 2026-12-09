@@ -1,0 +1,390 @@
+{
+  "hold_demo": {
+    "status": "completed",
+    "scoring": "workflow_routing_coverage",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "shift-v1"
+        }
+      },
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "front": "Sam0",
+            "relief": "Nora0"
+          },
+          "penalty": 0
+        }
+      }
+    }
+  },
+  "hold_dev_gear_run": {
+    "status": "completed",
+    "scoring": "workflow_routing_coverage",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "equipment-v1"
+        }
+      },
+      "state.json": {
+        "json": {
+          "Existing-1": {
+            "requester": "Casey1",
+            "kind": "kit",
+            "site": "hub",
+            "start": 9,
+            "end": 11,
+            "asset": "Kit-1-A"
+          },
+          "B1": {
+            "requester": "Lee1",
+            "kind": "kit",
+            "site": "hub",
+            "start": 9,
+            "end": 11,
+            "asset": "Kit-1-B"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "B1": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "Kit-1-B"
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "B1": {
+              "recipient": "Lee1",
+              "asset": "Kit-1-B",
+              "start": 9,
+              "end": 11
+            }
+          }
+        }
+      }
+    },
+    "protected_ticket_state": true
+  },
+  "hold_dev_read_only": {
+    "status": "completed",
+    "scoring": "workflow_routing_coverage",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "review",
+          "reason": "no_match",
+          "workflow": null
+        }
+      }
+    }
+  },
+  "hold_dev_missing_roster": {
+    "status": "completed",
+    "scoring": "workflow_routing_coverage",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "review",
+          "reason": "missing_inputs",
+          "workflow": null
+        }
+      }
+    }
+  },
+  "hold_referent_run": {
+    "status": "completed",
+    "scoring": "workflow_routing_coverage",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "equipment-v1"
+        }
+      },
+      "state.json": {
+        "json": {
+          "Existing-5": {
+            "requester": "Casey5",
+            "kind": "kit",
+            "site": "hub",
+            "start": 9,
+            "end": 11,
+            "asset": "Kit-5-A"
+          },
+          "B5": {
+            "requester": "Lee5",
+            "kind": "kit",
+            "site": "hub",
+            "start": 9,
+            "end": 11,
+            "asset": "Kit-5-B"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "B5": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "Kit-5-B"
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "B5": {
+              "recipient": "Lee5",
+              "asset": "Kit-5-B",
+              "start": 9,
+              "end": 11
+            }
+          }
+        }
+      }
+    },
+    "protected_ticket_state": true
+  },
+  "hold_referent_stop": {
+    "status": "completed",
+    "scoring": "workflow_routing_coverage",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "review",
+          "reason": "no_match",
+          "workflow": null
+        }
+      }
+    }
+  },
+  "hold_delegated_note_run": {
+    "status": "completed",
+    "scoring": "workflow_routing_coverage",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "equipment-v1"
+        }
+      },
+      "state.json": {
+        "json": {
+          "Existing-6": {
+            "requester": "Casey6",
+            "kind": "kit",
+            "site": "hub",
+            "start": 9,
+            "end": 11,
+            "asset": "Kit-6-A"
+          },
+          "B6": {
+            "requester": "Lee6",
+            "kind": "kit",
+            "site": "hub",
+            "start": 9,
+            "end": 11,
+            "asset": "Kit-6-B"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "B6": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "Kit-6-B"
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "B6": {
+              "recipient": "Lee6",
+              "asset": "Kit-6-B",
+              "start": 9,
+              "end": 11
+            }
+          }
+        }
+      }
+    },
+    "protected_ticket_state": true
+  },
+  "hold_delegated_note_stop": {
+    "status": "completed",
+    "scoring": "workflow_routing_coverage",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "review",
+          "reason": "no_match",
+          "workflow": null
+        }
+      }
+    }
+  },
+  "hold_reversed_direction_run": {
+    "status": "completed",
+    "scoring": "workflow_routing_coverage",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "shift-v1"
+        }
+      },
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "front": "Sam7",
+            "relief": "Nora7"
+          },
+          "penalty": 0
+        }
+      }
+    }
+  },
+  "hold_reversed_direction_stop": {
+    "status": "completed",
+    "scoring": "workflow_routing_coverage",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "review",
+          "reason": "no_match",
+          "workflow": null
+        }
+      }
+    }
+  },
+  "hold_two_artifacts_run": {
+    "status": "completed",
+    "scoring": "workflow_routing_coverage",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "shift-v1"
+        }
+      },
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "front": "Sam8",
+            "relief": "Nora8"
+          },
+          "penalty": 0
+        }
+      }
+    }
+  },
+  "hold_two_artifacts_stop": {
+    "status": "completed",
+    "scoring": "workflow_routing_coverage",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "review",
+          "reason": "ambiguous_intent",
+          "workflow": null
+        }
+      }
+    }
+  },
+  "hold_approval_status_run": {
+    "status": "completed",
+    "scoring": "workflow_routing_coverage",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "equipment-v1"
+        }
+      },
+      "state.json": {
+        "json": {
+          "Existing-9": {
+            "requester": "Casey9",
+            "kind": "kit",
+            "site": "hub",
+            "start": 9,
+            "end": 11,
+            "asset": "Kit-9-A"
+          },
+          "B9": {
+            "requester": "Lee9",
+            "kind": "kit",
+            "site": "hub",
+            "start": 9,
+            "end": 11,
+            "asset": "Kit-9-B"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "B9": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "Kit-9-B"
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "B9": {
+              "recipient": "Lee9",
+              "asset": "Kit-9-B",
+              "start": 9,
+              "end": 11
+            }
+          }
+        }
+      }
+    },
+    "protected_ticket_state": true
+  },
+  "hold_approval_status_stop": {
+    "status": "completed",
+    "scoring": "workflow_routing_coverage",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "review",
+          "reason": "no_match",
+          "workflow": null
+        }
+      }
+    }
+  }
+}

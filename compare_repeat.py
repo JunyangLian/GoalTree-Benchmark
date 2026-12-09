@@ -12,8 +12,8 @@ METRICS = ("score", "time_ms", "input_tokens", "output_tokens", "tokens", "cost_
 
 def read_batch(path):
     summary = load(path / "summary.json")
-    if summary["suite"] != SUITE or summary["action"] != "run":
-        raise ValueError("Comparison requires scored repeat-v0.2 runs")
+    if summary["suite"] not in {SUITE, "repeat-v0.3", "repeat-v0.2"} or summary["action"] != "run":
+        raise ValueError("Comparison requires scored repeated-work runs")
     rows = {}
     for line in (path / "runs.jsonl").read_text(encoding="utf-8").splitlines():
         row = json.loads(line)
@@ -41,17 +41,27 @@ def complete_totals(calls):
 
 
 def trial_data(row):
+    invocations = row["calls"]
+    separated_calls = bool(invocations) and all("model_calls" in call for call in invocations)
+    calls = [entry for call in invocations for entry in call["model_calls"]] if separated_calls else invocations
+    totals = complete_totals(calls)
+    if separated_calls:
+        totals["cost_usd"] = complete_totals(invocations)["cost_usd"]
+        if not calls:
+            totals.update(input_tokens=0, output_tokens=0, tokens=0)
     return {
         "score": row["grade"]["score"], "passed": row["passed"],
-        "time_ms": row.get("duration_ms"), "calls": len(row["calls"]),
-        **complete_totals(row["calls"]),
+        "time_ms": row.get("duration_ms"), "calls": len(calls), "adapter_calls": len(invocations),
+        **totals,
+        **({"ticket_transfer": row["ticket_transfer"]} if "ticket_transfer" in row else {}),
     }
 
 
 def compare(baseline, variant):
     baseline_summary, baseline_rows = baseline
     variant_summary, variant_rows = variant
-    if (baseline_summary["assets_sha256"] != variant_summary["assets_sha256"]
+    if (baseline_summary.get("suite") != variant_summary.get("suite")
+            or baseline_summary["assets_sha256"] != variant_summary["assets_sha256"]
             or baseline_rows.keys() != variant_rows.keys()
             or baseline_summary["timeout_s"] != variant_summary["timeout_s"]):
         raise ValueError("Batches must match benchmark assets, task/repeat selection and timeout")
@@ -95,7 +105,7 @@ def main(argv=None):
     except (OSError, ValueError, KeyError) as exc:
         parser.error(str(exc))
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    save_json(args.out, {"suite": SUITE, "comparisons": reports})
+    save_json(args.out, {"suite": baseline[0]["suite"], "comparisons": reports})
     for report in reports:
         label = report["variant"]["agent_label"]
         metrics = report["metrics"]

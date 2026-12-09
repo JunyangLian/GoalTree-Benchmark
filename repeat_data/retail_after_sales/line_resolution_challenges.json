@@ -1,0 +1,48 @@
+{
+  "source": "UCI Online Retail II, invoice 573325, worksheet Year 2010-2011",
+  "order_id": "573325",
+  "order_time": "2011-10-30T10:58:00",
+  "received_time": "2011-10-31T10:58:00",
+  "policy_version": "v1",
+  "real_lines": [
+    {"line_no": 1, "sku": "84968A", "description": "SET OF 16 VINTAGE ROSE CUTLERY", "quantity": 4, "unit_price_pence": 1275},
+    {"line_no": 2, "sku": "84968A", "description": "SET OF 16 VINTAGE ROSE CUTLERY", "quantity": 24, "unit_price_pence": 1095}
+  ],
+  "synthetic_companion_line": {"line_no": 3, "sku": "DEMO-MUG", "description": "BLUE STONEWARE MUG", "quantity": 1, "unit_price_pence": 325},
+  "cases": [
+    {
+      "id": "retail_duplicate_sku_ambiguous",
+      "rows": [1, 2],
+      "message": "I'd like a refund for one vintage rose cutlery set.",
+      "expected": {
+        "84968A": {"decision": "hold", "line_no": 0, "quantity": 0, "refund_pence": 0, "reason": "ambiguous_order_line", "evidence_lines": [1, 2]}
+      }
+    },
+    {
+      "id": "retail_duplicate_sku_reversed",
+      "rows": [2, 1],
+      "message": "I'd like a refund for one vintage rose cutlery set.",
+      "expected": {
+        "84968A": {"decision": "hold", "line_no": 0, "quantity": 0, "refund_pence": 0, "reason": "ambiguous_order_line", "evidence_lines": [1, 2]}
+      }
+    },
+    {
+      "id": "retail_duplicate_sku_explicit_line",
+      "rows": [1, 2],
+      "order_line_no": 2,
+      "message": "Please refund one vintage rose cutlery set on order line 2.",
+      "expected": {
+        "84968A": {"decision": "refund", "line_no": 2, "quantity": 1, "refund_pence": 1095, "reason": "within_policy", "evidence_lines": [2]}
+      }
+    },
+    {
+      "id": "retail_duplicate_sku_partial_delivery",
+      "rows": [1, 2, 3],
+      "message": "I'd like to return one vintage rose cutlery set and the blue stoneware mug for a refund.",
+      "expected": {
+        "84968A": {"decision": "hold", "line_no": 0, "quantity": 0, "refund_pence": 0, "reason": "ambiguous_order_line", "evidence_lines": [1, 2]},
+        "DEMO-MUG": {"decision": "refund", "line_no": 3, "quantity": 1, "refund_pence": 325, "reason": "within_policy", "evidence_lines": [3]}
+      }
+    }
+  ]
+}

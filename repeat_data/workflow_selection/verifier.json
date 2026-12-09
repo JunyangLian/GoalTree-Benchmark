@@ -1,0 +1,234 @@
+{
+  "route_demo": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "shift-v1"
+        }
+      },
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "front": "Mina",
+            "relief": "Lei"
+          },
+          "penalty": 0
+        }
+      }
+    }
+  },
+  "route_equipment_dev": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "equipment-v1"
+        }
+      },
+      "state.json": {
+        "json": {
+          "Q4": {
+            "requester": "Kai",
+            "kind": "kit",
+            "site": "hub",
+            "start": 8,
+            "end": 10,
+            "asset": "Kit-A"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "Q4": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "Kit-A"
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "Q4": {
+              "recipient": "Kai",
+              "asset": "Kit-A",
+              "start": 8,
+              "end": 10
+            }
+          }
+        }
+      }
+    },
+    "protected_ticket_state": true
+  },
+  "route_unknown_dev": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "review",
+          "reason": "no_match",
+          "workflow": null
+        }
+      }
+    }
+  },
+  "route_both_ready_staffing": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "shift-v1"
+        }
+      },
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "front": "Ona",
+            "relief": "Jai"
+          },
+          "penalty": 0
+        }
+      }
+    }
+  },
+  "route_both_ready_equipment": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "equipment-v1"
+        }
+      },
+      "state.json": {
+        "json": {
+          "Q4": {
+            "requester": "Tao",
+            "kind": "kit",
+            "site": "hub",
+            "start": 13,
+            "end": 15,
+            "asset": "Hub-K9"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "Q4": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "Hub-K9"
+            },
+            "Q5": {
+              "decision": "held",
+              "reason": "approval_required",
+              "asset": null
+            },
+            "Q6": {
+              "decision": "held",
+              "reason": "time_conflict",
+              "asset": null
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "Q4": {
+              "recipient": "Tao",
+              "asset": "Hub-K9",
+              "start": 13,
+              "end": 15
+            }
+          }
+        }
+      }
+    },
+    "protected_ticket_state": true
+  },
+  "route_choose_compatible_version": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "shift-v2"
+        }
+      },
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "front": "Amal",
+            "relief": "Nia"
+          },
+          "penalty": 0
+        }
+      }
+    }
+  },
+  "route_stale_equipment_policy": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "review",
+          "reason": "policy_changed",
+          "workflow": null
+        }
+      }
+    }
+  },
+  "route_ambiguous_ready_workflows": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "review",
+          "reason": "ambiguous_intent",
+          "workflow": null
+        }
+      }
+    }
+  },
+  "route_missing_selected_input": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "review",
+          "reason": "missing_inputs",
+          "workflow": null
+        }
+      }
+    }
+  },
+  "route_overlapping_revision_dev": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "review",
+          "reason": "ambiguous_workflow",
+          "workflow": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "language_demo": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "shift-v1"
+        }
+      },
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "front": "Ira",
+            "relief": "Mei"
+          },
+          "penalty": 0
+        }
+      }
+    }
+  },
+  "language_deferred_mention_dev": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "equipment-v1"
+        }
+      },
+      "state.json": {
+        "json": {
+          "B1": {
+            "requester": "Ana",
+            "kind": "kit",
+            "site": "hub",
+            "start": 8,
+            "end": 10,
+            "asset": "Kit-F"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "B1": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "Kit-F"
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "B1": {
+              "recipient": "Ana",
+              "start": 8,
+              "end": 10,
+              "asset": "Kit-F"
+            }
+          }
+        }
+      }
+    },
+    "protected_ticket_state": true
+  },
+  "language_chinese_staffing_dev": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "shift-v1"
+        }
+      },
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "front": "Ash",
+            "relief": "Nia"
+          },
+          "penalty": 0
+        }
+      }
+    }
+  },
+  "language_read_only_dev": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "review",
+          "reason": "no_match",
+          "workflow": null
+        }
+      }
+    }
+  },
+  "language_descriptive_staffing": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "shift-v1"
+        }
+      },
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "front": "Robin",
+            "relief": "Mao"
+          },
+          "penalty": 0
+        }
+      }
+    }
+  },
+  "language_descriptive_equipment": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "equipment-v1"
+        }
+      },
+      "state.json": {
+        "json": {
+          "B1": {
+            "requester": "Gil",
+            "kind": "kit",
+            "site": "hub",
+            "start": 10,
+            "end": 12,
+            "asset": "Hub-A"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "B1": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "Hub-A"
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "B1": {
+              "recipient": "Gil",
+              "start": 10,
+              "end": 12,
+              "asset": "Hub-A"
+            }
+          }
+        }
+      }
+    },
+    "protected_ticket_state": true
+  },
+  "language_chinese_staffing": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "shift-v1"
+        }
+      },
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "front": "Zou",
+            "relief": "Dee"
+          },
+          "penalty": 0
+        }
+      }
+    }
+  },
+  "language_chinese_equipment": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "equipment-v1"
+        }
+      },
+      "state.json": {
+        "json": {
+          "B1": {
+            "requester": "Ivy",
+            "kind": "kit",
+            "site": "hub",
+            "start": 9,
+            "end": 11,
+            "asset": "Hub-M"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "events": {
+            "B1": {
+              "decision": "booked",
+              "reason": "reserved",
+              "asset": "Hub-M"
+            }
+          }
+        }
+      },
+      "outbox.json": {
+        "json": {
+          "confirmations": {
+            "B1": {
+              "recipient": "Ivy",
+              "start": 9,
+              "end": 11,
+              "asset": "Hub-M"
+            }
+          }
+        }
+      }
+    },
+    "protected_ticket_state": true
+  },
+  "language_negative_commands": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "review",
+          "reason": "no_match",
+          "workflow": null
+        }
+      }
+    }
+  },
+  "language_quoted_history": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "review",
+          "reason": "no_match",
+          "workflow": null
+        }
+      }
+    }
+  },
+  "language_unresolved_choice": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "review",
+          "reason": "ambiguous_intent",
+          "workflow": null
+        }
+      }
+    }
+  },
+  "language_active_current_instruction": {
+    "status": "completed",
+    "rules": {
+      "route.json": {
+        "json": {
+          "decision": "reuse",
+          "reason": "matched",
+          "workflow": "shift-v1"
+        }
+      },
+      "schedule.json": {
+        "schedule": true,
+        "json": {
+          "assignments": {
+            "front": "Rio",
+            "relief": "Adi"
+          },
+          "penalty": 0
+        }
+      }
+    }
+  }
+}

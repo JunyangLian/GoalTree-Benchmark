@@ -1,0 +1,580 @@
+{
+  "source_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "license": "CC BY 4.0",
+  "zip_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+  "xlsx_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "pick_salt": "goaltree-retail-pick-v1|",
+  "customer_salt": "goaltree-retail-customer-v1|",
+  "rule": "sha256(pick_salt + InvoiceNo) ascending, first unused match per case predicate",
+  "cases": {
+    "retail_teach_refund": {
+      "order": "554495",
+      "order_time": "2011-05-24T14:18:00",
+      "customer_raw": 17961,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "554495",
+          "items": [
+            {
+              "sku": "22513",
+              "action": "refund",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "554495",
+          "customer": "C-40596a275d",
+          "received_time": "2011-05-29T14:18:00",
+          "text": "Hello, I would like a refund for the doorstop football design from order 554495."
+        }
+      ],
+      "cancellations": []
+    },
+    "retail_teach_exchange": {
+      "order": "550610",
+      "order_time": "2011-04-19T12:22:00",
+      "customer_raw": 14502,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "550610",
+          "items": [
+            {
+              "sku": "21340",
+              "action": "exchange",
+              "quantity": 9
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "550610",
+          "customer": "C-4e790a3a36",
+          "received_time": "2011-04-25T12:22:00",
+          "text": "Please help me with an exchange for the classic metal birdcage plant holder; the order number is 550610."
+        }
+      ],
+      "cancellations": []
+    },
+    "retail_dev_paraphrase": {
+      "order": "561055",
+      "order_time": "2011-07-24T13:14:00",
+      "customer_raw": 16684,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "561055",
+          "items": [
+            {
+              "sku": "23307",
+              "action": "refund",
+              "quantity": 480
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "561055",
+          "customer": "C-9386f597e5",
+          "received_time": "2011-07-28T13:14:00",
+          "text": "Please help me with a refund for the set of 60 pantry design cake cases; the order number is 561055."
+        }
+      ],
+      "cancellations": []
+    },
+    "retail_dev_similar": {
+      "order": "560597",
+      "order_time": "2011-07-19T16:54:00",
+      "customer_raw": 13798,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "560597",
+          "items": [
+            {
+              "sku": "85123A",
+              "action": "refund",
+              "quantity": 96
+            },
+            {
+              "sku": "21733",
+              "action": "exchange",
+              "quantity": 32
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "560597",
+          "customer": "C-0d08ae6cc6",
+          "received_time": "2011-07-24T16:54:00",
+          "text": "Hello, I would like a refund for the white hanging heart tea light holder and an exchange for the red hanging heart-shaped tea light holder (order 560597)."
+        }
+      ],
+      "cancellations": []
+    },
+    "retail_dev_cancel": {
+      "order": "558870",
+      "order_time": "2011-07-04T12:58:00",
+      "customer_raw": 14145,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "558870",
+          "items": [
+            {
+              "sku": "85014A",
+              "action": "refund",
+              "quantity": 48
+            },
+            {
+              "sku": "15056BL",
+              "action": "refund",
+              "quantity": 120
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "558870",
+          "customer": "C-ba4455e2df",
+          "received_time": "2011-07-12T12:58:00",
+          "text": "My request: a refund for the black/blue polkadot umbrella and a refund for the edwardian parasol black. Order 558870."
+        }
+      ],
+      "cancellations": [
+        {
+          "cancellation_id": "C561810",
+          "sku": "15056BL",
+          "quantity": 120,
+          "unit_price_pence": 495,
+          "cancel_time": "2011-07-29T15:12:00",
+          "customer": "C-ba4455e2df",
+          "original_order_id": "558870"
+        }
+      ]
+    },
+    "retail_refund_paraphrase": {
+      "order": "569235",
+      "order_time": "2011-10-02T15:35:00",
+      "customer_raw": 17841,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "569235",
+          "items": [
+            {
+              "sku": "20668",
+              "action": "refund",
+              "quantity": 48
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "569235",
+          "customer": "C-3e9769d9fa",
+          "received_time": "2011-10-07T15:35:00",
+          "text": "Please help me with a refund for the disco ball christmas decoration; the order number is 569235."
+        }
+      ],
+      "cancellations": []
+    },
+    "retail_exchange_paraphrase": {
+      "order": "575332",
+      "order_time": "2011-11-09T13:53:00",
+      "customer_raw": 13209,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "575332",
+          "items": [
+            {
+              "sku": "23084",
+              "action": "exchange",
+              "quantity": 48
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "575332",
+          "customer": "C-dd3d9a0184",
+          "received_time": "2011-11-15T13:53:00",
+          "text": "Hello, I would like an exchange for the rabbit night light from order 575332."
+        }
+      ],
+      "cancellations": []
+    },
+    "retail_similar_products": {
+      "order": "577840",
+      "order_time": "2011-11-22T10:34:00",
+      "customer_raw": 17324,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "577840",
+          "items": [
+            {
+              "sku": "21238",
+              "action": "refund",
+              "quantity": 16
+            },
+            {
+              "sku": "21242",
+              "action": "exchange",
+              "quantity": 16
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "577840",
+          "customer": "C-7587fecb11",
+          "received_time": "2011-11-26T10:34:00",
+          "text": "Please help me with a refund for the red retrospot cup and an exchange for the red retrospot plate; order 577840."
+        }
+      ],
+      "cancellations": []
+    },
+    "retail_mixed_basket": {
+      "order": "572852",
+      "order_time": "2011-10-26T12:24:00",
+      "customer_raw": 12879,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "572852",
+          "items": [
+            {
+              "sku": "20996",
+              "action": "refund",
+              "quantity": 48
+            },
+            {
+              "sku": "22065",
+              "action": "exchange",
+              "quantity": 96
+            },
+            {
+              "sku": "72817",
+              "action": "refund",
+              "quantity": 200
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "572852",
+          "customer": "C-629bdcd808",
+          "received_time": "2011-10-31T12:24:00",
+          "text": "My request: a refund for the jazz hearts address book, an exchange for the christmas pudding trinket pot and a refund for 200 units of the set of 2 christmas decoupage candle. Order 572852."
+        }
+      ],
+      "cancellations": []
+    },
+    "retail_cancel_partial": {
+      "order": "570849",
+      "order_time": "2011-10-12T14:43:00",
+      "customer_raw": 15473,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "570849",
+          "items": [
+            {
+              "sku": "22910",
+              "action": "refund",
+              "quantity": 40
+            },
+            {
+              "sku": "22086",
+              "action": "exchange",
+              "quantity": 40
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "570849",
+          "customer": "C-aff726c3a5",
+          "received_time": "2011-10-19T14:43:00",
+          "text": "Hello, I would like a refund for the paper chain kit vintage christmas and an exchange for the paper chain kit 50s christmas (order 570849)."
+        }
+      ],
+      "cancellations": [
+        {
+          "cancellation_id": "C570850",
+          "sku": "22910",
+          "quantity": 40,
+          "unit_price_pence": 255,
+          "cancel_time": "2011-10-12T14:44:00",
+          "customer": "C-aff726c3a5",
+          "original_order_id": "570849"
+        }
+      ]
+    },
+    "retail_cancelled_line": {
+      "order": "577322",
+      "order_time": "2011-11-18T13:45:00",
+      "customer_raw": 17888,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "577322",
+          "items": [
+            {
+              "sku": "21499",
+              "action": "refund",
+              "quantity": 200
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "577322",
+          "customer": "C-3111c6cf57",
+          "received_time": "2011-11-24T13:45:00",
+          "text": "My request is a refund for the blue polkadot wrap. Order 577322, thanks."
+        }
+      ],
+      "cancellations": [
+        {
+          "cancellation_id": "C577614",
+          "sku": "21499",
+          "quantity": 200,
+          "unit_price_pence": 36,
+          "cancel_time": "2011-11-21T10:18:00",
+          "customer": "C-3111c6cf57",
+          "original_order_id": "577322"
+        }
+      ]
+    },
+    "retail_missing_customer": {
+      "order": "567674",
+      "order_time": "2011-09-21T15:53:00",
+      "customer_raw": null,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "567674",
+          "items": [
+            {
+              "sku": "21080",
+              "action": "refund",
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "567674",
+          "customer": null,
+          "received_time": "2011-09-26T15:53:00",
+          "text": "Hello, I would like a refund for the set/20 red retrospot paper napkins from order 567674."
+        }
+      ],
+      "cancellations": []
+    },
+    "retail_cancellation_missing_fields": {
+      "order": "575878",
+      "order_time": "2011-11-11T13:29:00",
+      "customer_raw": 13588,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "575878",
+          "items": [
+            {
+              "sku": "21982",
+              "action": "exchange",
+              "quantity": 1
+            },
+            {
+              "sku": "21519",
+              "action": "refund",
+              "quantity": 12
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "575878",
+          "customer": "C-829ff3485f",
+          "received_time": "2011-11-17T13:29:00",
+          "text": "Please help me with an exchange for the pack of 12 suki tissues and a refund for the gin & tonic diet greeting card; order 575878."
+        }
+      ],
+      "cancellations": [
+        {
+          "cancellation_id": "C575879",
+          "sku": "21519",
+          "quantity": 12,
+          "unit_price_pence": 42,
+          "cancel_time": "2011-11-11T13:30:00",
+          "customer": null,
+          "original_order_id": null
+        }
+      ]
+    },
+    "retail_policy_boundary_old": {
+      "order": "573532",
+      "order_time": "2011-10-31T12:45:00",
+      "customer_raw": 13145,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "573532",
+          "items": [
+            {
+              "sku": "79321",
+              "action": "refund",
+              "quantity": 24
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "573532",
+          "customer": "C-73c0870287",
+          "received_time": "2011-11-25T12:45:00",
+          "text": "Please help me with a refund for the chilli lights; the order number is 573532."
+        }
+      ],
+      "cancellations": []
+    },
+    "retail_policy_boundary_new": {
+      "order": "573912",
+      "order_time": "2011-11-01T15:48:00",
+      "customer_raw": 17888,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "573912",
+          "items": [
+            {
+              "sku": "84946",
+              "action": "refund",
+              "quantity": 30
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "573912",
+          "customer": "C-3111c6cf57",
+          "received_time": "2011-11-20T15:48:00",
+          "text": "Please help me with a refund for the antique silver tea light glass; the order number is 573912."
+        }
+      ],
+      "cancellations": []
+    },
+    "retail_manual_review": {
+      "order": "581487",
+      "order_time": "2011-12-09T09:44:00",
+      "customer_raw": 15694,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "581487",
+          "items": [
+            {
+              "sku": "21137",
+              "action": "refund",
+              "quantity": 120
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "581487",
+          "customer": "C-bfeb578597",
+          "received_time": "2011-12-12T09:44:00",
+          "text": "Hello, I would like a refund for the black record cover frame from order 581487."
+        }
+      ],
+      "cancellations": []
+    },
+    "retail_multi_message": {
+      "order": "567299",
+      "order_time": "2011-09-19T12:29:00",
+      "customer_raw": 13524,
+      "intents": [
+        {
+          "message_id": "M1",
+          "order_id": "567299",
+          "items": [
+            {
+              "sku": "22804",
+              "action": "refund",
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "message_id": "M2",
+          "order_id": "567299",
+          "items": [
+            {
+              "sku": "22649",
+              "action": "exchange",
+              "quantity": 8
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "M1",
+          "order_id": "567299",
+          "customer": "C-b0fb8cb90e",
+          "received_time": "2011-09-23T12:29:00",
+          "text": "Hello, I would like a refund for 2 units of the candleholder pink hanging heart from order 567299."
+        },
+        {
+          "message_id": "M2",
+          "order_id": "567299",
+          "customer": "C-b0fb8cb90e",
+          "received_time": "2011-09-25T12:29:00",
+          "text": "Please help me with an exchange for the strawberry fairy cake teapot; the order number is 567299."
+        }
+      ],
+      "cancellations": []
+    }
+  }
+}

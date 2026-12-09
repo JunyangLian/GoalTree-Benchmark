@@ -5,8 +5,11 @@ import json
 import re
 import sys
 
+from dispatch_reference import build_ledger
+
 
 STEPS = {
+    "dispatch_ledger": {"operation": "dispatch"},
     "records": {
         "operation": "extract",
         "aliases": {"title": ["title", "subject"], "owner": ["owner", "assigned to"],
@@ -100,12 +103,16 @@ def reconcile(inputs, step):
     return completed({"reconciliation.json": json.dumps(output)})
 
 
-OPERATIONS = {"extract": extract, "archive": archive, "reconcile": reconcile}
+OPERATIONS = {"extract": extract, "archive": archive, "reconcile": reconcile,
+              "dispatch": lambda inputs, step: build_ledger(inputs)}
 
 
 def plan(inputs, step, result):
     operation = step["operation"]
-    if operation == "reconcile":
+    if operation == "dispatch":
+        sources = sorted(name for name in inputs if name.startswith("inbox/") or
+                         name in {"batch.json", "queues.csv", "policy.txt"})
+    elif operation == "reconcile":
         sources = ["expected.csv", "received.csv"]
     else:
         prefixes = ("inbox/", "archive/") if operation == "archive" else ("inbox/",)

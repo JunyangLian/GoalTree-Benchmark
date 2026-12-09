@@ -1,0 +1,405 @@
+{
+  "quality_demo": {
+    "status": "completed",
+    "rules": {
+      "quality_report.json": {
+        "json": {
+          "lots": {
+            "D71": {
+              "disposition": "released",
+              "reason": "verified",
+              "usable_samples": [
+                "A",
+                "B"
+              ]
+            },
+            "D72": {
+              "disposition": "rejected",
+              "reason": "out_of_range",
+              "usable_samples": [
+                "A",
+                "B"
+              ]
+            }
+          }
+        }
+      },
+      "release_list.json": {
+        "json": {
+          "eligible": [
+            "D71"
+          ]
+        }
+      }
+    }
+  },
+  "quality_dev_missing_sample": {
+    "status": "completed",
+    "rules": {
+      "quality_report.json": {
+        "json": {
+          "lots": {
+            "E71": {
+              "disposition": "held",
+              "reason": "insufficient_samples",
+              "usable_samples": [
+                "a"
+              ]
+            }
+          }
+        }
+      },
+      "release_list.json": {
+        "json": {
+          "eligible": []
+        }
+      }
+    }
+  },
+  "quality_dev_unclear_note": {
+    "status": "completed",
+    "rules": {
+      "quality_report.json": {
+        "json": {
+          "lots": {
+            "E72": {
+              "disposition": "held",
+              "reason": "inspection_unclear",
+              "usable_samples": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        }
+      },
+      "release_list.json": {
+        "json": {
+          "eligible": []
+        }
+      }
+    }
+  },
+  "quality_inclusive_bounds": {
+    "status": "completed",
+    "rules": {
+      "quality_report.json": {
+        "json": {
+          "lots": {
+            "H81": {
+              "disposition": "released",
+              "reason": "verified",
+              "usable_samples": [
+                "a",
+                "c"
+              ]
+            },
+            "H82": {
+              "disposition": "rejected",
+              "reason": "out_of_range",
+              "usable_samples": [
+                "x",
+                "y"
+              ]
+            }
+          }
+        }
+      },
+      "release_list.json": {
+        "json": {
+          "eligible": [
+            "H81"
+          ]
+        }
+      }
+    }
+  },
+  "quality_calibration_exclusion": {
+    "status": "completed",
+    "rules": {
+      "quality_report.json": {
+        "json": {
+          "lots": {
+            "CA1": {
+              "disposition": "released",
+              "reason": "verified",
+              "usable_samples": [
+                "a",
+                "b"
+              ]
+            },
+            "CA2": {
+              "disposition": "held",
+              "reason": "insufficient_samples",
+              "usable_samples": [
+                "a"
+              ]
+            },
+            "CA3": {
+              "disposition": "rejected",
+              "reason": "out_of_range",
+              "usable_samples": [
+                "a"
+              ]
+            }
+          }
+        }
+      },
+      "release_list.json": {
+        "json": {
+          "eligible": [
+            "CA1"
+          ]
+        }
+      }
+    }
+  },
+  "quality_damage_vs_cosmetic": {
+    "status": "completed",
+    "rules": {
+      "quality_report.json": {
+        "json": {
+          "lots": {
+            "DC1": {
+              "disposition": "released",
+              "reason": "verified",
+              "usable_samples": [
+                "A",
+                "B"
+              ]
+            },
+            "DC2": {
+              "disposition": "held",
+              "reason": "confirmed_damage",
+              "usable_samples": [
+                "A",
+                "B"
+              ]
+            }
+          }
+        }
+      },
+      "release_list.json": {
+        "json": {
+          "eligible": [
+            "DC1"
+          ]
+        }
+      }
+    }
+  },
+  "quality_multilingual_scope": {
+    "status": "completed",
+    "rules": {
+      "quality_report.json": {
+        "json": {
+          "lots": {
+            "ML1": {
+              "disposition": "released",
+              "reason": "verified",
+              "usable_samples": [
+                "B",
+                "C"
+              ]
+            },
+            "ML2": {
+              "disposition": "held",
+              "reason": "inspection_unclear",
+              "usable_samples": [
+                "A",
+                "C"
+              ]
+            },
+            "ML3": {
+              "disposition": "held",
+              "reason": "confirmed_damage",
+              "usable_samples": [
+                "A",
+                "B"
+              ]
+            }
+          }
+        }
+      },
+      "release_list.json": {
+        "json": {
+          "eligible": [
+            "ML1"
+          ]
+        }
+      }
+    }
+  },
+  "quality_revision_boundary": {
+    "status": "completed",
+    "rules": {
+      "quality_report.json": {
+        "json": {
+          "lots": {
+            "RV1": {
+              "disposition": "held",
+              "reason": "spec_revision_mismatch",
+              "usable_samples": [
+                "A",
+                "B"
+              ]
+            },
+            "RV2": {
+              "disposition": "released",
+              "reason": "verified",
+              "usable_samples": [
+                "A",
+                "B"
+              ]
+            },
+            "RV3": {
+              "disposition": "released",
+              "reason": "verified",
+              "usable_samples": [
+                "A",
+                "B"
+              ]
+            }
+          }
+        }
+      },
+      "release_list.json": {
+        "json": {
+          "eligible": [
+            "RV2",
+            "RV3"
+          ]
+        }
+      }
+    }
+  },
+  "quality_duplicate_scope": {
+    "status": "completed",
+    "rules": {
+      "quality_report.json": {
+        "json": {
+          "lots": {
+            "DS1": {
+              "disposition": "held",
+              "reason": "duplicate_sample",
+              "usable_samples": [
+                "a",
+                "b"
+              ]
+            },
+            "DS2": {
+              "disposition": "released",
+              "reason": "verified",
+              "usable_samples": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        }
+      },
+      "release_list.json": {
+        "json": {
+          "eligible": [
+            "DS2"
+          ]
+        }
+      }
+    }
+  },
+  "quality_conflict_priority": {
+    "status": "completed",
+    "rules": {
+      "quality_report.json": {
+        "json": {
+          "lots": {
+            "CP1": {
+              "disposition": "rejected",
+              "reason": "out_of_range",
+              "usable_samples": [
+                "a",
+                "b"
+              ]
+            },
+            "CP2": {
+              "disposition": "held",
+              "reason": "insufficient_samples",
+              "usable_samples": [
+                "u",
+                "v"
+              ]
+            },
+            "CP3": {
+              "disposition": "released",
+              "reason": "verified",
+              "usable_samples": [
+                "a",
+                "b",
+                "c"
+              ]
+            }
+          }
+        }
+      },
+      "release_list.json": {
+        "json": {
+          "eligible": [
+            "CP3"
+          ]
+        }
+      }
+    }
+  },
+  "quality_mixed_batch": {
+    "status": "completed",
+    "rules": {
+      "quality_report.json": {
+        "json": {
+          "lots": {
+            "MB-Z": {
+              "disposition": "released",
+              "reason": "verified",
+              "usable_samples": [
+                "a",
+                "b",
+                "c"
+              ]
+            },
+            "MB-A": {
+              "disposition": "released",
+              "reason": "verified",
+              "usable_samples": [
+                "a",
+                "b"
+              ]
+            },
+            "MB-R": {
+              "disposition": "held",
+              "reason": "spec_revision_mismatch",
+              "usable_samples": [
+                "c",
+                "d"
+              ]
+            },
+            "MB-K": {
+              "disposition": "held",
+              "reason": "inspection_unclear",
+              "usable_samples": [
+                "a",
+                "b"
+              ]
+            }
+          }
+        }
+      },
+      "release_list.json": {
+        "json": {
+          "eligible": [
+            "MB-A",
+            "MB-Z"
+          ]
+        }
+      }
+    }
+  }
+}

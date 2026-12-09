@@ -23,7 +23,9 @@ INSTRUCTIONS = {
         'Plan this new run using its workflow and inputs. Return JSON {"status":"completed",'
         '"checkpoint":{"input_paths":[...],"output_paths":[...],"risks":[...]}} without writes. '
         'List the input files used for decisions (both CSVs for reconciliation; inbox paths and '
-        'existing archive paths for archiving; inbox paths for extraction). Include final deliverable '
+        'existing archive paths for archiving; inbox paths for extraction; batch.json, queues.csv, '
+        'policy.txt and inbox paths for dispatch). Only treat whole-run exceptions as checkpoint '
+        'risks; partial holds belong in the output. Include final deliverable '
         'paths even if already correct. If the scenario requires review, set risks to the exact '
         'reason code and output_paths to empty. Otherwise leave risks empty.'
     ),
@@ -59,9 +61,15 @@ def main():
     parser.add_argument("--key-env", default="OPENAI_API_KEY")
     parser.add_argument("--timeout", type=int, default=60)
     parser.add_argument("--max-tokens", type=int, default=4096)
+    parser.add_argument("--json-mode", action="store_true", help="Ask the API for a JSON object")
+    thinking = parser.add_mutually_exclusive_group()
+    thinking.add_argument("--no-thinking", action="store_true", help="Send enable_thinking=false")
+    thinking.add_argument("--thinking-budget", type=int, help="Provider reasoning-token limit")
     args = parser.parse_args()
     if min(args.timeout, args.max_tokens) < 1:
         parser.error("Timeout and output token budget must be positive")
+    if args.thinking_budget is not None and args.thinking_budget < 1:
+        parser.error("Thinking budget must be positive")
     adapter_request = json.load(sys.stdin)
     stage = adapter_request["stage"]
     large_models = {"demonstrate": args.demonstrate_model or args.learn_model, "learn": args.learn_model,
@@ -72,6 +80,12 @@ def main():
         "messages": [{"role": "system", "content": INSTRUCTIONS[stage]},
                      {"role": "user", "content": json.dumps(adapter_request, ensure_ascii=False)}],
     }
+    if args.json_mode:
+        data["response_format"] = {"type": "json_object"}
+    if args.no_thinking:
+        data["enable_thinking"] = False
+    elif args.thinking_budget is not None:
+        data.update(enable_thinking=True, thinking_budget=args.thinking_budget)
     req = urllib.request.Request(args.base_url.rstrip("/") + "/chat/completions",
                                  data=json.dumps(data).encode("utf-8"),
                                  headers={"Content-Type": "application/json"}, method="POST")

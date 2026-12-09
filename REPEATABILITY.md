@@ -1,4 +1,6 @@
-# Repeated-work benchmark v0.2
+# Repeated-work benchmark v0.4
+
+For the two v0.4 families and the separated teaching/dev/holdout workflow, see [Workflow transfer evaluation](WORKFLOW_TRANSFER.md).
 
 This track evaluates the lifecycle of recurring work. It separates initial completion, workflow induction, execution on new cases, intermediate inspection, and final review. The synthetic fixtures are public diagnostic examples.
 
@@ -10,7 +12,7 @@ This track evaluates the lifecycle of recurring work. It separates initial compl
 | File archiving | Byte-identical copies routed into folders | Category aliases, existing identical copies, unknown categories, conflicts |
 | List reconciliation | Matched, missing, extra and mismatched IDs | Header aliases, empty receipts, duplicate IDs, invalid amounts |
 
-Each family has one demonstration and five evaluation cases. There are three demonstrations, nine expected deliveries and six expected escalations. Qualification verifies the expected output or escalation and rejects wrong decisions, mutated outputs, and changes outside the allowed paths.
+The three original families each have one demonstration and five evaluation cases. The advanced [dispatch ledger](ADVANCED_RECORDS.md) adds one demonstration and eight evaluation cases. Across all four families there are four demonstrations, 16 expected deliveries and seven expected escalations. Qualification verifies the expected output or escalation and rejects wrong decisions, mutated outputs, and changes outside the allowed paths.
 
 ## What is measured
 

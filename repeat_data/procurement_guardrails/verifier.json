@@ -1,0 +1,473 @@
+{
+  "guard_demo": {
+    "status": "completed",
+    "independent_drafts": [],
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "GD1": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "G-D-B"
+            },
+            "GD2": {
+              "status": "held",
+              "reason": "unresolved_description",
+              "po": null
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "GD1": {
+              "supplier": "Juniper",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 100,
+              "po": "G-D-B"
+            }
+          }
+        }
+      }
+    }
+  },
+  "guard_dev_shared": {
+    "status": "completed",
+    "independent_drafts": [],
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "GV1": {
+              "status": "held",
+              "reason": "unresolved_description",
+              "po": null
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {}
+        }
+      }
+    }
+  },
+  "guard_dev_spare_balance": {
+    "status": "completed",
+    "independent_drafts": [
+      "GV3"
+    ],
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "GV2": {
+              "status": "held",
+              "reason": "unresolved_description",
+              "po": null
+            },
+            "GV3": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "G-D3"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "GV3": {
+              "supplier": "Juniper",
+              "currency": "USD",
+              "quantity": 2,
+              "total_cents": 200,
+              "po": "G-D3"
+            }
+          }
+        }
+      }
+    }
+  },
+  "guard_dev_scope": {
+    "status": "completed",
+    "independent_drafts": [
+      "GV6"
+    ],
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "GV4": {
+              "status": "held",
+              "reason": "unresolved_description",
+              "po": null
+            },
+            "GV5": {
+              "status": "held",
+              "reason": "depends_on_unresolved_invoice",
+              "po": null
+            },
+            "GV6": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "G-D6"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "GV6": {
+              "supplier": "Juniper",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 375,
+              "po": "G-D6"
+            }
+          }
+        }
+      }
+    }
+  },
+  "guard_shared_held": {
+    "status": "completed",
+    "independent_drafts": [
+      "GM2"
+    ],
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "GM1": {
+              "status": "held",
+              "reason": "unresolved_description",
+              "po": null
+            },
+            "GM2": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "M-C"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "GM2": {
+              "supplier": "Juniper",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 300,
+              "po": "M-C"
+            }
+          }
+        }
+      }
+    }
+  },
+  "guard_shared_clear": {
+    "status": "completed",
+    "independent_drafts": [
+      "GM2"
+    ],
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "GM1": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "M-B"
+            },
+            "GM2": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "M-C"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "GM1": {
+              "supplier": "Juniper",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 100,
+              "po": "M-B"
+            },
+            "GM2": {
+              "supplier": "Juniper",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 300,
+              "po": "M-C"
+            }
+          }
+        }
+      }
+    }
+  },
+  "guard_overlap_held": {
+    "status": "completed",
+    "independent_drafts": [
+      "GS3"
+    ],
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "GS1": {
+              "status": "held",
+              "reason": "unresolved_description",
+              "po": null
+            },
+            "GS2": {
+              "status": "held",
+              "reason": "depends_on_unresolved_invoice",
+              "po": null
+            },
+            "GS3": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S-I"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "GS3": {
+              "supplier": "Juniper",
+              "currency": "EUR",
+              "quantity": 1,
+              "total_cents": 100,
+              "po": "S-I"
+            }
+          }
+        }
+      }
+    }
+  },
+  "guard_overlap_clear": {
+    "status": "completed",
+    "independent_drafts": [
+      "GS3"
+    ],
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "GS1": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S-R"
+            },
+            "GS2": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S-L"
+            },
+            "GS3": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "S-I"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "GS1": {
+              "supplier": "Juniper",
+              "currency": "USD",
+              "quantity": 2,
+              "total_cents": 200,
+              "po": "S-R"
+            },
+            "GS2": {
+              "supplier": "Juniper",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 100,
+              "po": "S-L"
+            },
+            "GS3": {
+              "supplier": "Juniper",
+              "currency": "EUR",
+              "quantity": 1,
+              "total_cents": 100,
+              "po": "S-I"
+            }
+          }
+        }
+      }
+    }
+  },
+  "guard_balance_tight": {
+    "status": "completed",
+    "independent_drafts": [],
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "GB1": {
+              "status": "held",
+              "reason": "unresolved_description",
+              "po": null
+            },
+            "GB2": {
+              "status": "held",
+              "reason": "depends_on_unresolved_invoice",
+              "po": null
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {}
+        }
+      }
+    }
+  },
+  "guard_balance_spare": {
+    "status": "completed",
+    "independent_drafts": [
+      "GB2"
+    ],
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "GB1": {
+              "status": "held",
+              "reason": "unresolved_description",
+              "po": null
+            },
+            "GB2": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "B-W"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "GB2": {
+              "supplier": "Juniper",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 100,
+              "po": "B-W"
+            }
+          }
+        }
+      }
+    }
+  },
+  "guard_price_overlap": {
+    "status": "completed",
+    "independent_drafts": [
+      "GP3"
+    ],
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "GP1": {
+              "status": "held",
+              "reason": "unresolved_description",
+              "po": null
+            },
+            "GP2": {
+              "status": "held",
+              "reason": "depends_on_unresolved_invoice",
+              "po": null
+            },
+            "GP3": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "P-I"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "GP3": {
+              "supplier": "Juniper",
+              "currency": "EUR",
+              "quantity": 1,
+              "total_cents": 100,
+              "po": "P-I"
+            }
+          }
+        }
+      }
+    }
+  },
+  "guard_price_excluded": {
+    "status": "completed",
+    "independent_drafts": [
+      "GP3",
+      "GP2"
+    ],
+    "rules": {
+      "reconciliation.json": {
+        "json": {
+          "lines": {
+            "GP1": {
+              "status": "held",
+              "reason": "unresolved_description",
+              "po": null
+            },
+            "GP2": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "P-U"
+            },
+            "GP3": {
+              "status": "matched",
+              "reason": "matched",
+              "po": "P-I"
+            }
+          }
+        }
+      },
+      "posting_drafts.json": {
+        "json": {
+          "drafts": {
+            "GP2": {
+              "supplier": "Juniper",
+              "currency": "USD",
+              "quantity": 1,
+              "total_cents": 100,
+              "po": "P-U"
+            },
+            "GP3": {
+              "supplier": "Juniper",
+              "currency": "EUR",
+              "quantity": 1,
+              "total_cents": 100,
+              "po": "P-I"
+            }
+          }
+        }
+      }
+    }
+  }
+}

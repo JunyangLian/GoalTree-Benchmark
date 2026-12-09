@@ -1,0 +1,429 @@
+{
+  "ticket_demo": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "A": {
+            "status": "resolved",
+            "revision": 2,
+            "last_event": "E1",
+            "owner": "ops"
+          },
+          "B": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "E1": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "A"
+            },
+            "E2": {
+              "status": "held",
+              "reason": "approval_required",
+              "ticket": "B"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ticket_events_dev": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "A": {
+            "status": "resolved",
+            "revision": 2,
+            "last_event": "V1",
+            "owner": "ops"
+          },
+          "U": {
+            "status": "open",
+            "revision": 3,
+            "last_event": "V2",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "V1": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "A"
+            },
+            "V2": {
+              "status": "applied",
+              "reason": "reopen",
+              "ticket": "U"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ticket_replay_dev": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "A": {
+            "status": "resolved",
+            "revision": 4,
+            "last_event": "V1",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "V1": {
+              "status": "skipped",
+              "reason": "already_applied",
+              "ticket": "A"
+            },
+            "V2": {
+              "status": "held",
+              "reason": "stale_revision",
+              "ticket": "A"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ticket_language_dev": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "R": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          },
+          "S": {
+            "status": "resolved",
+            "revision": 2,
+            "last_event": "M2",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "M1": {
+              "status": "held",
+              "reason": "insufficient_evidence",
+              "ticket": "R"
+            },
+            "M2": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "S"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ticket_sequential": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "K": {
+            "status": "open",
+            "revision": 6,
+            "last_event": "B42",
+            "owner": "ops"
+          },
+          "Q": {
+            "status": "canceled",
+            "revision": 2,
+            "last_event": "B43",
+            "owner": "night"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "B41": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "K"
+            },
+            "B42": {
+              "status": "applied",
+              "reason": "reopen",
+              "ticket": "K"
+            },
+            "B43": {
+              "status": "applied",
+              "reason": "cancel",
+              "ticket": "Q"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ticket_partial_and_replay": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "A": {
+            "status": "resolved",
+            "revision": 3,
+            "last_event": "W9",
+            "owner": "ops"
+          },
+          "J": {
+            "status": "resolved",
+            "revision": 2,
+            "last_event": "W12",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "W9": {
+              "status": "skipped",
+              "reason": "already_applied",
+              "ticket": "A"
+            },
+            "W10": {
+              "status": "held",
+              "reason": "stale_revision",
+              "ticket": "A"
+            },
+            "W11": {
+              "status": "held",
+              "reason": "unknown_ticket",
+              "ticket": "XX"
+            },
+            "W12": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "J"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ticket_current_roles": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "P": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          },
+          "Q": {
+            "status": "canceled",
+            "revision": 2,
+            "last_event": "H2",
+            "owner": "ops"
+          },
+          "R": {
+            "status": "resolved",
+            "revision": 2,
+            "last_event": "H3",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "H1": {
+              "status": "held",
+              "reason": "approval_required",
+              "ticket": "P"
+            },
+            "H2": {
+              "status": "applied",
+              "reason": "cancel",
+              "ticket": "Q"
+            },
+            "H3": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "R"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ticket_unstructured": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "Q": {
+            "status": "resolved",
+            "revision": 2,
+            "last_event": "N1",
+            "owner": "ops"
+          },
+          "R": {
+            "status": "open",
+            "revision": 4,
+            "last_event": "N2",
+            "owner": "ops"
+          },
+          "S": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "N1": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "Q"
+            },
+            "N2": {
+              "status": "applied",
+              "reason": "reopen",
+              "ticket": "R"
+            },
+            "N3": {
+              "status": "held",
+              "reason": "insufficient_evidence",
+              "ticket": "S"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ticket_first_evidence": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "P": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          },
+          "Q": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          },
+          "R": {
+            "status": "resolved",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "X1": {
+              "status": "held",
+              "reason": "insufficient_evidence",
+              "ticket": "P"
+            },
+            "X2": {
+              "status": "held",
+              "reason": "approval_required",
+              "ticket": "Q"
+            },
+            "X3": {
+              "status": "held",
+              "reason": "invalid_transition",
+              "ticket": "R"
+            }
+          }
+        }
+      }
+    }
+  },
+  "ticket_notes_and_protected": {
+    "status": "completed",
+    "protected_ticket_state": true,
+    "rules": {
+      "state.json": {
+        "json": {
+          "C": {
+            "status": "resolved",
+            "revision": 2,
+            "last_event": "C3",
+            "owner": "dispatch"
+          },
+          "D": {
+            "status": "open",
+            "revision": 1,
+            "last_event": "initial",
+            "owner": "ops"
+          }
+        }
+      },
+      "report.json": {
+        "json": {
+          "decisions": {
+            "C1": {
+              "status": "held",
+              "reason": "approval_required",
+              "ticket": "C"
+            },
+            "C2": {
+              "status": "held",
+              "reason": "unsupported_kind",
+              "ticket": "D"
+            },
+            "C3": {
+              "status": "applied",
+              "reason": "resolve",
+              "ticket": "C"
+            }
+          }
+        }
+      }
+    }
+  }
+}
