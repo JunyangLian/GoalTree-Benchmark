@@ -75,6 +75,14 @@ docs/evidence/retail-after-sales-per-case.csv
 - `*.log`, `__pycache__/`, `.pytest_cache/`, `.env*`.
 - `results/**/state/`, `.pico/`, and any directory containing prompts or credentials.
 
+## Real teacher-rule pairing (2026-12-10)
+
+New: `run_retail_workbench_pairing.py`; `docs/real-pairing-report.md` and
+`docs/real-pairing-report.json`. The script drives the GoalTree Workbench entry
+for 6 public holdout cases and compares teacher rules with the baseline rules.
+Both arms passed the six fixed cases with no escalation. The report includes
+the separate duplicate-SKU diagnostic and the model cost of teaching.
+
 ## Rebuild and acceptance
 
 ```

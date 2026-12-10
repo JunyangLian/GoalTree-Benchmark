@@ -9,9 +9,10 @@ A reproducible benchmark for agent workflow delivery and GoalTree recovery. It f
 | 入口 | 需要 API | 命令 / 说明 |
 | --- | --- | --- |
 | 题库与评分器验收 | 否 | `python repeat_benchmark.py qualify --family retail_after_sales --out results/retail-final-acceptance/qualify`，17/17 |
-| 售后定向测试 | 否 | `python -m pytest tests/test_retail_after_sales.py -q`，5 passed |
+| 售后定向测试 | 否 | `python -m pytest tests/test_retail_after_sales.py -q`，7 passed |
 | Workbench 回放（材料归档部分批准/续跑） | 否 | [GoalTree README 的一键演示](https://github.com/JunyangLian/GoalTree#一键演示无需-api-key)，5/5 重放 + 16/16 浏览器断言 |
 | 真实模型售后实验 | 是 | [修复后 D 报告](docs/evidence/retail-after-sales-repair.md)；同一 12 题、同一流程哈希 |
+| 教师规则 vs 基础规则配对 | 是 | 两组均 6/6，Qwen 全程独立完成。需要 `GOALTREE_TEACHER_*` 与 `GOALTREE_WORKER_*`。[配对报告与复跑命令](docs/real-pairing-report.md) |
 | 真实模型混合归档实验 | 是 | [material_archive A/B/C/D 报告](https://github.com/JunyangLian/GoalTree/blob/main/benchmarks/material_archive_v03/REPORT.md) |
 | 发布范围与 Git 状态 | — | [RELEASE_SCOPE.md](RELEASE_SCOPE.md) |
 

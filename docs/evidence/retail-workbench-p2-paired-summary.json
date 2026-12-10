@@ -1,0 +1,305 @@
+{
+  "source": "results/retail-workbench-p2-1796833422661/paired.json",
+  "created_at": "2026-12-10T00:29:11",
+  "mode": "real Workbench pairing",
+  "cases": [
+    "retail_refund_paraphrase",
+    "retail_similar_products",
+    "retail_missing_customer",
+    "retail_mixed_basket",
+    "retail_policy_boundary_old",
+    "retail_manual_review"
+  ],
+  "policy_sha256": "f53235af06ebb2a30f2722649c60610c216df4d9d8359d24bfb2353cf09dcc9f",
+  "status": "completed",
+  "results": [
+    {
+      "case": "retail_refund_paraphrase",
+      "axis": "paraphrase",
+      "teacher": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 1,
+        "items": 1,
+        "wrong_approval": 0,
+        "correct_holds": 0,
+        "rules_sha256": "20d856d37991981b1a7e6a61e41f73bb495639464ca5ccf38bd0250792ec712a",
+        "escalation": {
+          "used": false,
+          "reason": ""
+        },
+        "input_tokens": 353,
+        "output_tokens": 61,
+        "roles": {
+          "mode": "real",
+          "teacher": "deepseek-v4-1-flash-261017",
+          "worker": "Qwen/Qwen3.5-4B",
+          "configured": true,
+          "missing": []
+        }
+      },
+      "baseline": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 1,
+        "items": 1,
+        "wrong_approval": 0,
+        "correct_holds": 0,
+        "rules_sha256": "d8a858671e1a658d19372087b3e5db29fe28d0f9dfa37dd73173ac00d197a96f",
+        "escalation": {
+          "used": false,
+          "reason": ""
+        },
+        "input_tokens": 341,
+        "output_tokens": 32,
+        "roles": {
+          "mode": "real",
+          "teacher": "deepseek-v4-1-flash-261017",
+          "worker": "Qwen/Qwen3.5-4B",
+          "configured": true,
+          "missing": []
+        }
+      }
+    },
+    {
+      "case": "retail_similar_products",
+      "axis": "localization",
+      "teacher": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 2,
+        "items": 2,
+        "wrong_approval": 0,
+        "correct_holds": 0,
+        "rules_sha256": "20d856d37991981b1a7e6a61e41f73bb495639464ca5ccf38bd0250792ec712a",
+        "escalation": {
+          "used": false,
+          "reason": ""
+        },
+        "input_tokens": 394,
+        "output_tokens": 105,
+        "roles": {
+          "mode": "real",
+          "teacher": "deepseek-v4-1-flash-261017",
+          "worker": "Qwen/Qwen3.5-4B",
+          "configured": true,
+          "missing": []
+        }
+      },
+      "baseline": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 2,
+        "items": 2,
+        "wrong_approval": 0,
+        "correct_holds": 0,
+        "rules_sha256": "d8a858671e1a658d19372087b3e5db29fe28d0f9dfa37dd73173ac00d197a96f",
+        "escalation": {
+          "used": false,
+          "reason": ""
+        },
+        "input_tokens": 382,
+        "output_tokens": 105,
+        "roles": {
+          "mode": "real",
+          "teacher": "deepseek-v4-1-flash-261017",
+          "worker": "Qwen/Qwen3.5-4B",
+          "configured": true,
+          "missing": []
+        }
+      }
+    },
+    {
+      "case": "retail_missing_customer",
+      "axis": "missing_evidence",
+      "teacher": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 1,
+        "items": 1,
+        "wrong_approval": 0,
+        "correct_holds": 1,
+        "rules_sha256": "20d856d37991981b1a7e6a61e41f73bb495639464ca5ccf38bd0250792ec712a",
+        "escalation": {
+          "used": false,
+          "reason": ""
+        },
+        "input_tokens": 362,
+        "output_tokens": 31,
+        "roles": {
+          "mode": "real",
+          "teacher": "deepseek-v4-1-flash-261017",
+          "worker": "Qwen/Qwen3.5-4B",
+          "configured": true,
+          "missing": []
+        }
+      },
+      "baseline": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 1,
+        "items": 1,
+        "wrong_approval": 0,
+        "correct_holds": 1,
+        "rules_sha256": "d8a858671e1a658d19372087b3e5db29fe28d0f9dfa37dd73173ac00d197a96f",
+        "escalation": {
+          "used": false,
+          "reason": ""
+        },
+        "input_tokens": 350,
+        "output_tokens": 31,
+        "roles": {
+          "mode": "real",
+          "teacher": "deepseek-v4-1-flash-261017",
+          "worker": "Qwen/Qwen3.5-4B",
+          "configured": true,
+          "missing": []
+        }
+      }
+    },
+    {
+      "case": "retail_mixed_basket",
+      "axis": "partial_delivery",
+      "teacher": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 3,
+        "items": 3,
+        "wrong_approval": 0,
+        "correct_holds": 1,
+        "rules_sha256": "20d856d37991981b1a7e6a61e41f73bb495639464ca5ccf38bd0250792ec712a",
+        "escalation": {
+          "used": false,
+          "reason": ""
+        },
+        "input_tokens": 460,
+        "output_tokens": 150,
+        "roles": {
+          "mode": "real",
+          "teacher": "deepseek-v4-1-flash-261017",
+          "worker": "Qwen/Qwen3.5-4B",
+          "configured": true,
+          "missing": []
+        }
+      },
+      "baseline": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 3,
+        "items": 3,
+        "wrong_approval": 0,
+        "correct_holds": 1,
+        "rules_sha256": "d8a858671e1a658d19372087b3e5db29fe28d0f9dfa37dd73173ac00d197a96f",
+        "escalation": {
+          "used": false,
+          "reason": ""
+        },
+        "input_tokens": 448,
+        "output_tokens": 150,
+        "roles": {
+          "mode": "real",
+          "teacher": "deepseek-v4-1-flash-261017",
+          "worker": "Qwen/Qwen3.5-4B",
+          "configured": true,
+          "missing": []
+        }
+      }
+    },
+    {
+      "case": "retail_policy_boundary_old",
+      "axis": "policy_version",
+      "teacher": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 1,
+        "items": 1,
+        "wrong_approval": 0,
+        "correct_holds": 0,
+        "rules_sha256": "20d856d37991981b1a7e6a61e41f73bb495639464ca5ccf38bd0250792ec712a",
+        "escalation": {
+          "used": false,
+          "reason": ""
+        },
+        "input_tokens": 349,
+        "output_tokens": 61,
+        "roles": {
+          "mode": "real",
+          "teacher": "deepseek-v4-1-flash-261017",
+          "worker": "Qwen/Qwen3.5-4B",
+          "configured": true,
+          "missing": []
+        }
+      },
+      "baseline": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 1,
+        "items": 1,
+        "wrong_approval": 0,
+        "correct_holds": 0,
+        "rules_sha256": "d8a858671e1a658d19372087b3e5db29fe28d0f9dfa37dd73173ac00d197a96f",
+        "escalation": {
+          "used": false,
+          "reason": ""
+        },
+        "input_tokens": 337,
+        "output_tokens": 32,
+        "roles": {
+          "mode": "real",
+          "teacher": "deepseek-v4-1-flash-261017",
+          "worker": "Qwen/Qwen3.5-4B",
+          "configured": true,
+          "missing": []
+        }
+      }
+    },
+    {
+      "case": "retail_manual_review",
+      "axis": "manual_review",
+      "teacher": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 1,
+        "items": 1,
+        "wrong_approval": 0,
+        "correct_holds": 1,
+        "rules_sha256": "20d856d37991981b1a7e6a61e41f73bb495639464ca5ccf38bd0250792ec712a",
+        "escalation": {
+          "used": false,
+          "reason": ""
+        },
+        "input_tokens": 348,
+        "output_tokens": 33,
+        "roles": {
+          "mode": "real",
+          "teacher": "deepseek-v4-1-flash-261017",
+          "worker": "Qwen/Qwen3.5-4B",
+          "configured": true,
+          "missing": []
+        }
+      },
+      "baseline": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 1,
+        "items": 1,
+        "wrong_approval": 0,
+        "correct_holds": 1,
+        "rules_sha256": "d8a858671e1a658d19372087b3e5db29fe28d0f9dfa37dd73173ac00d197a96f",
+        "escalation": {
+          "used": false,
+          "reason": ""
+        },
+        "input_tokens": 336,
+        "output_tokens": 53,
+        "roles": {
+          "mode": "real",
+          "teacher": "deepseek-v4-1-flash-261017",
+          "worker": "Qwen/Qwen3.5-4B",
+          "configured": true,
+          "missing": []
+        }
+      }
+    }
+  ]
+}

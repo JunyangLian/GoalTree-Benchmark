@@ -1,0 +1,75 @@
+{
+  "mode": "fixed extraction diagnostic with real teacher rules",
+  "workflow_sha256": "d441b874715d3fe6c0d9d801fd6b26d059ed82d3584125174d3e141fd11e9bda",
+  "case": "retail_duplicate_sku_explicit_line",
+  "expected": {
+    "reviews": {
+      "M1#84968A": {
+        "order_id": "573325",
+        "sku": "84968A",
+        "decision": "refund",
+        "line_no": 2,
+        "quantity": 1,
+        "refund_pence": 1095,
+        "reason": "within_policy",
+        "policy_version": "v1",
+        "evidence": [
+          "messages.json:M1",
+          "orders.json:573325:2",
+          "policy.json:v1"
+        ]
+      }
+    }
+  },
+  "arms": {
+    "teacher": {
+      "actual": {
+        "reviews": {
+          "M1#84968A": {
+            "order_id": "573325",
+            "line_no": 0,
+            "sku": "84968A",
+            "decision": "hold",
+            "quantity": 0,
+            "refund_pence": 0,
+            "policy_version": "v1",
+            "reason": "ambiguous_order_line",
+            "evidence": [
+              "messages.json:M1",
+              "orders.json:573325:1",
+              "orders.json:573325:2",
+              "policy.json:v1"
+            ]
+          }
+        }
+      },
+      "exact": false,
+      "rule_hash": "20d856d37991981b1a7e6a61e41f73bb495639464ca5ccf38bd0250792ec712a",
+      "line_selection": "unique_sku_only"
+    },
+    "baseline": {
+      "actual": {
+        "reviews": {
+          "M1#84968A": {
+            "order_id": "573325",
+            "line_no": 2,
+            "sku": "84968A",
+            "decision": "refund",
+            "quantity": 1,
+            "refund_pence": 1095,
+            "policy_version": "v1",
+            "reason": "within_policy",
+            "evidence": [
+              "messages.json:M1",
+              "orders.json:573325:2",
+              "policy.json:v1"
+            ]
+          }
+        }
+      },
+      "exact": true,
+      "rule_hash": "d8a858671e1a658d19372087b3e5db29fe28d0f9dfa37dd73173ac00d197a96f",
+      "line_selection": "source_order_line_for_duplicate_sku"
+    }
+  }
+}

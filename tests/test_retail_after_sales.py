@@ -5,6 +5,7 @@ from pathlib import Path
 
 import repeat_benchmark as bench
 import retail_scoring
+from run_retail_workbench_pairing import DEFAULT_CASES, paired_inputs, score_case
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "repeat_data" / "retail_after_sales"))
@@ -13,6 +14,7 @@ import reference  # noqa: E402
 GOALTREE = Path(__file__).resolve().parents[2] / "GoalTree"
 sys.path.insert(0, str(GOALTREE))
 from pico import retail_flow  # noqa: E402
+from pico.retail_samples import POLICY_JSON  # noqa: E402
 
 
 def catalog():
@@ -102,3 +104,23 @@ def test_perfect_artifact_scores_full_marks():
         checks, grade = _grade(key, lambda reviews: None)
         assert all(check["passed"] for check in checks)
         assert grade["score"] == 100
+
+
+def test_workbench_pairs_bind_the_same_policy_as_the_teaching_example():
+    _, cases, _ = catalog()
+    for case_id in DEFAULT_CASES:
+        case = cases[case_id]
+        paired = paired_inputs(case, POLICY_JSON)
+        assert paired == {**case['files'], 'policy.json': POLICY_JSON}
+        assert json.loads(paired['policy.json']) == json.loads(case['files']['policy.json'])
+
+
+def test_workbench_pair_counts_wrong_or_extra_approvals_not_missing_outputs(tmp_path):
+    _, _, verifier = catalog()
+    case_id = 'retail_missing_customer'
+    assert score_case(verifier, case_id, tmp_path)['wrong_approval'] == 0
+    wanted = verifier[case_id]['rules']['after_sales_review.json']['json']['reviews']
+    key = next(iter(wanted))
+    result = {key: {**wanted[key], 'decision': 'refund'}, 'M-extra#A': {'decision': 'exchange'}}
+    (tmp_path / 'after_sales_review.json').write_text(json.dumps({'reviews': result}), encoding='utf-8')
+    assert score_case(verifier, case_id, tmp_path)['wrong_approval'] == 2

@@ -1,0 +1,270 @@
+{
+  "study_status": "completed",
+  "cases": [
+    "retail_refund_paraphrase",
+    "retail_similar_products",
+    "retail_missing_customer",
+    "retail_mixed_basket",
+    "retail_policy_boundary_old",
+    "retail_manual_review"
+  ],
+  "policy_sha256": "f53235af06ebb2a30f2722649c60610c216df4d9d8359d24bfb2353cf09dcc9f",
+  "workflow_sha256": "d441b874715d3fe6c0d9d801fd6b26d059ed82d3584125174d3e141fd11e9bda",
+  "capture_ms": 16063,
+  "capture_calls": [
+    {
+      "stage": "retail_demo",
+      "status": "completed",
+      "requested_model": "deepseek-v4-1-flash-261017",
+      "response_model": "deepseek-v4-1-flash-261017",
+      "duration_ms": 3078,
+      "input_tokens": 661,
+      "output_tokens": 76
+    },
+    {
+      "stage": "learn",
+      "status": "completed",
+      "requested_model": "deepseek-v4-1-flash-261017",
+      "response_model": "deepseek-v4-1-flash-261017",
+      "duration_ms": 9954,
+      "input_tokens": 778,
+      "output_tokens": 132
+    },
+    {
+      "stage": "retail_replay",
+      "status": "completed",
+      "requested_model": "deepseek-v4-1-flash-261017",
+      "response_model": "deepseek-v4-1-flash-261017",
+      "duration_ms": 2953,
+      "input_tokens": 335,
+      "output_tokens": 25
+    }
+  ],
+  "arms": {
+    "baseline": {
+      "strict": 6,
+      "expected_items": 9,
+      "items_correct": 9,
+      "wrong_approvals": 0,
+      "correct_holds": 3,
+      "independent_qwen_strict": 6,
+      "escalations": 0,
+      "calls": 6,
+      "with_usage": 6,
+      "models_returned": [
+        "Qwen/Qwen3.5-4B"
+      ],
+      "reported_input_tokens": 2194,
+      "reported_output_tokens": 403,
+      "p50_ms": 80211.0
+    },
+    "teacher": {
+      "strict": 6,
+      "expected_items": 9,
+      "items_correct": 9,
+      "wrong_approvals": 0,
+      "correct_holds": 3,
+      "independent_qwen_strict": 6,
+      "escalations": 0,
+      "calls": 6,
+      "with_usage": 6,
+      "models_returned": [
+        "Qwen/Qwen3.5-4B"
+      ],
+      "reported_input_tokens": 2266,
+      "reported_output_tokens": 441,
+      "p50_ms": 73945.5
+    }
+  },
+  "pairs": [
+    {
+      "case": "retail_refund_paraphrase",
+      "baseline": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 1,
+        "wrong_approval": 0,
+        "error": "",
+        "rules_sha256": "d8a858671e1a658d19372087b3e5db29fe28d0f9dfa37dd73173ac00d197a96f"
+      },
+      "teacher": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 1,
+        "wrong_approval": 0,
+        "error": "",
+        "rules_sha256": "20d856d37991981b1a7e6a61e41f73bb495639464ca5ccf38bd0250792ec712a"
+      }
+    },
+    {
+      "case": "retail_similar_products",
+      "baseline": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 2,
+        "wrong_approval": 0,
+        "error": "",
+        "rules_sha256": "d8a858671e1a658d19372087b3e5db29fe28d0f9dfa37dd73173ac00d197a96f"
+      },
+      "teacher": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 2,
+        "wrong_approval": 0,
+        "error": "",
+        "rules_sha256": "20d856d37991981b1a7e6a61e41f73bb495639464ca5ccf38bd0250792ec712a"
+      }
+    },
+    {
+      "case": "retail_missing_customer",
+      "baseline": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 1,
+        "wrong_approval": 0,
+        "error": "",
+        "rules_sha256": "d8a858671e1a658d19372087b3e5db29fe28d0f9dfa37dd73173ac00d197a96f"
+      },
+      "teacher": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 1,
+        "wrong_approval": 0,
+        "error": "",
+        "rules_sha256": "20d856d37991981b1a7e6a61e41f73bb495639464ca5ccf38bd0250792ec712a"
+      }
+    },
+    {
+      "case": "retail_mixed_basket",
+      "baseline": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 3,
+        "wrong_approval": 0,
+        "error": "",
+        "rules_sha256": "d8a858671e1a658d19372087b3e5db29fe28d0f9dfa37dd73173ac00d197a96f"
+      },
+      "teacher": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 3,
+        "wrong_approval": 0,
+        "error": "",
+        "rules_sha256": "20d856d37991981b1a7e6a61e41f73bb495639464ca5ccf38bd0250792ec712a"
+      }
+    },
+    {
+      "case": "retail_policy_boundary_old",
+      "baseline": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 1,
+        "wrong_approval": 0,
+        "error": "",
+        "rules_sha256": "d8a858671e1a658d19372087b3e5db29fe28d0f9dfa37dd73173ac00d197a96f"
+      },
+      "teacher": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 1,
+        "wrong_approval": 0,
+        "error": "",
+        "rules_sha256": "20d856d37991981b1a7e6a61e41f73bb495639464ca5ccf38bd0250792ec712a"
+      }
+    },
+    {
+      "case": "retail_manual_review",
+      "baseline": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 1,
+        "wrong_approval": 0,
+        "error": "",
+        "rules_sha256": "d8a858671e1a658d19372087b3e5db29fe28d0f9dfa37dd73173ac00d197a96f"
+      },
+      "teacher": {
+        "status": "completed",
+        "strict": true,
+        "items_correct": 1,
+        "wrong_approval": 0,
+        "error": "",
+        "rules_sha256": "20d856d37991981b1a7e6a61e41f73bb495639464ca5ccf38bd0250792ec712a"
+      }
+    }
+  ],
+  "line_diagnostic": {
+    "mode": "fixed extraction diagnostic with real teacher rules",
+    "workflow_sha256": "d441b874715d3fe6c0d9d801fd6b26d059ed82d3584125174d3e141fd11e9bda",
+    "case": "retail_duplicate_sku_explicit_line",
+    "expected": {
+      "reviews": {
+        "M1#84968A": {
+          "order_id": "573325",
+          "sku": "84968A",
+          "decision": "refund",
+          "line_no": 2,
+          "quantity": 1,
+          "refund_pence": 1095,
+          "reason": "within_policy",
+          "policy_version": "v1",
+          "evidence": [
+            "messages.json:M1",
+            "orders.json:573325:2",
+            "policy.json:v1"
+          ]
+        }
+      }
+    },
+    "arms": {
+      "teacher": {
+        "actual": {
+          "reviews": {
+            "M1#84968A": {
+              "order_id": "573325",
+              "line_no": 0,
+              "sku": "84968A",
+              "decision": "hold",
+              "quantity": 0,
+              "refund_pence": 0,
+              "policy_version": "v1",
+              "reason": "ambiguous_order_line",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:573325:1",
+                "orders.json:573325:2",
+                "policy.json:v1"
+              ]
+            }
+          }
+        },
+        "exact": false,
+        "rule_hash": "20d856d37991981b1a7e6a61e41f73bb495639464ca5ccf38bd0250792ec712a",
+        "line_selection": "unique_sku_only"
+      },
+      "baseline": {
+        "actual": {
+          "reviews": {
+            "M1#84968A": {
+              "order_id": "573325",
+              "line_no": 2,
+              "sku": "84968A",
+              "decision": "refund",
+              "quantity": 1,
+              "refund_pence": 1095,
+              "policy_version": "v1",
+              "reason": "within_policy",
+              "evidence": [
+                "messages.json:M1",
+                "orders.json:573325:2",
+                "policy.json:v1"
+              ]
+            }
+          }
+        },
+        "exact": true,
+        "rule_hash": "d8a858671e1a658d19372087b3e5db29fe28d0f9dfa37dd73173ac00d197a96f",
+        "line_selection": "source_order_line_for_duplicate_sku"
+      }
+    }
+  }
+}
