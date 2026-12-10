@@ -13,8 +13,18 @@ A reproducible benchmark for agent workflow delivery and GoalTree recovery. It f
 | Workbench 回放（材料归档部分批准/续跑） | 否 | [GoalTree README 的一键演示](https://github.com/JunyangLian/GoalTree#一键演示无需-api-key)，5/5 重放 + 16/16 浏览器断言 |
 | 真实模型售后实验 | 是 | [修复后 D 报告](docs/evidence/retail-after-sales-repair.md)；同一 12 题、同一流程哈希 |
 | 教师规则 vs 基础规则配对 | 是 | 两组均 6/6，Qwen 全程独立完成。需要 `GOALTREE_TEACHER_*` 与 `GOALTREE_WORKER_*`。[配对报告与复跑命令](docs/real-pairing-report.md) |
+| 教师规则准入（真实规则） | 否 | [误暂缓诊断](docs/evidence/duplicate-sku-rule-diagnostic.json)：`unique_sku_only` 在明确行号题上误暂缓；[准入证据](docs/evidence/retail-teacher-admission.md) 含 6 题摘要和正向候选发布说明 |
 | 真实模型混合归档实验 | 是 | [material_archive A/B/C/D 报告](https://github.com/JunyangLian/GoalTree/blob/main/benchmarks/material_archive_v03/REPORT.md) |
 | 发布范围与 Git 状态 | — | [RELEASE_SCOPE.md](RELEASE_SCOPE.md) |
+
+## 发布提交
+
+本轮配套发行提交：
+
+- GoalTree `822bc24`：售后教师规则准入、隐私、续跑、上下文预算和 Demo。
+- GoalTree Benchmark `7fd3bcb`：真实 6 题配对摘要、误暂缓诊断、配对脚本和准入证据。
+
+GoalTree 仓库：[https://github.com/JunyangLian/GoalTree](https://github.com/JunyangLian/GoalTree)
 
 ## 售后审核主结果
 
