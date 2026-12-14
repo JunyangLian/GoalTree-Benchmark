@@ -76,15 +76,17 @@ def _calc_cost(usage: dict | None, in_price: float | None, out_price: float | No
 
 
 def _call_chat(base_url: str, api_key: str | None, model: str, messages: list[dict],
-               timeout: int, max_tokens: int, disable_thinking: bool = False) -> tuple[dict, dict]:
+               timeout: int, max_tokens: int, disable_thinking: bool = False,
+               tools: list[dict] | None = TOOLS) -> tuple[dict, dict]:
     payload = {
         "model": model,
         "temperature": 0,
         "max_tokens": max_tokens,
         "messages": messages,
-        "tools": TOOLS,
-        "tool_choice": "auto",
     }
+    if tools:
+        payload["tools"] = tools
+        payload["tool_choice"] = "auto"
     if disable_thinking:
         payload["thinking"] = {"type": "disabled"}
     headers = {"Content-Type": "application/json"}
@@ -149,8 +151,11 @@ def _run_python_in_temp(inputs: dict[str, str], code: str, timeout: int = 10) ->
         return f"exit_code={proc.returncode}\nSTDOUT:\n{stdout}\nSTDERR:\n{stderr}"
 
 
-def run_react_python(adapter_request: dict, args) -> dict:
+def run_react_python(adapter_request: dict, args, *, extra_system_prompt: str = "") -> dict:
     inputs = adapter_request.get("inputs") or {}
+    system_content = SYSTEM_PROMPT
+    if extra_system_prompt and extra_system_prompt.strip():
+        system_content = system_content + "\n\n" + extra_system_prompt.strip()
     user_content = (
         f"Task prompt:\n{adapter_request.get('prompt', '')}\n\n"
         f"Required output paths: {adapter_request.get('output_paths', [])}\n"
@@ -158,7 +163,7 @@ def run_react_python(adapter_request: dict, args) -> dict:
         f"Input previews:\n{json.dumps(inputs, ensure_ascii=False)[:12000]}"
     )
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": system_content},
         {"role": "user", "content": user_content},
     ]
     api_key = os.environ.get(args.key_env)
@@ -247,10 +252,12 @@ def main(argv=None):
     parser.add_argument("--in-price", type=float, default=None, help="USD per 1M input tokens")
     parser.add_argument("--out-price", type=float, default=None, help="USD per 1M output tokens")
     parser.add_argument("--disable-thinking", action="store_true", help="Send thinking={type:disabled}")
+    parser.add_argument("--skill-file", default=None, help="Optional path to a Markdown skill file to inject")
     args = parser.parse_args(argv)
     adapter_request = json.load(sys.stdin)
+    extra_skill = Path(args.skill_file).read_text(encoding="utf-8") if args.skill_file else ""
     try:
-        result = run_react_python(adapter_request, args)
+        result = run_react_python(adapter_request, args, extra_system_prompt=extra_skill)
         print(json.dumps(result, ensure_ascii=True, allow_nan=False))
         return 0
     except (OSError, ValueError, KeyError, urllib.error.URLError) as exc:

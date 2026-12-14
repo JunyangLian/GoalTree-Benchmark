@@ -11,9 +11,9 @@
 | 评测轨道 / 证据 | 需要 API | 命令 / 产物说明 |
 | --- | :---: | --- |
 | **v2 评分器反向自检（60 题 / 全库 307 题）** | 否 | `python repeat_benchmark.py qualify --family retail_after_sales_v2 --out results/v2-qualify`（60/60，全库 307/307） |
-| **评分器加固 & v2 适配器单测** | 否 | `python -m pytest -q`（16 个测试文件：75 passed, 2 skipped, 44 subtests passed） |
+| **评分器加固 & 多 Agent / Skill 适配器单测** | 否 | `python -m pytest -q`（17 个测试文件，0 失败） |
 | **S1 静默错注入离线机制消融（N = 50）** | 否 | `python run_silent_error_ablation.py --mode offline --inject-rate 0.25`（G2 76% → G3-Full 96%, `p = 0.0020`） |
-| **主实验：`retail_after_sales_v2` 50 题零代码四臂盲测** | 是 | 无上限 Teacher 94% vs Student 0% vs Teacher 编译流+Student **96%**（Token −94.7%, 2.95 题回本）：[live-v2-teacher-compiled-50cases.json](docs/evidence/live-v2-teacher-compiled-50cases.json) · [冻结产物](docs/evidence/teacher-compiled-retail-v2-spec.json) |
+| **主实验：`retail_after_sales_v2` 50 题五臂消融（A / E / B / C / F）** | 是 | Student 0% · Skill 0% · Teacher 94% · 多 Agent 96% (`196s`) · GoalTree **96% (`1.7s`, −97.8% Token vs C, 1.16 题回本)**：[live-v2-teacher-compiled-50cases.json](docs/evidence/live-v2-teacher-compiled-50cases.json) · [冻结代码](docs/evidence/teacher-compiled-retail-v2-spec.json) · [对比 Skill](docs/evidence/teacher-synthesized-retail-v2-skill.md) |
 | **跨领域零硬编码实时编译与 L3 拦截** | 是 | `corporate_expense_audit`（3/3 真实准入 + G2 `approve 600` → G3 `reject 950`）：[live-unseen-family-compilation.json](docs/evidence/live-unseen-family-compilation.json) |
 | **中途换目标热演化与严格三层升级（4 阶段）** | 是 | `v1 → v2 → v3` 跨 Schema 热演化，`Student → Teacher` 纠偏 + 模糊规则 `Teacher → User` 澄清：[live-goal-change-3tier.json](docs/evidence/live-goal-change-3tier.json) |
 | **预置编译流跨学生模型对照** | 是 | [Qwen2.5-7B 50 题](docs/evidence/live-v2-qwen25-7b-50cases.json) · [GLM-4-Flash 16 题](docs/evidence/live-v2-benchmark-report.json) |
@@ -22,23 +22,29 @@
 
 ---
 
-## Track 1：`retail_after_sales_v2` 全量 N = 50 零代码四臂盲测
+## Track 1：`retail_after_sales_v2` 全量 N = 50 零代码五臂消融（vs 常规多 Agent & Skill 复用）
 
 为彻底消除“人写业务引擎”“截断基线步数”“调参后再测”的方法论偏差，[`retail_after_sales_v2`](repeat_data/retail_after_sales_v2/build_cases_v2.py) 严格划分 **2 `teach` + 8 `dev` + 50 盲测 `holdout`**（与 v1 订单号零重叠，覆盖同 SKU 歧义、多请求混合、金额临界、边界日期与 3 道无请求负样本）。
 
 - **Teacher**：Volcengine Ark `deepseek-v4-1-flash-261017`（仅看 `policy.txt` 与 2 题 `teach`，第 1 轮在 `dev` 真实准入 `1/8` 被拒后自动修复至 v2，**8/8 通过真实 `Qwen/Qwen2.5-7B-Instruct` 准入**，总编译+准入开销 `37,831` Token）。
-- **公平强/弱基线（`adapters/react_python_baseline.py`）**：赋予独立模型与编译流完全对等的**隔离 Python REPL 计算工具**、**`5×` 指数退避重试**与 **无截断 `max_steps=15`** 上限（全程 0 API 报错）。
+- **新增两条严格非稻草人对照**：
+  - **Arm C（常规 Supervisor + Worker 多 Agent，[`adapters/supervisor_worker_baseline.py`](adapters/supervisor_worker_baseline.py)）**：强模型 Supervisor 每题拆解委派给 7B Worker（配 Python REPL），审校或兜底提交；
+  - **Arm E（Teacher 合成 `SKILL.md` + 7B Agent，[`adapters/skill_agent_baseline.py`](adapters/skill_agent_baseline.py)）**：Teacher 基于完全相同的 `teach + dev` 合成 6,251 字符 [SOP 手册](docs/evidence/teacher-synthesized-retail-v2-skill.md)（`13,366` Token）注入给 7B ReAct+Python。
+- **公平配齐**：A / E / B / C 均使用隔离 Python REPL、5× 退避重试与无截断上限（`max_steps=15` / `sup=8, wrk=4×2`），全程 **0 API 报错**。
 
-| 实验组（N = 50 盲测，0 行人写业务代码） | 严格通过 | 95% Wilson CI | 平均分 | 误批准 | 总 Token | P50 延迟 | 配对检验（McNemar） |
+| 实验组（N = 50 盲测，0 行人写业务代码） | 严格通过 | 95% Wilson CI | 平均分 | 误批 | 总 Token | P50 延迟 | 配对检验（McNemar） |
 | --- | :---: | :---: | ---: | ---: | ---: | ---: | --- |
-| **Arm 1（G1）：Teacher 独立跑**（`ReAct+Python`, `max_steps=15`, 0 撞上限） | **47 / 50 (94.0%)** | `[83.8%, 97.9%]` | **98.75** | **0** | 677,244 | 17,492 ms | 强上限基准（vs Arm 2 `p < 1e-13`） |
-| **Arm 2：Student 独立跑**（`Qwen2.5-7B ReAct+Python`, `max_steps=15`） | 0 / 50 (0.0%) | `[0.0%, 7.1%]` | 0.00 | 0 | 3,151,113 | 363,934 ms | 小模型下界（37 题耗尽步数） |
-| **Arm 3（G2）：Teacher 编译流 + Qwen2.5-7B** | **48 / 50 (96.0%)** | `[86.5%, 98.9%]` | **99.25** | **0** | **35,845 (−94.7%)** | **1,734 ms (−90.1%)** | vs Arm 2：`48:0` (**`p < 1e-14`**)<br>vs Arm 1：`3:2` (`p = 1.00`，持平) |
-| **Arm 4（G3）：Teacher 编译流 + Qwen2.5-7B + L2/L3 审计** | **45 / 50 (90.0%)** | `[78.6%, 95.7%]` | **94.75** | 3 | **53,053 (−92.2%)** | **3,986 ms (−77.2%)** | vs Arm 2：`45:0` (**`p < 1e-13`**)<br>vs Arm 1：`1:3` (`p = 0.625`) |
-| **S1-G2：注入 25% 合法格式静默错（无审计）** | 37 / 50 (74.0%) | `[60.5%, 84.1%]` | 85.00 | 5 | 35,866 | 1,806 ms | — |
-| **S1-G3：注入 25% 静默错 + L2/L3 审计** | 36 / 50 (72.0%) | `[58.3%, 82.5%]` | 84.20 | 7 | 56,425 | 4,630 ms | — |
+| **Arm A：Student ReAct+Python**（`Qwen2.5-7B`, `max_steps=15`） | 0 / 50 (0.0%) | `[0.0%, 7.1%]` | 0.00 | 0 | 3,151,113 | 363,934 ms | 37 题耗尽 15 步 |
+| **Arm E：Teacher `SKILL.md` + Student**（`Qwen2.5-7B`, `max_steps=15`） | 0 / 50 (0.0%) | `[0.0%, 7.1%]` | 0.00 | 0 | 3,939,025 | 582,067 ms | 40 题耗尽 15 步 |
+| **Arm B：Teacher ReAct+Python**（`deepseek-v4-1-flash`, `max_steps=15`） | **47 / 50 (94.0%)** | `[83.8%, 97.9%]` | **98.75** | **0** | 677,244 | 17,492 ms | 强单兵上限（0 撞上限） |
+| **Arm C：Supervisor + Worker 多 Agent**（Ark Sup + 7B Wrk） | **48 / 50 (96.0%)** | `[86.5%, 98.9%]` | 96.00 | **0** | 1,665,029 | 196,054 ms | 463 次调用（255 sup + 208 wrk） |
+| **Arm F（G2）：GoalTree 编译流 + Qwen2.5-7B** | **48 / 50 (96.0%)** | `[86.5%, 98.9%]` | **99.25** | **0** | **35,845** | **1,734 ms** | vs E/A：`48:0` (**`p < 1e-14`**)<br>vs B：`3:2` (`p=1.00`) · vs C：`2:2` (`p=1.00`) |
+| **Arm F（G3）：GoalTree 编译流 + 7B + L2/L3 审计** | **45 / 50 (90.0%)** | `[78.6%, 95.7%]` | **94.75** | 3 | **53,053** | **3,986 ms** | vs E/A：`45:0` (**`p < 1e-13`**)<br>vs C：`2:5` (`p=0.453`) |
+| **S1-G2 / S1-G3：注入 25% 静默错** | 37 / 36 | `[60.5%, 84.1%]` | 85.0 / 84.2 | 5 / 7 | 35,866 / 56,425 | 1,806 / 4,630 ms | — |
 
-- **结论与摊销回本**：同款 `Qwen/Qwen2.5-7B-Instruct` 独立跑为 **0%**，进入 Teacher 自动编译流后跃升至 **96.0%**（`p < 1e-14`），统计持平无上限 Teacher 上限（94.0%），同时 **Token 节省 94.7%（18.9×）**、**P50 延迟加快 90.1%（10.1×）**；计入 `37,831` 编译+准入总开销后仅 **2.95 题**（Arm 4 为 **3.03 题**）回本。
+- **结论与摊销回本**：
+  1. **剥离代码编译的独立价值（Arm E → Arm F）**：自然语言 `SKILL.md` 并不能让 7B 小模型稳定跑通多步 ReAct+Python（Arm E `0/50`, P50 `582.1 s`）；编译为 AST 沙箱代码 + 窄槽位抽取使同款 7B 模型跃迁至 **`48/50 (96.0%)`**（`p < 1e-14`）。
+  2. **对比常规多 Agent（Arm C vs Arm F）**：Supervisor+Worker 虽同达 `48/50`，但每题需耗 **33,301 Token / 196.1 s** 且成本永不摊薄；GoalTree 在同样 **96.0%** 准确率下 **运行时 Token 降低 97.8%（46.5×）**、**P50 延迟快 113×**，计入全部 `37,831` 编译+准入开销后仅 **1.16 题**即回本（vs Arm B 为 **2.95 题**回本）。
 - **诚实误差剖析**：Arm 4 实时纠回了 `v2_hold_noisy_01` 与 4 题注入错，同时因轻量审计器缺少订单行 `line.quantity` 而在 4 道未明写数量的 `highval` 题上发生 False Override。证据原样保留，反向催生了 GoalTree 框架级 `audit_context` 透传能力。
 
 ---
@@ -79,14 +85,16 @@ A reproducible benchmark suite for **verifiable Agent-to-Workflow compilation, s
 
 ### Quick Navigation & Live Evidence
 
-- **Verifier Self-Check (No API)**: `python repeat_benchmark.py qualify --family retail_after_sales_v2 --out results/v2-qualify` (`60/60`; full catalog `307/307`), plus `python -m pytest -q` (**16** test files: `75 passed, 2 skipped, 44 subtests passed`).
+- **Verifier Self-Check (No API)**: `python repeat_benchmark.py qualify --family retail_after_sales_v2 --out results/v2-qualify` (`60/60`; full catalog `307/307`), plus `python -m pytest -q` (**17** test files).
 - **Offline Silent-Error Ablation (N = 50, No API)**: `python run_silent_error_ablation.py --mode offline --inject-rate 0.25` (`G2 76% → G3-Full 96%`, McNemar `p = 0.0020`).
-- **Headline 4-Arm Blind Holdout (`retail_after_sales_v2`, N = 50, 0 human business code)**:
-  - **Teacher**: Ark `deepseek-v4-1-flash-261017` · **Student**: SiliconFlow `Qwen/Qwen2.5-7B-Instruct` · **Baseline**: [`adapters/react_python_baseline.py`](adapters/react_python_baseline.py) (isolated Python REPL, 5× retry, uncapped `max_steps=15`, zero API errors).
-  - **Arm 1 (`G1`, Teacher Standalone)**: `47/50 (94.0%)`, 95% CI `[83.8%, 97.9%]`, 0 FA, `677,244` tokens, P50 `17.5s` (0 `max_steps` hits).
-  - **Arm 2 (Student Standalone)**: `0/50 (0.0%)`, 95% CI `[0.0%, 7.1%]`, `3,151,113` tokens, P50 `363.9s` (`37/50` hit 15-step ceiling).
-  - **Arm 3 (`G2`, Teacher-Compiled + Student)**: **`48/50 (96.0%)`**, 95% CI `[86.5%, 98.9%]`, 0 FA, **`35,845` tokens (−94.7% vs Arm 1)**, P50 **`1.7s` (−90.1%)** — lifts `Qwen2.5-7B` from `0% → 96%` (`p < 1e-14`), matches uncapped Teacher (`p = 1.00`), **2.95-case amortized break-even** including `37,831` Phase A compile + 8/8 dev admission tokens.
-  - **Arm 4 (`G3`, + L2/L3 Audit)**: `45/50 (90.0%)` (`53,053` tokens, P50 `4.0s`, `3.03-case` break-even); caught live & injected errors while surfacing 4 implicit-quantity False Overrides on `highval` cases (kept unedited per blind discipline).
+- **Headline 5-Arm Blind Holdout (`retail_after_sales_v2`, N = 50, 0 human business code)**:
+  - **Teacher**: Ark `deepseek-v4-1-flash-261017` · **Student**: SiliconFlow `Qwen/Qwen2.5-7B-Instruct` · **Equalized Tools & Budget**: isolated Python REPL, 5× retry, uncapped steps, zero API errors across all 250 trials (`50 × 5`).
+  - **Arm A (Student ReAct)**: `0/50 (0.0%)`, `3,151,113` tokens, P50 `363.9s` (`37` hit 15-step cap).
+  - **Arm E (Teacher [`SKILL.md`](docs/evidence/teacher-synthesized-retail-v2-skill.md) + Student ReAct, [`skill_agent_baseline.py`](adapters/skill_agent_baseline.py))**: `0/50 (0.0%)`, `3,939,025` tokens (+ `13,366` synthesis), P50 `582.1s` (`40` hit 15-step cap).
+  - **Arm B (Teacher ReAct)**: `47/50 (94.0%)`, `677,244` tokens, P50 `17.5s` (0 cap hits, 0 FA).
+  - **Arm C (Supervisor + Worker Multi-Agent, [`supervisor_worker_baseline.py`](adapters/supervisor_worker_baseline.py))**: `48/50 (96.0%)`, `1,665,029` tokens (`463` calls: `255` sup + `208` wrk), P50 `196.1s` (0 FA).
+  - **Arm F (`G2`, GoalTree Compiled + Student)**: **`48/50 (96.0%)`**, **`35,845` tokens**, P50 **`1.7s`** (0 FA) — beats Arm A & Arm E `48:0` (`p < 1e-14`), matches Arm B & Arm C (`p = 1.00`), **−97.8% tokens (46.5×) & 113× faster vs. Arm C**, **1.16-case break-even vs. Arm C** (**2.95-case vs. Arm B**) including `37,831` Phase A compile + dev admission tokens.
+  - **Arm F (`G3`, + L2/L3 Audit)**: `45/50 (90.0%)` (`53,053` tokens, P50 `4.0s`, `1.17-case` break-even vs. Arm C); caught live & injected errors while surfacing 4 implicit-quantity False Overrides on `highval` cases (kept unedited per blind discipline).
 - **Zero-Code Cross-Domain & 4-Phase Mid-Flight Goal Evolution**:
   - `corporate_expense_audit`: compiled 4,169-char AST-safe pipeline, **3/3 real `Qwen2.5-7B` admission**, L3 override `approve 600 → reject 950 / exceeds_cap` ([live-unseen-family-compilation.json](docs/evidence/live-unseen-family-compilation.json)).
   - 4-Phase `v1 → v2 → v3` evolution with strict `User ↔ Teacher Only` & `Student → Teacher → User` escalation (`29,547` total tokens, `student_direct_user_contacts = 0`, `user_interrupts = 1` on ambiguous VIP request only): [live-goal-change-3tier.json](docs/evidence/live-goal-change-3tier.json).

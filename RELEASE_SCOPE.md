@@ -98,7 +98,7 @@ Current results: qualify 17/17; tests 5 passed; offline audit reproduces repaire
 
 Added files for uncontaminated generalization & 4-arm evaluation:
 - `repeat_data/retail_after_sales_v2/` (`build_cases_v2.py`, `cases.json`, `verifier.json`) — 2 `teach` + 8 `dev` + 50 blind `holdout` cases (zero order-ID overlap with v1, 8 strata, includes negative non-request cases; qualifies 60/60, full catalog 307/307).
-- `adapters/react_python_baseline.py` & `adapters/compiled_workflow_adapter.py` — fair uncapped ReAct+Python baseline (`max_steps=15`, 5x retry) and `compiled_workflow_v1` L1-L4 runner adapter.
+- `adapters/react_python_baseline.py`, `adapters/supervisor_worker_baseline.py`, `adapters/skill_agent_baseline.py`, & `adapters/compiled_workflow_adapter.py` — fair uncapped ReAct+Python, Supervisor-Worker multi-agent (Arm C), Teacher-synthesized Skill (Arm E), and `compiled_workflow_v1` L1-L4 runner adapters.
 - `run_silent_error_ablation.py` — offline N=50 S1 silent-error injection ablation runner.
-- `tests/test_verifier_hardening.py` & `tests/test_retail_v2_and_adapters.py` — verifier tightening, duplicate-JSON-key rejection, McNemar/Wilson stats, and adapter tests.
-- `docs/evidence/live-v2-teacher-compiled-50cases.json`, `docs/evidence/teacher-compiled-retail-v2-spec.json`, `docs/evidence/live-unseen-family-compilation.json`, `docs/evidence/live-goal-change-3tier.json`, `docs/evidence/live-v2-qwen25-7b-50cases.json`, `docs/evidence/live-v2-benchmark-report.json`.
+- `tests/test_verifier_hardening.py`, `tests/test_retail_v2_and_adapters.py`, & `tests/test_multiagent_and_skill_baselines.py` — verifier tightening, duplicate-JSON-key rejection, McNemar/Wilson stats, and 5-arm adapter tests.
+- `docs/evidence/live-v2-teacher-compiled-50cases.json`, `docs/evidence/teacher-compiled-retail-v2-spec.json`, `docs/evidence/teacher-synthesized-retail-v2-skill.md`, `docs/evidence/live-unseen-family-compilation.json`, `docs/evidence/live-goal-change-3tier.json`, `docs/evidence/live-v2-qwen25-7b-50cases.json`, `docs/evidence/live-v2-benchmark-report.json`.
