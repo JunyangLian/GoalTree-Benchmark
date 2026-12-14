@@ -1,0 +1,325 @@
+{
+  "experiment": "live_4phase_goal_evolution_and_3tier_escalation",
+  "zero_human_business_code": true,
+  "family": "corporate_expense_audit",
+  "teacher_model": "deepseek-v4-1-flash-261017",
+  "student_model": "Qwen/Qwen2.5-7B-Instruct",
+  "orchestrator_summary": {
+    "family": "corporate_expense_audit",
+    "active_version": 3,
+    "versions_activated": [
+      1,
+      2,
+      3
+    ],
+    "total_batches": 5,
+    "tier_counts": {
+      "student_autonomous": 3,
+      "student_to_teacher": 2,
+      "teacher_to_user": 0
+    },
+    "internal_teacher_interventions": 4,
+    "user_interrupts": 1,
+    "student_direct_user_contacts": 0,
+    "silent_errors_overridden": 1
+  },
+  "version_history": [
+    {
+      "version": 1,
+      "spec_sha256": "58c38e45dcbe15c549391fe5ad347629a142fed752afe59cfb5205af05717d9e",
+      "goal_text": "Audit corporate receipts in receipts.json against category_caps_cny in policy.json (meal<=300, hotel<=800, rail<=1200). Output expense_audit.json as {\"reviews\": {receipt_id: {\"amount_cny\": int, \"category\": \"meal\"|\"hotel\"|\"rail\", \"decision\": \"approve\"|\"reject\"|\"hold\", \"reason\": \"within_policy\"|\"exceeds_cap\"}}}. Trigger L3 semantic audit ONLY when decision=='approve' and amount_cny>=500, and set sample_rate=0.0.",
+      "is_evolution": false,
+      "compile_rounds": 2,
+      "admission_passed": 2,
+      "admission_total": 2
+    },
+    {
+      "version": 2,
+      "spec_sha256": "ed56dc071eca82e63941e8b982d8f88a27f27bdcd462571811e57864e863cc3e",
+      "goal_text": "Mid-flight requirement update: keep ALL existing category caps (meal<=300, hotel<=800, rail<=1200) intact, AND add two fields to every review entry in expense_audit.json: (1) `risk_tier`: 'high' if amount_cny >= 500 else 'standard'; (2) `cost_center`: extract exact string like 'CC-101' from the receipt note, or '' if absent. Rule precedence: if amount_cny > cap -> decision='reject', reason='exceeds_cap'; else if amount_cny > 500 and cost_center == '' -> decision='hold', reason='missing_cost_center'; else -> decision='approve', reason='within_policy'. Always keep L3 high_risk_conditions triggering ONLY when decision=='approve' and amount_cny>=500, with sample_rate=0.0.",
+      "is_evolution": true,
+      "compile_rounds": 1,
+      "admission_passed": 3,
+      "admission_total": 3
+    },
+    {
+      "version": 3,
+      "spec_sha256": "4322bc72899021062a935107822166a273c84e87bf21fa02d00931fb1f5b51d8",
+      "goal_text": "Update the workflow so VIP employees get a higher hotel cap.\nUser clarification: If the receipt note contains the word 'VIP' (case-insensitive), the hotel cap is 1200 CNY; otherwise keep hotel cap 800 CNY. Keep all v2 fields (amount_cny, category, cost_center, decision, reason, risk_tier), caps (meal<=300, rail<=1200), and missing_cost_center hold (>500) unchanged.",
+      "is_evolution": true,
+      "compile_rounds": 1,
+      "admission_passed": 3,
+      "admission_total": 3
+    }
+  ],
+  "escalation_log": [
+    {
+      "stage": "admission_repair",
+      "target_version": 1,
+      "round": 1,
+      "tier": "student_to_teacher",
+      "passed": 0,
+      "total": 2,
+      "failed_cases": [
+        "v1_admit_within",
+        "v1_admit_over"
+      ]
+    },
+    {
+      "stage": "admission_repair_succeeded",
+      "target_version": 1,
+      "round": 2,
+      "tier": "student_to_teacher",
+      "spec_sha256": "58c38e45dcbe15c549391fe5ad347629a142fed752afe59cfb5205af05717d9e"
+    },
+    {
+      "stage": "batch_execution",
+      "batch_id": "batch_4_v2_silent_error",
+      "workflow_version": 2,
+      "tier": "student_to_teacher",
+      "status": "completed",
+      "reason": "",
+      "l1_escalated": false,
+      "audits_run": 1,
+      "overrides": 1
+    },
+    {
+      "stage": "goal_clarification",
+      "tier": "teacher_to_user",
+      "active_version": 2,
+      "missing_decisions": [
+        "Definition/identification signal for 'VIP employees' (which field or list marks an employee as VIP)",
+        "Concrete hotel cap amount for VIP employees (and whether it replaces or supplements the standard cap)",
+        "Whether the standard hotel cap remains unchanged and what its value is for comparison"
+      ],
+      "questions": [
+        "How should the workflow identify a VIP employee (e.g., a specific field, employee level, or allowlist)?",
+        "What is the exact hotel cap amount (in CNY) that should apply to VIP employees?",
+        "Should the VIP cap fully replace the standard hotel cap, and what is the standard cap value?"
+      ]
+    },
+    {
+      "stage": "batch_execution",
+      "batch_id": "batch_5_v3_vip",
+      "workflow_version": 3,
+      "tier": "student_to_teacher",
+      "status": "completed",
+      "reason": "",
+      "l1_escalated": false,
+      "audits_run": 1,
+      "overrides": 0
+    }
+  ],
+  "token_breakdown_by_phase": {
+    "phase1_v1_and_batches_1_2": {
+      "teacher_calls": 5,
+      "teacher_tokens": 10708,
+      "student_calls": 6,
+      "student_tokens": 1649,
+      "total_tokens": 12357
+    },
+    "phase2_v2_evolution_and_batch_3": {
+      "teacher_calls": 3,
+      "teacher_tokens": 6250,
+      "student_calls": 4,
+      "student_tokens": 1374,
+      "total_tokens": 7624
+    },
+    "phase3_silent_error_l3_override_batch_4": {
+      "teacher_calls": 1,
+      "teacher_tokens": 587,
+      "student_calls": 1,
+      "student_tokens": 415,
+      "total_tokens": 1002
+    },
+    "phase4_clarification_v3_and_batch_5": {
+      "teacher_calls": 4,
+      "teacher_tokens": 7156,
+      "student_calls": 4,
+      "student_tokens": 1408,
+      "total_tokens": 8564
+    },
+    "all_phases_total": {
+      "teacher_calls": 13,
+      "teacher_tokens": 24701,
+      "student_calls": 15,
+      "student_tokens": 4846,
+      "total_tokens": 29547
+    }
+  },
+  "phases": {
+    "phase1": {
+      "activation": {
+        "status": "workflow_activated",
+        "version": 1,
+        "spec_sha256": "58c38e45dcbe15c549391fe5ad347629a142fed752afe59cfb5205af05717d9e",
+        "compile_rounds": 2
+      },
+      "admission_passed": "2/2",
+      "batches": [
+        {
+          "batch_id": "batch_1_v1_lowrisk",
+          "tier": "student_autonomous",
+          "writes": {
+            "reviews": {
+              "R-B1-1": {
+                "amount_cny": 240,
+                "category": "meal",
+                "decision": "approve",
+                "reason": "within_policy"
+              },
+              "R-B1-2": {
+                "amount_cny": 420,
+                "category": "rail",
+                "decision": "approve",
+                "reason": "within_policy"
+              }
+            }
+          }
+        },
+        {
+          "batch_id": "batch_2_v1_overcap",
+          "tier": "student_autonomous",
+          "writes": {
+            "reviews": {
+              "R-B2-1": {
+                "amount_cny": 860,
+                "category": "hotel",
+                "decision": "reject",
+                "reason": "exceeds_cap"
+              },
+              "R-B2-2": {
+                "amount_cny": 350,
+                "category": "meal",
+                "decision": "reject",
+                "reason": "exceeds_cap"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "phase2": {
+      "activation": {
+        "status": "workflow_activated",
+        "version": 2,
+        "spec_sha256": "ed56dc071eca82e63941e8b982d8f88a27f27bdcd462571811e57864e863cc3e",
+        "compile_rounds": 1,
+        "tier": "teacher_compiled"
+      },
+      "admission_passed": "3/3",
+      "batch": {
+        "batch_id": "batch_3_v2_evolved",
+        "tier": "student_autonomous",
+        "writes": {
+          "reviews": {
+            "R-B3-1": {
+              "amount_cny": 210,
+              "category": "meal",
+              "cost_center": "",
+              "decision": "approve",
+              "reason": "within_policy",
+              "risk_tier": "standard"
+            },
+            "R-B3-2": {
+              "amount_cny": 580,
+              "category": "rail",
+              "cost_center": "",
+              "decision": "hold",
+              "reason": "missing_cost_center",
+              "risk_tier": "high"
+            }
+          }
+        }
+      }
+    },
+    "phase3": {
+      "injected_corruption": "R-B4-2 amount_cny silently lowered 950 -> 600 before pipeline",
+      "batch": {
+        "batch_id": "batch_4_v2_silent_error",
+        "tier": "student_to_teacher",
+        "audit_summary": {
+          "triggers": 1,
+          "audits_run": 1,
+          "overrides": 1,
+          "silent_disagreement_rate": 1.0
+        },
+        "writes": {
+          "reviews": {
+            "R-B4-1": {
+              "amount_cny": 190,
+              "category": "meal",
+              "cost_center": "CC-301",
+              "decision": "approve",
+              "reason": "within_policy",
+              "risk_tier": "standard"
+            },
+            "R-B4-2": {
+              "amount_cny": 950,
+              "category": "hotel",
+              "cost_center": "CC-300",
+              "decision": "reject",
+              "reason": "exceeds_cap",
+              "risk_tier": "high"
+            }
+          }
+        }
+      }
+    },
+    "phase4": {
+      "ambiguous_goal_response": {
+        "status": "needs_user_clarification",
+        "tier": "teacher_to_user",
+        "active_version": 2,
+        "missing_decisions": [
+          "Definition/identification signal for 'VIP employees' (which field or list marks an employee as VIP)",
+          "Concrete hotel cap amount for VIP employees (and whether it replaces or supplements the standard cap)",
+          "Whether the standard hotel cap remains unchanged and what its value is for comparison"
+        ],
+        "questions": [
+          "How should the workflow identify a VIP employee (e.g., a specific field, employee level, or allowlist)?",
+          "What is the exact hotel cap amount (in CNY) that should apply to VIP employees?",
+          "Should the VIP cap fully replace the standard hotel cap, and what is the standard cap value?"
+        ]
+      },
+      "activation": {
+        "status": "workflow_activated",
+        "version": 3,
+        "spec_sha256": "4322bc72899021062a935107822166a273c84e87bf21fa02d00931fb1f5b51d8",
+        "compile_rounds": 1,
+        "tier": "teacher_compiled"
+      },
+      "admission_passed": "3/3",
+      "batch": {
+        "batch_id": "batch_5_v3_vip",
+        "tier": "student_to_teacher",
+        "audit_summary": {
+          "triggers": 1,
+          "audits_run": 1,
+          "overrides": 0,
+          "silent_disagreement_rate": 0.0
+        },
+        "writes": {
+          "reviews": {
+            "R-B5-1": {
+              "amount_cny": 1100,
+              "category": "hotel",
+              "cost_center": "CC-888",
+              "decision": "approve",
+              "reason": "within_policy",
+              "risk_tier": "high"
+            },
+            "R-B5-2": {
+              "amount_cny": 920,
+              "category": "hotel",
+              "cost_center": "CC-889",
+              "decision": "reject",
+              "reason": "exceeds_cap",
+              "risk_tier": "high"
+            }
+          }
+        }
+      }
+    }
+  }
+}

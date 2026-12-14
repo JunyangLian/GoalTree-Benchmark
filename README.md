@@ -13,6 +13,7 @@ A reproducible benchmark for agent workflow delivery and GoalTree recovery. It f
 | S1 静默错注入离线机制消融（N=50） | 否 | `python run_silent_error_ablation.py --mode offline --inject-rate 0.25`，G2 76% → G3-Full 96%（`p = 0.0020`） |
 | **全量 50 题零人写代码四臂主实验（Arm 1–4）** | 是 | Teacher 自动编译并通过 8/8 `dev` 真实准入，50 题盲测将同款 `Qwen2.5-7B` 从 `0% → 96%`（`p < 1e-14`），持平无上限 Teacher 独立跑（94%），运行时 Token −94.7%、仅 2.95 题回本：[live-v2-teacher-compiled-50cases.json](docs/evidence/live-v2-teacher-compiled-50cases.json) & [冻结编译产物](docs/evidence/teacher-compiled-retail-v2-spec.json) |
 | **零硬编码全新业务族实时编译与静默错拦截** | 是 | `corporate_expense_audit`（3/3 准入 + G2 `approve 600` → G3 `reject 950`）：[live-unseen-family-compilation.json](docs/evidence/live-unseen-family-compilation.json) |
+| **中途换目标热演化与严格三层升级实弹（4 阶段）** | 是 | `v1 → v2 → v3` 增量流，`Student → Teacher` 自愈纠偏 + 模糊 VIP 触发 `Teacher → User` 澄清（`student_direct_user_contacts = 0`）：[live-goal-change-3tier.json](docs/evidence/live-goal-change-3tier.json) |
 | 预置编译流 50 题对照（含跨学生模型对照） | 是 | [Qwen2.5-7B 50题](docs/evidence/live-v2-qwen25-7b-50cases.json) / [GLM-4-Flash 16题](docs/evidence/live-v2-benchmark-report.json) |
 | 历史 v1 12 题协议排障回归 | 是 | [修复报告](docs/evidence/retail-after-sales-repair.md)（已明确归类为回归排障集，不与盲测混算） |
 | 发布范围与 Git 状态 | — | [RELEASE_SCOPE.md](RELEASE_SCOPE.md) |

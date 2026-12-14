@@ -101,4 +101,4 @@ Added files for uncontaminated generalization & 4-arm evaluation:
 - `adapters/react_python_baseline.py` & `adapters/compiled_workflow_adapter.py` — fair uncapped ReAct+Python baseline (`max_steps=15`, 5x retry) and `compiled_workflow_v1` L1-L4 runner adapter.
 - `run_silent_error_ablation.py` — offline N=50 S1 silent-error injection ablation runner.
 - `tests/test_verifier_hardening.py` & `tests/test_retail_v2_and_adapters.py` — verifier tightening, duplicate-JSON-key rejection, McNemar/Wilson stats, and adapter tests.
-- `docs/evidence/live-v2-teacher-compiled-50cases.json`, `docs/evidence/teacher-compiled-retail-v2-spec.json`, `docs/evidence/live-unseen-family-compilation.json`, `docs/evidence/live-v2-qwen25-7b-50cases.json`, `docs/evidence/live-v2-benchmark-report.json`.
+- `docs/evidence/live-v2-teacher-compiled-50cases.json`, `docs/evidence/teacher-compiled-retail-v2-spec.json`, `docs/evidence/live-unseen-family-compilation.json`, `docs/evidence/live-goal-change-3tier.json`, `docs/evidence/live-v2-qwen25-7b-50cases.json`, `docs/evidence/live-v2-benchmark-report.json`.
