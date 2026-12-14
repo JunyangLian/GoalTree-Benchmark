@@ -93,3 +93,12 @@ python results/retail-after-sales-repair-1796796746385/audit_retail_repair.py
 ```
 
 Current results: qualify 17/17; tests 5 passed; offline audit reproduces repaired D 12/12, 18/18 items, 0 DeepSeek escalations, 3,561 tokens (59.2% below the original mixed D baseline of 8,718). The audit only reads saved artifacts and the frozen workflow; no API key is used.
+
+## Retail v2 Blind Holdout & Teacher-Compiled Evidence (2026-12-14)
+
+Added files for uncontaminated generalization & 4-arm evaluation:
+- `repeat_data/retail_after_sales_v2/` (`build_cases_v2.py`, `cases.json`, `verifier.json`) — 2 `teach` + 8 `dev` + 50 blind `holdout` cases (zero order-ID overlap with v1, 8 strata, includes negative non-request cases; qualifies 60/60, full catalog 307/307).
+- `adapters/react_python_baseline.py` & `adapters/compiled_workflow_adapter.py` — fair uncapped ReAct+Python baseline (`max_steps=15`, 5x retry) and `compiled_workflow_v1` L1-L4 runner adapter.
+- `run_silent_error_ablation.py` — offline N=50 S1 silent-error injection ablation runner.
+- `tests/test_verifier_hardening.py` & `tests/test_retail_v2_and_adapters.py` — verifier tightening, duplicate-JSON-key rejection, McNemar/Wilson stats, and adapter tests.
+- `docs/evidence/live-v2-teacher-compiled-50cases.json`, `docs/evidence/teacher-compiled-retail-v2-spec.json`, `docs/evidence/live-unseen-family-compilation.json`, `docs/evidence/live-v2-qwen25-7b-50cases.json`, `docs/evidence/live-v2-benchmark-report.json`.

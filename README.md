@@ -4,38 +4,40 @@
 
 A reproducible benchmark for agent workflow delivery and GoalTree recovery. It focuses on changing instructions, resuming work after a user edit, preserving earlier deliverables, and meeting file-level output contracts.
 
-## 作品集入口
+## 作品集入口（v2 零代码编译盲测与公平对照）
 
 | 入口 | 需要 API | 命令 / 说明 |
 | --- | --- | --- |
-| 题库与评分器验收 | 否 | `python repeat_benchmark.py qualify --family retail_after_sales --out results/retail-final-acceptance/qualify`，17/17 |
-| 售后定向测试 | 否 | `python -m pytest tests/test_retail_after_sales.py -q`，7 passed |
-| Workbench 回放（材料归档部分批准/续跑） | 否 | [GoalTree README 的一键演示](https://github.com/JunyangLian/GoalTree#一键演示无需-api-key)，5/5 重放 + 16/16 浏览器断言 |
-| 真实模型售后实验 | 是 | [修复后 D 报告](docs/evidence/retail-after-sales-repair.md)；同一 12 题、同一流程哈希 |
-| 教师规则 vs 基础规则配对 | 是 | 两组均 6/6，Qwen 全程独立完成。需要 `GOALTREE_TEACHER_*` 与 `GOALTREE_WORKER_*`。[配对报告与复跑命令](docs/real-pairing-report.md) |
-| 教师规则准入（真实规则） | 否 | [误暂缓诊断](docs/evidence/duplicate-sku-rule-diagnostic.json)：`unique_sku_only` 在明确行号题上误暂缓；[准入证据](docs/evidence/retail-teacher-admission.md) 含 6 题摘要和正向候选发布说明 |
-| 真实模型混合归档实验 | 是 | [material_archive A/B/C/D 报告](https://github.com/JunyangLian/GoalTree/blob/main/benchmarks/material_archive_v03/REPORT.md) |
+| 全量 307 题评分器反向自检 | 否 | `python repeat_benchmark.py qualify --family retail_after_sales_v2 --out results/v2-qualify`，60/60（全库 307/307） |
+| 评分器加固 & v2 适配器单测 | 否 | `python -m pytest tests/test_verifier_hardening.py tests/test_retail_v2_and_adapters.py -q` |
+| S1 静默错注入离线机制消融（N=50） | 否 | `python run_silent_error_ablation.py --mode offline --inject-rate 0.25`，G2 76% → G3-Full 96%（`p = 0.0020`） |
+| **全量 50 题零人写代码四臂主实验（Arm 1–4）** | 是 | Teacher 自动编译并通过 8/8 `dev` 真实准入，50 题盲测将同款 `Qwen2.5-7B` 从 `0% → 96%`（`p < 1e-14`），持平无上限 Teacher 独立跑（94%），运行时 Token −94.7%、仅 2.95 题回本：[live-v2-teacher-compiled-50cases.json](docs/evidence/live-v2-teacher-compiled-50cases.json) & [冻结编译产物](docs/evidence/teacher-compiled-retail-v2-spec.json) |
+| **零硬编码全新业务族实时编译与静默错拦截** | 是 | `corporate_expense_audit`（3/3 准入 + G2 `approve 600` → G3 `reject 950`）：[live-unseen-family-compilation.json](docs/evidence/live-unseen-family-compilation.json) |
+| 预置编译流 50 题对照（含跨学生模型对照） | 是 | [Qwen2.5-7B 50题](docs/evidence/live-v2-qwen25-7b-50cases.json) / [GLM-4-Flash 16题](docs/evidence/live-v2-benchmark-report.json) |
+| 历史 v1 12 题协议排障回归 | 是 | [修复报告](docs/evidence/retail-after-sales-repair.md)（已明确归类为回归排障集，不与盲测混算） |
 | 发布范围与 Git 状态 | — | [RELEASE_SCOPE.md](RELEASE_SCOPE.md) |
 
-## 发布提交
+## 核心主结果：`retail_after_sales_v2` 全量 50 题零人写代码四臂盲测
 
-本轮配套发行提交：
+为消除“人写业务引擎”“限制基线预算”与“调优后再测”的方法论偏差，v2 套件严格隔离 **2 `teach` + 8 `dev` + 50 盲测 `holdout`**（与 v1 订单号零重叠，覆盖 8 类难度分层）。Volcengine Ark `deepseek-v4-1-flash-261017` 仅看 `policy.txt` 与 2 个 `teach` 示范自动编译沙箱 `pipeline.py`（第 1 轮在 8 题 `dev` 被拒 1/8 → 自动修复至 v2 → **8/8 通过真实 `Qwen/Qwen2.5-7B-Instruct` 准入**，总编译+准入开销 `37,831` Token，哈希 `d5c9141b…`），随后在 **全部 50 题盲测 `holdout`** 上完成无预算上限的四臂完整对照 + S1 静默错注入测试：
 
-- GoalTree `822bc24`：售后教师规则准入、隐私、续跑、上下文预算和 Demo。
-- GoalTree Benchmark `7fd3bcb`：真实 6 题配对摘要、误暂缓诊断、配对脚本和准入证据。
+| 实验组（N = 50 盲测，0 行人写业务代码） | 严格通过 | 95% Wilson CI | 平均分 | 误批准题数 | 总 Token | P50 延迟 | 配对检验（McNemar） |
+| --- | :---: | :---: | ---: | ---: | ---: | ---: | :---: |
+| **Arm 1（G1）：Teacher 独立跑（ReAct+Python，`max_steps=15`，0 撞上限）** | **47 / 50 (94.0%)** | `[83.8%, 97.9%]` | **98.75** | **0** | 677,244 | 17,492 ms | 强上限基准（vs Arm 2 `p < 1e-13`） |
+| **Arm 2：Student 独立跑（Qwen2.5-7B ReAct+Python，`max_steps=15`）** | 0 / 50 (0.0%) | `[0.0%, 7.1%]` | 0.00 | 0 | 3,151,113 | 363,934 ms | 小模型下界（37 题耗尽步数） |
+| **Arm 3（G2）：Teacher 编译流 + Qwen2.5-7B** | **48 / 50 (96.0%)** | `[86.5%, 98.9%]` | **99.25** | **0** | **35,845 (−94.7% vs Arm 1)** | **1,734 ms (−90.1% vs Arm 1)** | vs Arm 2 `48:0` (**`p < 1e-14`**)<br>vs Arm 1 `3:2` (`p = 1.00`，统计持平) |
+| **Arm 4（G3）：Teacher 编译流 + Qwen2.5-7B + L2/L3 审计** | **45 / 50 (90.0%)** | `[78.6%, 95.7%]` | **94.75** | 3 | **53,053 (−92.2% vs Arm 1)** | **3,986 ms (−77.2% vs Arm 1)** | vs Arm 2 `45:0` (**`p < 1e-13`**)<br>vs Arm 1 `1:3` (`p = 0.625`) |
+| **S1-G2：注入 25% 静默错（无审计）** | 37 / 50 (74.0%) | `[60.5%, 84.1%]` | 85.00 | 5 | 35,866 | 1,806 ms | — |
+| **S1-G3：注入 25% 静默错 + L2/L3 审计** | 36 / 50 (72.0%) | `[58.3%, 82.5%]` | 84.20 | 7 | 56,425 | 4,630 ms | — |
 
-GoalTree 仓库：[https://github.com/JunyangLian/GoalTree](https://github.com/JunyangLian/GoalTree)
+- **核心结论与摊销回本**：
+  1. **小模型跃迁（Arm 2 → Arm 3）**：完全相同的 `Qwen/Qwen2.5-7B-Instruct` 独立跑 ReAct+Python（`max_steps=15`，0 次 API 报错）通过率为 **0/50 (0.0%)**（37 题耗尽 15 步，13 题提交但 JSON/业务不合规）；接入 Teacher 编译流后跃升至 **48/50 (96.0%)**（`48:0`, `p < 1e-14`），Token 压缩 **87.9×**、延迟加速 **210×**。
+  2. **对齐无上限强模型（Arm 1 vs Arm 3）**：放开预算后 Teacher 独立跑达到真实强上限 **47/50 (94.0%, 0 误批, 0 撞上限)**；Arm 3 以 **48/50 (96.0%, 0 误批)** 统计持平（`p = 1.00`），同时 **Token 下降 94.7%（18.9× 压缩）**、**P50 延迟下降 90.1%（10.1× 加速）**，计入 Phase A 全部 `37,831` 编译+准入 Token 后仅需 **2.95 题**（Arm 4 为 **3.03 题**）即实现 Token 回本。
+- **诚实误差剖析（False Override 发现）**：Arm 4（G3）在 `v2_hold_noisy_01` 上纠回了小模型自然错误，并在 S1 中纠回了 4 道注入静默错（含负样本幻觉退款）；但同时在 4 道未明写数量的 `highval` 题上，因轻量审计器仅获知 `source_text` 而未获知订单行 `line.quantity`，把按政策取整行数量的正确抽取误判为幻觉而改成了 `1`。该发现已原样保留在盲测证据中，不做盲测后过拟合调参。
 
-## 售后审核主结果
+### 历史 v1 回归集（12 题协议排障案例）
 
-UCI Online Retail II 真实订单行 + 合成留言与版本化政策；12 个固定场景，18 个逐项条目。
-
-| 组 | 严格通过 | 逐项正确 | Qwen 独立条目 | DeepSeek 升级 | 执行 Token |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 原 D：Qwen 抽取 + 升级 | 12/12 | 18/18 | 0/18 | 12 | 8,718 |
-| 修复后 D：Qwen 抽取 + 程序判定 | **12/12** | **18/18** | **18/18** | **0** | **3,561（−59.2%）** |
-
-比较对象为同一 12 题、同一冻结哈希 `9936569b…`、同一模型 ID 的原 D 批次。Token 为已上报 usage 总和。Qwen 使用 SiliconFlow 免费额度并受限流影响；修复后 D 的 P50 为 50.5 秒，该耗时只代表本次免费额度下的端到端体验。逐题记录、冻结流程和复跑命令见 [修复报告](docs/evidence/retail-after-sales-repair.md)，原始逐题摘要见 [verified-comparison.json](docs/evidence/retail-after-sales-repair-verified-comparison.json)。
+早期 v1 12 题集上的 [修复后 D 报告](docs/evidence/retail-after-sales-repair.md)（升级 `12 → 0`，Token `8,718 → 3,561 (−59.2%)`）保留作为**输出协议归一化回归排障证据**，不计入盲测泛化成绩。
 
 ## Repeated work track
 

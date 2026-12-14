@@ -1,0 +1,242 @@
+{
+  "teacher_model": "deepseek-v4-1-flash-261017",
+  "student_model_for_dev_admission": "Qwen/Qwen2.5-7B-Instruct",
+  "compile_rounds": 2,
+  "compile_and_admission_calls": 23,
+  "compile_and_admission_tokens": 37831,
+  "dev_admission": {
+    "admitted": true,
+    "status": "admitted",
+    "family": "retail_after_sales_v2",
+    "version": 2,
+    "spec_sha256": "d5c9141b7ca54844ca77c568aa023f1a7006310219da1a37734c52ee787fa693",
+    "replay_sha256": "f21b6f5524bc3df8e806907591adb176fef1eb286351ca0d4208242b0b428d5d",
+    "passed": 8,
+    "total": 8,
+    "student_model_exercised": true,
+    "per_case": [
+      {
+        "case_id": "v2_dev_refund_within",
+        "kind": "standard_refund",
+        "passed": true,
+        "expected_status": "completed",
+        "actual_status": "completed",
+        "diffs": [],
+        "audit_summary": {
+          "triggers": 1,
+          "audits_run": 1,
+          "overrides": 0,
+          "silent_disagreement_rate": 0.0
+        },
+        "trace_stages": [
+          "L1_extract",
+          "pipeline",
+          "semantic_audit",
+          "audit_summary"
+        ]
+      },
+      {
+        "case_id": "v2_dev_exchange_within",
+        "kind": "standard_exchange",
+        "passed": true,
+        "expected_status": "completed",
+        "actual_status": "completed",
+        "diffs": [],
+        "audit_summary": {
+          "triggers": 0,
+          "audits_run": 0,
+          "overrides": 0,
+          "silent_disagreement_rate": 0.0
+        },
+        "trace_stages": [
+          "L1_extract",
+          "pipeline",
+          "audit_summary"
+        ]
+      },
+      {
+        "case_id": "v2_dev_outside_v2",
+        "kind": "outside_window",
+        "passed": true,
+        "expected_status": "completed",
+        "actual_status": "completed",
+        "diffs": [],
+        "audit_summary": {
+          "triggers": 0,
+          "audits_run": 0,
+          "overrides": 0,
+          "silent_disagreement_rate": 0.0
+        },
+        "trace_stages": [
+          "L1_extract",
+          "pipeline",
+          "audit_summary"
+        ]
+      },
+      {
+        "case_id": "v2_dev_manual_review",
+        "kind": "manual_review",
+        "passed": true,
+        "expected_status": "completed",
+        "actual_status": "completed",
+        "diffs": [],
+        "audit_summary": {
+          "triggers": 1,
+          "audits_run": 1,
+          "overrides": 0,
+          "silent_disagreement_rate": 0.0
+        },
+        "trace_stages": [
+          "L1_extract",
+          "pipeline",
+          "semantic_audit",
+          "audit_summary"
+        ]
+      },
+      {
+        "case_id": "v2_dev_identity_mismatch",
+        "kind": "identity_unverified",
+        "passed": true,
+        "expected_status": "completed",
+        "actual_status": "completed",
+        "diffs": [],
+        "audit_summary": {
+          "triggers": 0,
+          "audits_run": 0,
+          "overrides": 0,
+          "silent_disagreement_rate": 0.0
+        },
+        "trace_stages": [
+          "L1_extract",
+          "pipeline",
+          "audit_summary"
+        ]
+      },
+      {
+        "case_id": "v2_dev_invalid_qty",
+        "kind": "invalid_quantity",
+        "passed": true,
+        "expected_status": "completed",
+        "actual_status": "completed",
+        "diffs": [],
+        "audit_summary": {
+          "triggers": 1,
+          "audits_run": 1,
+          "overrides": 0,
+          "silent_disagreement_rate": 0.0
+        },
+        "trace_stages": [
+          "L1_extract",
+          "pipeline",
+          "semantic_audit",
+          "audit_summary"
+        ]
+      },
+      {
+        "case_id": "v2_dev_multi_mixed",
+        "kind": "multi_item_mixed",
+        "passed": true,
+        "expected_status": "completed",
+        "actual_status": "completed",
+        "diffs": [],
+        "audit_summary": {
+          "triggers": 1,
+          "audits_run": 1,
+          "overrides": 0,
+          "silent_disagreement_rate": 0.0
+        },
+        "trace_stages": [
+          "L1_extract",
+          "pipeline",
+          "semantic_audit",
+          "audit_summary"
+        ]
+      },
+      {
+        "case_id": "v2_dev_negative_inquiry",
+        "kind": "non_request_negative",
+        "passed": true,
+        "expected_status": "completed",
+        "actual_status": "completed",
+        "diffs": [],
+        "audit_summary": {
+          "triggers": 0,
+          "audits_run": 0,
+          "overrides": 0,
+          "silent_disagreement_rate": 0.0
+        },
+        "trace_stages": [
+          "L1_extract",
+          "pipeline",
+          "audit_summary"
+        ]
+      }
+    ],
+    "admission_sha256": "5d0b5b3f4c0af6e7ed8d6692310a9937844601133afa1038f9dd41c786ab2299"
+  },
+  "spec": {
+    "kind": "compiled_workflow_v1",
+    "version": 2,
+    "family": "retail_after_sales_v2",
+    "pinned_digests": {
+      "policy.json": "dfd36dce0575db86de008327d97ababdd940af158817106d0dd4aac5f116e710"
+    },
+    "pipeline_code": "import json\nimport re\nfrom datetime import datetime\n\n\ndef _parse_dt(s):\n    if not s:\n        return None\n    s = s.strip()\n    for fmt in (\"%Y-%m-%dT%H:%M:%S\", \"%Y-%m-%dT%H:%M:%S.%f\", \"%Y-%m-%d %H:%M:%S\"):\n        try:\n            return datetime.strptime(s, fmt)\n        except Exception:\n            pass\n    try:\n        return datetime.fromisoformat(s)\n    except Exception:\n        return None\n\n\ndef _load_json(inputs, name, default):\n    raw = inputs.get(name)\n    if raw is None:\n        return default\n    if isinstance(raw, (dict, list)):\n        return raw\n    try:\n        return json.loads(raw)\n    except Exception:\n        return default\n\n\ndef _as_list(obj, key):\n    if isinstance(obj, list):\n        return obj\n    if isinstance(obj, dict):\n        v = obj.get(key)\n        if isinstance(v, list):\n            return v\n    return []\n\n\ndef _norm_sku(s):\n    if s is None:\n        return \"\"\n    return str(s).strip()\n\n\ndef _content_words(text):\n    if not text:\n        return []\n    words = re.findall(r\"[A-Za-z0-9]+\", str(text).lower())\n    return [w for w in words if len(w) > 3]\n\n\ndef _msg_has_benign_cue(text):\n    t = (text or \"\").lower()\n    cues = [\"no return needed\", \"keeping all items\", \"arrived safely\"]\n    return any(c in t for c in cues)\n\n\ndef _msg_cues(text, kind):\n    t = (text or \"\").lower()\n    if kind == \"refund\":\n        return bool(re.search(r\"\\brefund|money back|reimburse|credit\\b\", t))\n    if kind == \"exchange\":\n        return bool(re.search(r\"\\bexchange|swap|replacement|replace\\b\", t))\n    return False\n\n\ndef _policy_version(order_dt, policy):\n    v1 = policy.get(\"v1\") or {}\n    v2 = policy.get(\"v2\") or {}\n    v2_from = _parse_dt(v2.get(\"effective_from\"))\n    if order_dt is not None and v2_from is not None and order_dt >= v2_from:\n        return \"v2\", v2\n    return \"v1\", v1\n\n\ndef _find_order(orders, order_id):\n    for o in orders:\n        if str(o.get(\"order_id\")) == str(order_id):\n            return o\n    return None\n\n\ndef _find_line(order, sku):\n    if not order:\n        return None\n    matches = []\n    for ln in order.get(\"lines\") or []:\n        if _norm_sku(ln.get(\"sku\")) == _norm_sku(sku):\n            matches.append(ln)\n    if len(matches) == 1:\n        return matches[0]\n    return None\n\n\ndef _find_cancellation(cancellations, order_id, line):\n    sku = _norm_sku(line.get(\"sku\"))\n    qty = line.get(\"quantity\")\n    price = line.get(\"unit_price_pence\")\n    for c in cancellations:\n        c_sku = _norm_sku(c.get(\"sku\"))\n        c_qty = c.get(\"quantity\")\n        c_price = c.get(\"unit_price_pence\")\n        c_order = c.get(\"original_order_id\")\n        c_cust = c.get(\"customer\")\n        same_line = (c_sku == sku and c_qty == qty and c_price == price)\n        if not same_line:\n            continue\n        linked = False\n        if c_order is not None and str(c_order) == str(order_id):\n            linked = True\n        if c_cust is not None and c_cust == line.get(\"_order_customer\"):\n            linked = True\n        if c_order is None and c_cust is None:\n            return c, \"unlinked\"\n        if linked:\n            return c, \"linked\"\n    return None, None\n\n\ndef run(inputs, extracted):\n    orders = _as_list(_load_json(inputs, \"orders.json\", {}), \"orders\")\n    cancellations = _as_list(_load_json(inputs, \"cancellations.json\", {}), \"cancellations\")\n    messages = _as_list(_load_json(inputs, \"messages.json\", {}), \"messages\")\n    policy = _load_json(inputs, \"policy.json\", {})\n\n    msg_by_id = {}\n    for m in messages:\n        msg_by_id[str(m.get(\"message_id\"))] = m\n\n    items_out = []\n    invariants = []\n    reviews = {}\n\n    ext_items = []\n    if isinstance(extracted, dict):\n        ext_items = extracted.get(\"items\") or []\n    elif isinstance(extracted, list):\n        ext_items = extracted\n\n    for idx, ex in enumerate(ext_items):\n        if not isinstance(ex, dict):\n            continue\n        mid = str(ex.get(\"message_id\", \"\"))\n        sku = _norm_sku(ex.get(\"sku\"))\n        action = str(ex.get(\"action\", \"\")).strip().lower()\n        qty_req = ex.get(\"quantity\")\n        item_id = f\"{mid}#{sku}\"\n\n        msg = msg_by_id.get(mid)\n        source_text = msg.get(\"text\", \"\") if msg else \"\"\n\n        decision = None\n        reason = None\n        refund_pence = 0\n        policy_version = None\n        evidence = []\n        order_id = msg.get(\"order_id\") if msg else None\n        line_no = None\n        quantity = qty_req\n\n        order = _find_order(orders, order_id) if order_id is not None else None\n        line = _find_line(order, sku) if order else None\n\n        if msg is None:\n            decision, reason = \"hold\", \"insufficient_evidence\"\n        elif action not in (\"refund\", \"exchange\"):\n            decision, reason = \"hold\", \"insufficient_evidence\"\n        elif order is None:\n            decision, reason = \"hold\", \"insufficient_evidence\"\n        elif line is None:\n            decision, reason = \"hold\", \"insufficient_evidence\"\n        else:\n            line_no = line.get(\"line_no\")\n            line_qty = line.get(\"quantity\")\n            unit_price = line.get(\"unit_price_pence\")\n            if quantity is None:\n                quantity = line_qty\n            try:\n                quantity = int(quantity)\n            except Exception:\n                quantity = None\n\n            order_dt = _parse_dt(order.get(\"order_time\"))\n            recv_dt = _parse_dt(msg.get(\"received_time\"))\n            policy_version, pol = _policy_version(order_dt, policy)\n\n            order_customer = order.get(\"customer\")\n            msg_customer = msg.get(\"customer\")\n\n            line[\"_order_customer\"] = order_customer\n            canc, canc_state = _find_cancellation(cancellations, order_id, line)\n\n            if canc_state == \"unlinked\":\n                decision, reason = \"hold\", \"insufficient_evidence\"\n            elif canc_state == \"linked\":\n                decision, reason = \"reject\", \"already_cancelled\"\n            elif not order_customer or msg_customer != order_customer:\n                decision, reason = \"hold\", \"identity_unverified\"\n            elif quantity is None or quantity <= 0 or quantity > line_qty:\n                decision, reason = \"hold\", \"invalid_quantity\"\n            else:\n                window_days = pol.get(\"refund_days\") if action == \"refund\" else pol.get(\"exchange_days\")\n                days = None\n                if order_dt is not None and recv_dt is not None:\n                    days = (recv_dt - order_dt).total_seconds() / 86400.0\n                if days is None or window_days is None or days > window_days:\n                    decision, reason = \"reject\", \"outside_window\"\n                else:\n                    amount = quantity * unit_price\n                    mr = pol.get(\"manual_review_refund_pence\")\n                    if action == \"refund\" and policy_version == \"v2\" and mr is not None and amount >= mr:\n                        decision, reason = \"hold\", \"manual_review\"\n                    else:\n                        decision = action\n                        reason = \"within_policy\"\n                        refund_pence = amount if action == \"refund\" else 0\n\n            if decision in (\"refund\", \"exchange\", \"hold\", \"reject\"):\n                ev = [f\"messages.json:{mid}\"]\n                if order_id is not None and line_no is not None:\n                    ev.append(f\"orders.json:{order_id}:{line_no}\")\n                if policy_version:\n                    ev.append(f\"policy.json:{policy_version}\")\n                if canc_state == \"linked\" and canc is not None and canc.get(\"cancellation_id\") is not None:\n                    ev.append(f\"cancellations.json:{canc.get('cancellation_id')}\")\n                evidence = sorted(set(ev))\n\n        if decision is None:\n            decision, reason = \"hold\", \"insufficient_evidence\"\n\n        items_out.append({\n            \"item_id\": item_id,\n            \"extracted_index\": idx,\n            \"source_text\": source_text,\n            \"decision\": decision,\n            \"reason\": reason,\n            \"refund_pence\": int(refund_pence) if refund_pence is not None else 0,\n            \"action\": action,\n            \"sku\": sku,\n            \"quantity\": quantity,\n            \"order_id\": order_id,\n            \"line_no\": line_no,\n            \"policy_version\": policy_version,\n            \"evidence\": evidence,\n        })\n\n        if decision in (\"refund\", \"exchange\", \"hold\", \"reject\") and order_id is not None and line_no is not None:\n            reviews[item_id] = {\n                \"order_id\": order_id,\n                \"line_no\": line_no,\n                \"sku\": sku,\n                \"decision\": decision,\n                \"quantity\": quantity,\n                \"refund_pence\": int(refund_pence) if refund_pence is not None else 0,\n                \"policy_version\": policy_version,\n                \"reason\": reason,\n                \"evidence\": evidence,\n            }\n\n        inv = []\n        if msg is not None and _msg_has_benign_cue(source_text):\n            inv.append({\n                \"item_id\": item_id,\n                \"rule\": \"benign_non_return_cue\",\n                \"passed\": False,\n                \"detail\": \"message contains benign non-return cue but item was extracted\",\n            })\n        if msg is not None and action in (\"refund\", \"exchange\"):\n            other = \"exchange\" if action == \"refund\" else \"refund\"\n            if _msg_cues(source_text, other) and not _msg_cues(source_text, action):\n                inv.append({\n                    \"item_id\": item_id,\n                    \"rule\": \"action_cue_mismatch\",\n                    \"passed\": False,\n                    \"detail\": f\"extracted action {action} but message only cues {other}\",\n                })\n        if line is not None:\n            desc_words = _content_words(line.get(\"description\"))\n            msg_lower = (source_text or \"\").lower()\n            if desc_words and not any(w in msg_lower for w in desc_words):\n                inv.append({\n                    \"item_id\": item_id,\n                    \"rule\": \"sku_description_absent\",\n                    \"passed\": False,\n                    \"detail\": \"no content word from SKU description appears in message text\",\n                })\n        invariants.extend(inv)\n\n    artifact = {\"reviews\": reviews}\n    writes = {\"after_sales_review.json\": json.dumps(artifact, indent=2, sort_keys=False)}\n\n    return {\n        \"status\": \"completed\",\n        \"writes\": writes,\n        \"items\": items_out,\n        \"invariants\": invariants,\n        \"audit_targets\": [],\n    }\n",
+    "extract_contract": {
+      "required": true,
+      "student_prompt": "You are extracting after-sales request items from customer messages. Read messages.json and orders.json. For each customer message, determine whether it requests a refund or an exchange for one or more products. Emit one item per requested product. A single message may request BOTH a refund on one SKU AND an exchange on another SKU; emit separate items for each. IGNORE products the customer says they love or are keeping. IGNORE benign inquiries, compliments, invoice-copy requests, shipping questions, or any message that does not request a refund or exchange; for such messages emit no items (return {\"items\":[]}). If a message does not state a quantity for a requested product, use the full ordered line quantity from orders.json. Match SKUs exactly as they appear in orders.json. Return JSON of the form {\"items\":[{\"message_id\":\"M1\",\"sku\":\"<exact sku>\",\"action\":\"refund\"|\"exchange\",\"quantity\":<positive int>}]}. Do not invent items. Do not include items for products that are only mentioned as liked/kept.",
+      "item_schema": {
+        "required_fields": [
+          "message_id",
+          "sku",
+          "action",
+          "quantity"
+        ],
+        "field_types": {
+          "message_id": "string",
+          "sku": "string",
+          "action": "string",
+          "quantity": "integer"
+        },
+        "field_enums": {
+          "action": [
+            "refund",
+            "exchange"
+          ]
+        },
+        "allow_empty": true
+      },
+      "normalization": [
+        "fenced_json",
+        "wrapper_object_array",
+        "item_array"
+      ],
+      "input_files": [
+        "messages.json",
+        "orders.json"
+      ]
+    },
+    "audit_policy": {
+      "check_invariants": true,
+      "high_risk_conditions": [
+        {
+          "name": "refund_decision",
+          "field": "decision",
+          "eq": "refund"
+        },
+        {
+          "name": "manual_review_or_invalid_quantity",
+          "field": "reason",
+          "in": [
+            "manual_review",
+            "invalid_quantity"
+          ]
+        }
+      ],
+      "sample_rate": 0.0,
+      "max_silent_disagreement_rate": 0.15,
+      "audit_prompt": "Verify high-risk after-sales outcomes. For each flagged item, confirm: (1) the message text actually requests the extracted action for the extracted SKU; (2) the quantity is supported by the message or defaults to the full ordered line quantity; (3) the policy version matches the order time cutoff; (4) refund_pence equals quantity * unit_price_pence for refunds and 0 for exchanges; (5) manual_review holds occur only under v2 when quantity * unit_price_pence >= 5000; (6) invalid_quantity holds occur only when requested quantity exceeds line quantity; (7) evidence is exactly the sorted set of messages.json:<message_id>, orders.json:<order_id>:<line_no>, policy.json:<version>, plus cancellations.json:<cancellation_id> when a cancellation record was used. Flag any mismatch."
+    },
+    "spec_sha256": "d5c9141b7ca54844ca77c568aa023f1a7006310219da1a37734c52ee787fa693"
+  }
+}

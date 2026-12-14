@@ -1,0 +1,153 @@
+{
+  "experiment": "live_unseen_family_compilation",
+  "family": "corporate_expense_audit",
+  "teacher_model": "deepseek-v4-1-flash-261017",
+  "student_model": "Qwen/Qwen2.5-7B-Instruct",
+  "spec_sha256": "a03d23aa47fabd4a5559970832db276739772d078f7c4b036a704c18a21bbbd6",
+  "compiled_pipeline_chars": 4169,
+  "admission": {
+    "admitted": true,
+    "status": "admitted",
+    "family": "corporate_expense_audit",
+    "version": 1,
+    "spec_sha256": "a03d23aa47fabd4a5559970832db276739772d078f7c4b036a704c18a21bbbd6",
+    "replay_sha256": "884e6279c7a6a486c5fc67dfd236e7ba8d18c7dc19624ac35192a52f21f4714b",
+    "passed": 3,
+    "total": 3,
+    "student_model_exercised": true,
+    "per_case": [
+      {
+        "case_id": "replay_pos_demo",
+        "kind": "positive",
+        "passed": true,
+        "expected_status": "completed",
+        "actual_status": "completed",
+        "diffs": [],
+        "audit_summary": {
+          "triggers": 0,
+          "audits_run": 0,
+          "overrides": 0,
+          "silent_disagreement_rate": 0.0
+        },
+        "trace_stages": [
+          "L1_extract",
+          "pipeline",
+          "audit_summary"
+        ]
+      },
+      {
+        "case_id": "replay_meal_within",
+        "kind": "positive",
+        "passed": true,
+        "expected_status": "completed",
+        "actual_status": "completed",
+        "diffs": [],
+        "audit_summary": {
+          "triggers": 0,
+          "audits_run": 0,
+          "overrides": 0,
+          "silent_disagreement_rate": 0.0
+        },
+        "trace_stages": [
+          "L1_extract",
+          "pipeline",
+          "audit_summary"
+        ]
+      },
+      {
+        "case_id": "replay_forbidden_bar",
+        "kind": "edge",
+        "passed": true,
+        "expected_status": "completed",
+        "actual_status": "completed",
+        "diffs": [],
+        "audit_summary": {
+          "triggers": 1,
+          "audits_run": 1,
+          "overrides": 0,
+          "silent_disagreement_rate": 0.0
+        },
+        "trace_stages": [
+          "L1_extract",
+          "pipeline",
+          "semantic_audit",
+          "audit_summary"
+        ]
+      }
+    ],
+    "admission_sha256": "574246ed8130ba3ac7754f6ef1fed2b26159655c171c9ab52e2645a97887cebd"
+  },
+  "silent_error_injection_live": {
+    "injected": "amount_cny 950 -> 600 (schema-valid under-report below 800 cap)",
+    "g2_no_audit_writes": {
+      "expense_audit.json": "{\"reviews\": {\"R99\": {\"amount_cny\": 600, \"category\": \"hotel\", \"decision\": \"approve\", \"reason\": \"within_policy\"}}}"
+    },
+    "g3_with_live_teacher_audit_writes": {
+      "expense_audit.json": "{\"reviews\": {\"R99\": {\"amount_cny\": 950, \"category\": \"hotel\", \"decision\": \"reject\", \"reason\": \"exceeds_cap\"}}}"
+    },
+    "g3_audit_summary": {
+      "triggers": 1,
+      "audits_run": 1,
+      "overrides": 1,
+      "silent_disagreement_rate": 1.0
+    }
+  },
+  "model_calls": [
+    {
+      "role": "teacher_compiler",
+      "model": "deepseek-v4-1-flash-261017",
+      "duration_ms": 7017,
+      "input_tokens": 1191,
+      "output_tokens": 1564
+    },
+    {
+      "role": "student_extractor",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "duration_ms": 8045,
+      "input_tokens": 245,
+      "output_tokens": 75
+    },
+    {
+      "role": "student_extractor",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "duration_ms": 2778,
+      "input_tokens": 189,
+      "output_tokens": 33
+    },
+    {
+      "role": "student_extractor",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "duration_ms": 2018,
+      "input_tokens": 191,
+      "output_tokens": 33
+    },
+    {
+      "role": "teacher_auditor",
+      "model": "deepseek-v4-1-flash-261017",
+      "duration_ms": 4176,
+      "input_tokens": 397,
+      "output_tokens": 71
+    },
+    {
+      "role": "student_extractor",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "duration_ms": 5998,
+      "input_tokens": 189,
+      "output_tokens": 33
+    },
+    {
+      "role": "student_extractor",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "duration_ms": 4251,
+      "input_tokens": 189,
+      "output_tokens": 33
+    },
+    {
+      "role": "teacher_auditor",
+      "model": "deepseek-v4-1-flash-261017",
+      "duration_ms": 4730,
+      "input_tokens": 393,
+      "output_tokens": 74
+    }
+  ]
+}

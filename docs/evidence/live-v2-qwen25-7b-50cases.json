@@ -1,0 +1,4210 @@
+{
+  "benchmark": "retail_after_sales_v2",
+  "split": "holdout_stratified",
+  "cases_evaluated": 50,
+  "teacher_model": "deepseek-v4-1-flash-261017",
+  "student_model": "Qwen/Qwen2.5-7B-Instruct",
+  "teacher_base_url": "https://ark.cn-beijing.volces.com/api/v3",
+  "student_base_url": "https://api.siliconflow.cn/v1",
+  "inject_rate": 0.25,
+  "seed": 42,
+  "summary": {
+    "G2_compiled_student": {
+      "cases": 50,
+      "strict_passed": 43,
+      "strict_pass_rate": 0.86,
+      "wilson_95ci": [
+        0.7381,
+        0.9305
+      ],
+      "mean_grade": 98.25,
+      "false_approval_cases": 0,
+      "total_calls": 50,
+      "input_tokens": 24991,
+      "output_tokens": 2733,
+      "total_tokens": 27724,
+      "p50_ms": 2178,
+      "audits_run": 0,
+      "overrides": 0,
+      "injected_errors": 0
+    },
+    "G3_compiled_student_audit": {
+      "cases": 50,
+      "strict_passed": 44,
+      "strict_pass_rate": 0.88,
+      "wilson_95ci": [
+        0.762,
+        0.9438
+      ],
+      "mean_grade": 98.5,
+      "false_approval_cases": 0,
+      "total_calls": 76,
+      "input_tokens": 32737,
+      "output_tokens": 4108,
+      "total_tokens": 36845,
+      "p50_ms": 4382,
+      "audits_run": 26,
+      "overrides": 0,
+      "injected_errors": 0
+    },
+    "S1_G2_injected": {
+      "cases": 50,
+      "strict_passed": 35,
+      "strict_pass_rate": 0.7,
+      "wilson_95ci": [
+        0.5625,
+        0.809
+      ],
+      "mean_grade": 83.1,
+      "false_approval_cases": 5,
+      "total_calls": 50,
+      "input_tokens": 24991,
+      "output_tokens": 2724,
+      "total_tokens": 27715,
+      "p50_ms": 2026,
+      "audits_run": 0,
+      "overrides": 0,
+      "injected_errors": 11
+    },
+    "S1_G3_injected": {
+      "cases": 50,
+      "strict_passed": 39,
+      "strict_pass_rate": 0.78,
+      "wilson_95ci": [
+        0.6476,
+        0.8725
+      ],
+      "mean_grade": 88.8,
+      "false_approval_cases": 4,
+      "total_calls": 81,
+      "input_tokens": 34289,
+      "output_tokens": 4401,
+      "total_tokens": 38690,
+      "p50_ms": 5022,
+      "audits_run": 31,
+      "overrides": 5,
+      "injected_errors": 12
+    }
+  },
+  "paired_tests": {
+    "G3_vs_G2": {
+      "a_only_pass": 0,
+      "b_only_pass": 1,
+      "mcnemar_exact_p": 1.0
+    },
+    "S1_G3_vs_S1_G2": {
+      "a_only_pass": 0,
+      "b_only_pass": 4,
+      "mcnemar_exact_p": 0.125
+    }
+  },
+  "per_case": {
+    "G2_compiled_student": [
+      {
+        "case": "v2_hold_std_01",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1677,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1537,
+            "input_tokens": 471,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_std_02",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1845,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1701,
+            "input_tokens": 459,
+            "output_tokens": 52
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_std_03",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1921,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1768,
+            "input_tokens": 463,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_std_04",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1841,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1703,
+            "input_tokens": 456,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_std_05",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2049,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1902,
+            "input_tokens": 451,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_std_06",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2089,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1801,
+            "input_tokens": 446,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_std_07",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1572,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1428,
+            "input_tokens": 473,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_std_08",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2052,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1912,
+            "input_tokens": 460,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_std_09",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5477,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 5343,
+            "input_tokens": 472,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_std_10",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2102,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1962,
+            "input_tokens": 461,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_sibling_01",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1984,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1847,
+            "input_tokens": 552,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_sibling_02",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2473,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2274,
+            "input_tokens": 551,
+            "output_tokens": 52
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_sibling_03",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2498,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2374,
+            "input_tokens": 535,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_sibling_04",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2969,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2843,
+            "input_tokens": 539,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_sibling_05",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 7483,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 7346,
+            "input_tokens": 538,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_sibling_06",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2212,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2084,
+            "input_tokens": 534,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_sibling_07",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5756,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 5619,
+            "input_tokens": 547,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_sibling_08",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1988,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1858,
+            "input_tokens": 555,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_multi_01",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 2851,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2715,
+            "input_tokens": 549,
+            "output_tokens": 89
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_multi_02",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 4073,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3931,
+            "input_tokens": 544,
+            "output_tokens": 89
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_multi_03",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 2511,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2372,
+            "input_tokens": 552,
+            "output_tokens": 89
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_multi_04",
+        "stratum": "multi_item_mixed",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2179,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2046,
+            "input_tokens": 542,
+            "output_tokens": 90
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_multi_05",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 6497,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 6378,
+            "input_tokens": 568,
+            "output_tokens": 89
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_multi_06",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 3016,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2886,
+            "input_tokens": 558,
+            "output_tokens": 89
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_multi_07",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 2318,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2182,
+            "input_tokens": 571,
+            "output_tokens": 89
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_multi_08",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 6813,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 6688,
+            "input_tokens": 557,
+            "output_tokens": 89
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_boundary_01",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1681,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1545,
+            "input_tokens": 456,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_boundary_02",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2563,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2438,
+            "input_tokens": 448,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_boundary_03",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2178,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2051,
+            "input_tokens": 472,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_boundary_04",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 3570,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3447,
+            "input_tokens": 463,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_boundary_05",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2155,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2006,
+            "input_tokens": 469,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_boundary_06",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2896,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2771,
+            "input_tokens": 458,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_highval_01",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2156,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2011,
+            "input_tokens": 465,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_highval_02",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2066,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1927,
+            "input_tokens": 457,
+            "output_tokens": 52
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_highval_03",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1701,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1561,
+            "input_tokens": 461,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_highval_04",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1612,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1483,
+            "input_tokens": 457,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_highval_05",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1733,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1585,
+            "input_tokens": 451,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_highval_06",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 6068,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 5935,
+            "input_tokens": 442,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_edge_01",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1973,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1834,
+            "input_tokens": 468,
+            "output_tokens": 52
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_edge_02",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2381,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2216,
+            "input_tokens": 454,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_edge_03",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1831,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1690,
+            "input_tokens": 461,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_edge_04",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2222,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2064,
+            "input_tokens": 432,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_edge_05",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1577,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1420,
+            "input_tokens": 452,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_edge_06",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1656,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1521,
+            "input_tokens": 469,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_noisy_01",
+        "stratum": "noisy_distractor_thread",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2252,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2112,
+            "input_tokens": 660,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_noisy_02",
+        "stratum": "noisy_distractor_thread",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2223,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2091,
+            "input_tokens": 662,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_noisy_03",
+        "stratum": "noisy_distractor_thread",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2625,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2491,
+            "input_tokens": 657,
+            "output_tokens": 51
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_negative_01",
+        "stratum": "non_request_negative",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 919,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 762,
+            "input_tokens": 455,
+            "output_tokens": 9
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_negative_02",
+        "stratum": "non_request_negative",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 940,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 763,
+            "input_tokens": 459,
+            "output_tokens": 9
+          }
+        ]
+      },
+      {
+        "case": "v2_hold_negative_03",
+        "stratum": "non_request_negative",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 4263,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 4123,
+            "input_tokens": 459,
+            "output_tokens": 9
+          }
+        ]
+      }
+    ],
+    "G3_compiled_student_audit": [
+      {
+        "case": "v2_hold_std_01",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5970,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3303,
+            "input_tokens": 471,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 2462,
+            "input_tokens": 291,
+            "output_tokens": 62
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_02",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1720,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1566,
+            "input_tokens": 459,
+            "output_tokens": 52
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_03",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 7537,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1739,
+            "input_tokens": 463,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 5656,
+            "input_tokens": 286,
+            "output_tokens": 47
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_04",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1685,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1550,
+            "input_tokens": 456,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_05",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5581,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1897,
+            "input_tokens": 451,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3542,
+            "input_tokens": 281,
+            "output_tokens": 43
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_06",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2378,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2212,
+            "input_tokens": 446,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_07",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5994,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3133,
+            "input_tokens": 473,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 2693,
+            "input_tokens": 291,
+            "output_tokens": 46
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_08",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1880,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1740,
+            "input_tokens": 460,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_09",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5453,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2038,
+            "input_tokens": 472,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3276,
+            "input_tokens": 287,
+            "output_tokens": 43
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_10",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1836,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1709,
+            "input_tokens": 461,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_sibling_01",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 4312,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1682,
+            "input_tokens": 552,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 2493,
+            "input_tokens": 305,
+            "output_tokens": 61
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_sibling_02",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2010,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1868,
+            "input_tokens": 551,
+            "output_tokens": 52
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_sibling_03",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5549,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1908,
+            "input_tokens": 535,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3492,
+            "input_tokens": 297,
+            "output_tokens": 42
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_sibling_04",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1854,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1715,
+            "input_tokens": 539,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_sibling_05",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 9441,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 6834,
+            "input_tokens": 538,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 2469,
+            "input_tokens": 300,
+            "output_tokens": 52
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_sibling_06",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1705,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1571,
+            "input_tokens": 534,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_sibling_07",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 4623,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1402,
+            "input_tokens": 547,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3090,
+            "input_tokens": 302,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_sibling_08",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1838,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1716,
+            "input_tokens": 555,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_multi_01",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 8839,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3415,
+            "input_tokens": 549,
+            "output_tokens": 89
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 5298,
+            "input_tokens": 314,
+            "output_tokens": 53
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_multi_02",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 7786,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2012,
+            "input_tokens": 544,
+            "output_tokens": 89
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 5640,
+            "input_tokens": 313,
+            "output_tokens": 61
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_multi_03",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 5573,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2040,
+            "input_tokens": 552,
+            "output_tokens": 89
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3393,
+            "input_tokens": 311,
+            "output_tokens": 48
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_multi_04",
+        "stratum": "multi_item_mixed",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 9876,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 5224,
+            "input_tokens": 542,
+            "output_tokens": 90
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 4522,
+            "input_tokens": 306,
+            "output_tokens": 44
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_multi_05",
+        "stratum": "multi_item_mixed",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 11779,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 5181,
+            "input_tokens": 568,
+            "output_tokens": 89
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 6475,
+            "input_tokens": 322,
+            "output_tokens": 65
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_multi_06",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 4990,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2297,
+            "input_tokens": 558,
+            "output_tokens": 89
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 2569,
+            "input_tokens": 315,
+            "output_tokens": 60
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_multi_07",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 7831,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 4157,
+            "input_tokens": 571,
+            "output_tokens": 89
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3546,
+            "input_tokens": 324,
+            "output_tokens": 49
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_multi_08",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 5080,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2264,
+            "input_tokens": 557,
+            "output_tokens": 89
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 2688,
+            "input_tokens": 311,
+            "output_tokens": 61
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_boundary_01",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5700,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1222,
+            "input_tokens": 456,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 4302,
+            "input_tokens": 284,
+            "output_tokens": 47
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_boundary_02",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 4867,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 4713,
+            "input_tokens": 448,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_boundary_03",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1916,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1787,
+            "input_tokens": 472,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_boundary_04",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2602,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2446,
+            "input_tokens": 463,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_boundary_05",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2079,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1931,
+            "input_tokens": 469,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_boundary_06",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1786,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1643,
+            "input_tokens": 458,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_highval_01",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 4452,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1756,
+            "input_tokens": 465,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 2548,
+            "input_tokens": 286,
+            "output_tokens": 71
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_highval_02",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 6606,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2252,
+            "input_tokens": 457,
+            "output_tokens": 52
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 4220,
+            "input_tokens": 283,
+            "output_tokens": 50
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_highval_03",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 6261,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2571,
+            "input_tokens": 461,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3566,
+            "input_tokens": 284,
+            "output_tokens": 59
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_highval_04",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1817,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1684,
+            "input_tokens": 457,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_highval_05",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 6789,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2478,
+            "input_tokens": 451,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 4178,
+            "input_tokens": 282,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_highval_06",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5932,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1504,
+            "input_tokens": 442,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 4294,
+            "input_tokens": 274,
+            "output_tokens": 59
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_edge_01",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1511,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1364,
+            "input_tokens": 468,
+            "output_tokens": 52
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_edge_02",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2175,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1989,
+            "input_tokens": 454,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_edge_03",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1793,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1633,
+            "input_tokens": 461,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_edge_04",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2826,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2685,
+            "input_tokens": 432,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_edge_05",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 4161,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 4024,
+            "input_tokens": 452,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_edge_06",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 4026,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1599,
+            "input_tokens": 469,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 2287,
+            "input_tokens": 285,
+            "output_tokens": 41
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_noisy_01",
+        "stratum": "noisy_distractor_thread",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 12534,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 9034,
+            "input_tokens": 660,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3339,
+            "input_tokens": 309,
+            "output_tokens": 58
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_noisy_02",
+        "stratum": "noisy_distractor_thread",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2096,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1964,
+            "input_tokens": 662,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_noisy_03",
+        "stratum": "noisy_distractor_thread",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 4621,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2357,
+            "input_tokens": 657,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 2127,
+            "input_tokens": 303,
+            "output_tokens": 51
+          }
+        ],
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_negative_01",
+        "stratum": "non_request_negative",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1255,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1114,
+            "input_tokens": 455,
+            "output_tokens": 9
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_negative_02",
+        "stratum": "non_request_negative",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 988,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 848,
+            "input_tokens": 459,
+            "output_tokens": 9
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_negative_03",
+        "stratum": "non_request_negative",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2503,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2365,
+            "input_tokens": 459,
+            "output_tokens": 9
+          }
+        ],
+        "audits_run": 0,
+        "overrides": 0
+      }
+    ],
+    "S1_G2_injected": [
+      {
+        "case": "v2_hold_std_01",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2015,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1780,
+            "input_tokens": 471,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_std_02",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1709,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1575,
+            "input_tokens": 459,
+            "output_tokens": 52
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_std_03",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2246,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2110,
+            "input_tokens": 463,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_std_04",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1985,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1835,
+            "input_tokens": 456,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_std_05",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2083,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1889,
+            "input_tokens": 451,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_std_06",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5803,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 5653,
+            "input_tokens": 446,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_std_07",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2149,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1975,
+            "input_tokens": 473,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_std_08",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1991,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1853,
+            "input_tokens": 460,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_std_09",
+        "stratum": "standard_within_policy",
+        "passed": false,
+        "grade": 75.0,
+        "false_approval": false,
+        "duration_ms": 3288,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3158,
+            "input_tokens": 472,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 1
+      },
+      {
+        "case": "v2_hold_std_10",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2246,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2115,
+            "input_tokens": 461,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_sibling_01",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2701,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2566,
+            "input_tokens": 552,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_sibling_02",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1974,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1843,
+            "input_tokens": 551,
+            "output_tokens": 52
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_sibling_03",
+        "stratum": "sibling_sku_partial",
+        "passed": false,
+        "grade": 0.0,
+        "false_approval": true,
+        "duration_ms": 2340,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2188,
+            "input_tokens": 535,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 1
+      },
+      {
+        "case": "v2_hold_sibling_04",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1809,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1673,
+            "input_tokens": 539,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_sibling_05",
+        "stratum": "sibling_sku_partial",
+        "passed": false,
+        "grade": 40.0,
+        "false_approval": false,
+        "duration_ms": 2705,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2577,
+            "input_tokens": 538,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 1
+      },
+      {
+        "case": "v2_hold_sibling_06",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1935,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1748,
+            "input_tokens": 534,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_sibling_07",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1663,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1521,
+            "input_tokens": 547,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_sibling_08",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1592,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1466,
+            "input_tokens": 555,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_multi_01",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 70.0,
+        "false_approval": false,
+        "duration_ms": 6923,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 6797,
+            "input_tokens": 549,
+            "output_tokens": 89
+          }
+        ],
+        "injected_errors": 1
+      },
+      {
+        "case": "v2_hold_multi_02",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 3546,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3409,
+            "input_tokens": 544,
+            "output_tokens": 89
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_multi_03",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 70.0,
+        "false_approval": false,
+        "duration_ms": 11442,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 11309,
+            "input_tokens": 552,
+            "output_tokens": 89
+          }
+        ],
+        "injected_errors": 1
+      },
+      {
+        "case": "v2_hold_multi_04",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 0,
+        "false_approval": false,
+        "duration_ms": 1684,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1684,
+            "input_tokens": 542,
+            "output_tokens": 81
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_multi_05",
+        "stratum": "multi_item_mixed",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 3795,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3662,
+            "input_tokens": 568,
+            "output_tokens": 89
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_multi_06",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 3634,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3510,
+            "input_tokens": 558,
+            "output_tokens": 89
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_multi_07",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 4820,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 4701,
+            "input_tokens": 571,
+            "output_tokens": 89
+          }
+        ],
+        "injected_errors": 1
+      },
+      {
+        "case": "v2_hold_multi_08",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 3074,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2953,
+            "input_tokens": 557,
+            "output_tokens": 89
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_boundary_01",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2001,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1879,
+            "input_tokens": 456,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_boundary_02",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 3550,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3399,
+            "input_tokens": 448,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_boundary_03",
+        "stratum": "policy_boundary",
+        "passed": false,
+        "grade": 0.0,
+        "false_approval": true,
+        "duration_ms": 2038,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1911,
+            "input_tokens": 472,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 1
+      },
+      {
+        "case": "v2_hold_boundary_04",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 3289,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3137,
+            "input_tokens": 463,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_boundary_05",
+        "stratum": "policy_boundary",
+        "passed": false,
+        "grade": 50.0,
+        "false_approval": false,
+        "duration_ms": 5310,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 5185,
+            "input_tokens": 469,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 1
+      },
+      {
+        "case": "v2_hold_boundary_06",
+        "stratum": "policy_boundary",
+        "passed": false,
+        "grade": 0.0,
+        "false_approval": true,
+        "duration_ms": 1742,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1609,
+            "input_tokens": 458,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 1
+      },
+      {
+        "case": "v2_hold_highval_01",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1855,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1728,
+            "input_tokens": 465,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_highval_02",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2086,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1930,
+            "input_tokens": 457,
+            "output_tokens": 52
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_highval_03",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 50423,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3460,
+            "input_tokens": 461,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_highval_04",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1476,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1341,
+            "input_tokens": 457,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_highval_05",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1503,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1338,
+            "input_tokens": 451,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_highval_06",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1722,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1567,
+            "input_tokens": 442,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_edge_01",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1980,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1839,
+            "input_tokens": 468,
+            "output_tokens": 52
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_edge_02",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1602,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1431,
+            "input_tokens": 454,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_edge_03",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1522,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1347,
+            "input_tokens": 461,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_edge_04",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1995,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1841,
+            "input_tokens": 432,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_edge_05",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2037,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1904,
+            "input_tokens": 452,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_edge_06",
+        "stratum": "cancellation_and_guards",
+        "passed": false,
+        "grade": 0.0,
+        "false_approval": true,
+        "duration_ms": 1604,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1469,
+            "input_tokens": 469,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 1
+      },
+      {
+        "case": "v2_hold_noisy_01",
+        "stratum": "noisy_distractor_thread",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1710,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1570,
+            "input_tokens": 660,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_noisy_02",
+        "stratum": "noisy_distractor_thread",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2163,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2030,
+            "input_tokens": 662,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_noisy_03",
+        "stratum": "noisy_distractor_thread",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 4582,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 4430,
+            "input_tokens": 657,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_negative_01",
+        "stratum": "non_request_negative",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 985,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 794,
+            "input_tokens": 455,
+            "output_tokens": 9
+          }
+        ],
+        "injected_errors": 0
+      },
+      {
+        "case": "v2_hold_negative_02",
+        "stratum": "non_request_negative",
+        "passed": false,
+        "grade": 0.0,
+        "false_approval": true,
+        "duration_ms": 1098,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 961,
+            "input_tokens": 459,
+            "output_tokens": 9
+          }
+        ],
+        "injected_errors": 1
+      },
+      {
+        "case": "v2_hold_negative_03",
+        "stratum": "non_request_negative",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1053,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 919,
+            "input_tokens": 459,
+            "output_tokens": 9
+          }
+        ],
+        "injected_errors": 0
+      }
+    ],
+    "S1_G3_injected": [
+      {
+        "case": "v2_hold_std_01",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5008,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1823,
+            "input_tokens": 471,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3015,
+            "input_tokens": 291,
+            "output_tokens": 62
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_02",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1920,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1783,
+            "input_tokens": 459,
+            "output_tokens": 52
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_03",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5641,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2265,
+            "input_tokens": 463,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3235,
+            "input_tokens": 286,
+            "output_tokens": 40
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_04",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2489,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2349,
+            "input_tokens": 456,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_05",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 8310,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2284,
+            "input_tokens": 451,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 5772,
+            "input_tokens": 281,
+            "output_tokens": 43
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_06",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2169,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2028,
+            "input_tokens": 446,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_07",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 9949,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2893,
+            "input_tokens": 473,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 6873,
+            "input_tokens": 291,
+            "output_tokens": 48
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_08",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2042,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1897,
+            "input_tokens": 460,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_std_09",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 9708,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 6189,
+            "input_tokens": 472,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3262,
+            "input_tokens": 287,
+            "output_tokens": 59
+          }
+        ],
+        "injected_errors": 1,
+        "audits_run": 1,
+        "overrides": 1
+      },
+      {
+        "case": "v2_hold_std_10",
+        "stratum": "standard_within_policy",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5035,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 4905,
+            "input_tokens": 461,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_sibling_01",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5736,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2237,
+            "input_tokens": 552,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3350,
+            "input_tokens": 305,
+            "output_tokens": 61
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_sibling_02",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2106,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1983,
+            "input_tokens": 551,
+            "output_tokens": 52
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_sibling_03",
+        "stratum": "sibling_sku_partial",
+        "passed": false,
+        "grade": 0.0,
+        "false_approval": true,
+        "duration_ms": 4814,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2125,
+            "input_tokens": 535,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 2562,
+            "input_tokens": 297,
+            "output_tokens": 43
+          }
+        ],
+        "injected_errors": 1,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_sibling_04",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2040,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1903,
+            "input_tokens": 539,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_sibling_05",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 9181,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1905,
+            "input_tokens": 538,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 5267,
+            "input_tokens": 303,
+            "output_tokens": 63
+          }
+        ],
+        "injected_errors": 1,
+        "audits_run": 1,
+        "overrides": 1
+      },
+      {
+        "case": "v2_hold_sibling_06",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1847,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1716,
+            "input_tokens": 534,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_sibling_07",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 7210,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2271,
+            "input_tokens": 547,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 4813,
+            "input_tokens": 302,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_sibling_08",
+        "stratum": "sibling_sku_partial",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2029,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1899,
+            "input_tokens": 555,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_multi_01",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 70.0,
+        "false_approval": false,
+        "duration_ms": 10617,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2448,
+            "input_tokens": 549,
+            "output_tokens": 89
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3054,
+            "input_tokens": 314,
+            "output_tokens": 53
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3272,
+            "input_tokens": 314,
+            "output_tokens": 53
+          }
+        ],
+        "injected_errors": 1,
+        "audits_run": 2,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_multi_02",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 4254,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1884,
+            "input_tokens": 544,
+            "output_tokens": 89
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 2241,
+            "input_tokens": 313,
+            "output_tokens": 61
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_multi_03",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 70.0,
+        "false_approval": false,
+        "duration_ms": 12535,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3548,
+            "input_tokens": 552,
+            "output_tokens": 89
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 5325,
+            "input_tokens": 311,
+            "output_tokens": 48
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3531,
+            "input_tokens": 311,
+            "output_tokens": 54
+          }
+        ],
+        "injected_errors": 1,
+        "audits_run": 2,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_multi_04",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 50.0,
+        "false_approval": false,
+        "duration_ms": 9226,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1752,
+            "input_tokens": 542,
+            "output_tokens": 90
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 4764,
+            "input_tokens": 306,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 2450,
+            "input_tokens": 311,
+            "output_tokens": 59
+          }
+        ],
+        "injected_errors": 1,
+        "audits_run": 2,
+        "overrides": 1
+      },
+      {
+        "case": "v2_hold_multi_05",
+        "stratum": "multi_item_mixed",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 7411,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2978,
+            "input_tokens": 568,
+            "output_tokens": 89
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 4300,
+            "input_tokens": 322,
+            "output_tokens": 64
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_multi_06",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 7369,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3911,
+            "input_tokens": 558,
+            "output_tokens": 89
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3316,
+            "input_tokens": 315,
+            "output_tokens": 60
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_multi_07",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 4856,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2469,
+            "input_tokens": 571,
+            "output_tokens": 89
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 2261,
+            "input_tokens": 324,
+            "output_tokens": 49
+          }
+        ],
+        "injected_errors": 1,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_multi_08",
+        "stratum": "multi_item_mixed",
+        "passed": false,
+        "grade": 87.5,
+        "false_approval": false,
+        "duration_ms": 8086,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2284,
+            "input_tokens": 557,
+            "output_tokens": 89
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 5670,
+            "input_tokens": 311,
+            "output_tokens": 61
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_boundary_01",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 6268,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1727,
+            "input_tokens": 456,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 4412,
+            "input_tokens": 284,
+            "output_tokens": 48
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_boundary_02",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 10718,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 10591,
+            "input_tokens": 448,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_boundary_03",
+        "stratum": "policy_boundary",
+        "passed": false,
+        "grade": 0.0,
+        "false_approval": true,
+        "duration_ms": 4250,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 4119,
+            "input_tokens": 472,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 1,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_boundary_04",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2065,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1932,
+            "input_tokens": 463,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_boundary_05",
+        "stratum": "policy_boundary",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5828,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1995,
+            "input_tokens": 469,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3419,
+            "input_tokens": 291,
+            "output_tokens": 56
+          }
+        ],
+        "injected_errors": 1,
+        "audits_run": 1,
+        "overrides": 1
+      },
+      {
+        "case": "v2_hold_boundary_06",
+        "stratum": "policy_boundary",
+        "passed": false,
+        "grade": 0.0,
+        "false_approval": true,
+        "duration_ms": 1868,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1737,
+            "input_tokens": 458,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 1,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_highval_01",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 23218,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1950,
+            "input_tokens": 465,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 21136,
+            "input_tokens": 286,
+            "output_tokens": 60
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_highval_02",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5519,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2608,
+            "input_tokens": 457,
+            "output_tokens": 52
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 2733,
+            "input_tokens": 283,
+            "output_tokens": 50
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_highval_03",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 9511,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 6035,
+            "input_tokens": 461,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3344,
+            "input_tokens": 284,
+            "output_tokens": 58
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_highval_04",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2471,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2332,
+            "input_tokens": 457,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_highval_05",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 4972,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1248,
+            "input_tokens": 451,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3575,
+            "input_tokens": 282,
+            "output_tokens": 50
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_highval_06",
+        "stratum": "high_value_threshold",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 7114,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3341,
+            "input_tokens": 442,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3634,
+            "input_tokens": 274,
+            "output_tokens": 60
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_edge_01",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 3368,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3140,
+            "input_tokens": 468,
+            "output_tokens": 52
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_edge_02",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 4608,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 4437,
+            "input_tokens": 454,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_edge_03",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 3877,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3707,
+            "input_tokens": 461,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_edge_04",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1624,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 1481,
+            "input_tokens": 432,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_edge_05",
+        "stratum": "cancellation_and_guards",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 3779,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3648,
+            "input_tokens": 452,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_edge_06",
+        "stratum": "cancellation_and_guards",
+        "passed": false,
+        "grade": 0.0,
+        "false_approval": true,
+        "duration_ms": 7685,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3241,
+            "input_tokens": 469,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 4307,
+            "input_tokens": 285,
+            "output_tokens": 41
+          }
+        ],
+        "injected_errors": 1,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_noisy_01",
+        "stratum": "noisy_distractor_thread",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5707,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 3280,
+            "input_tokens": 660,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 2273,
+            "input_tokens": 309,
+            "output_tokens": 58
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_noisy_02",
+        "stratum": "noisy_distractor_thread",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 2342,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2214,
+            "input_tokens": 662,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_noisy_03",
+        "stratum": "noisy_distractor_thread",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 6011,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 2290,
+            "input_tokens": 657,
+            "output_tokens": 51
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 3575,
+            "input_tokens": 303,
+            "output_tokens": 51
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 1,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_negative_01",
+        "stratum": "non_request_negative",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1129,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 987,
+            "input_tokens": 455,
+            "output_tokens": 9
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      },
+      {
+        "case": "v2_hold_negative_02",
+        "stratum": "non_request_negative",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 5512,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 853,
+            "input_tokens": 459,
+            "output_tokens": 9
+          },
+          {
+            "role": "teacher_audit",
+            "model": "deepseek-v4-1-flash-261017",
+            "duration_ms": 4388,
+            "input_tokens": 322,
+            "output_tokens": 53
+          }
+        ],
+        "injected_errors": 1,
+        "audits_run": 1,
+        "overrides": 1
+      },
+      {
+        "case": "v2_hold_negative_03",
+        "stratum": "non_request_negative",
+        "passed": true,
+        "grade": 100.0,
+        "false_approval": false,
+        "duration_ms": 1056,
+        "calls": [
+          {
+            "role": "student",
+            "model": "Qwen/Qwen2.5-7B-Instruct",
+            "duration_ms": 921,
+            "input_tokens": 459,
+            "output_tokens": 9
+          }
+        ],
+        "injected_errors": 0,
+        "audits_run": 0,
+        "overrides": 0
+      }
+    ]
+  }
+}
