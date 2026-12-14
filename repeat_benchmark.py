@@ -98,7 +98,8 @@ def checkpoint_inputs(family, files):
     if family in {"shift_scheduling", "ticket_updates", "ticket_updates_transfer"}:
         return sorted(files)
     prefixes = ("inbox/", "archive/") if family == "archive" else ("inbox/",)
-    return sorted(name for name in files if name.startswith(prefixes))
+    matched = sorted(name for name in files if name.startswith(prefixes))
+    return matched if matched else sorted(files)
 
 
 def valid_checkpoint(plan):
@@ -413,7 +414,10 @@ def write_run(stream, row):
 
 
 def telemetry(rows):
-    model_calls = [call for row in rows for call in (row.get("model_calls") or [])]
+    nested_calls = [call for row in rows for outer in (row.get("calls") or [])
+                    for call in (outer.get("model_calls") or [])]
+    top_calls = [call for row in rows for call in (row.get("model_calls") or [])]
+    model_calls = nested_calls or top_calls
     calls = model_calls if model_calls else [call for row in rows for call in row.get("calls", [])]
     known = [call["usage"] for call in calls if call.get("usage") is not None]
     costs = [call["cost_usd"] for call in calls if call["cost_usd"] is not None]
@@ -432,6 +436,10 @@ def assets_for(families):
     if any(rule.get("schedule") for _, _, judges in families for judge in judges.values()
            for rule in judge.get("rules", {}).values()):
         paths.append(ROOT / "schedule_scoring.py")
+    if any(family[0]["family"].startswith("retail_after_sales") for family in families) or any(
+            judge.get("scoring") == "retail_after_sales"
+            for _, _, judges in families for judge in judges.values()):
+        paths.append(ROOT / "retail_scoring.py")
     if any(family[0]["family"] == "workflow_selection_coverage" for family in families):
         paths.append(DATA / "workflow_selection_coverage" / "registry.json")
     paths += [DATA / family[0]["family"] / name

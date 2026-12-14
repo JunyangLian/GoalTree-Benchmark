@@ -1,8 +1,9 @@
 """Compare aligned repeated-work batches, keeping quality and resource use separate."""
 import argparse
 import json
+import math
 from pathlib import Path
-from statistics import mean, median
+from statistics import mean, median, stdev
 
 from benchmark import load
 from repeat_benchmark import SUITE, save_json
@@ -57,6 +58,27 @@ def trial_data(row):
     }
 
 
+def wilson_ci(successes, total, z=1.959963984540054):
+    """Return 95% Wilson score confidence interval [low, high] for a binomial proportion."""
+    if total <= 0:
+        return None
+    p = successes / total
+    denom = 1.0 + (z * z) / total
+    center = (p + (z * z) / (2.0 * total)) / denom
+    half = (z * math.sqrt((p * (1.0 - p) + (z * z) / (4.0 * total)) / total)) / denom
+    return [round(max(0.0, center - half), 4), round(min(1.0, center + half), 4)]
+
+
+def mcnemar_exact_p(baseline_only, variant_only):
+    """Exact two-sided binomial McNemar test p-value on discordant paired outcomes."""
+    n = baseline_only + variant_only
+    if n == 0:
+        return 1.0
+    k = min(baseline_only, variant_only)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / (2 ** n)
+    return round(min(1.0, 2.0 * tail), 6)
+
+
 def compare(baseline, variant):
     baseline_summary, baseline_rows = baseline
     variant_summary, variant_rows = variant
@@ -80,14 +102,35 @@ def compare(baseline, variant):
     metrics = {}
     for field in METRICS:
         paired = [pair["delta"][field] for pair in pairs if pair["delta"][field] is not None]
-        metrics[field] = {"paired_trials": len(paired), "mean_delta": round(mean(paired), 8) if paired else None,
-                          "median_delta": round(median(paired), 8) if paired else None}
+        metrics[field] = {
+            "paired_trials": len(paired),
+            "mean_delta": round(mean(paired), 8) if paired else None,
+            "median_delta": round(median(paired), 8) if paired else None,
+            "stdev_delta": round(stdev(paired), 8) if len(paired) >= 2 else None,
+        }
+    total_pairs = len(pairs)
+    base_pass = sum(bool(pair["baseline"]["passed"]) for pair in pairs)
+    var_pass = sum(bool(pair["variant"]["passed"]) for pair in pairs)
+    baseline_only = sum(bool(pair["baseline"]["passed"]) and not bool(pair["variant"]["passed"]) for pair in pairs)
+    variant_only = sum(not bool(pair["baseline"]["passed"]) and bool(pair["variant"]["passed"]) for pair in pairs)
+    statistics_summary = {
+        "paired_trials": total_pairs,
+        "baseline_pass_rate": round(base_pass / total_pairs, 4) if total_pairs else None,
+        "baseline_wilson_95ci": wilson_ci(base_pass, total_pairs),
+        "variant_pass_rate": round(var_pass / total_pairs, 4) if total_pairs else None,
+        "variant_wilson_95ci": wilson_ci(var_pass, total_pairs),
+        "discordant": {"baseline_only": baseline_only, "variant_only": variant_only},
+        "mcnemar_exact_p": mcnemar_exact_p(baseline_only, variant_only),
+    }
     return {
         "baseline": {key: baseline_summary[key] for key in ("agent_label", "mode", "demonstrate", "learn",
                                                               "stages", "mean_task_score", "environment")},
         "variant": {key: variant_summary[key] for key in ("agent_label", "mode", "demonstrate", "learn",
                                                             "stages", "mean_task_score", "environment")},
-        "same_workflows": same_workflows, "metrics": metrics, "pairs": pairs,
+        "same_workflows": same_workflows,
+        "statistics": statistics_summary,
+        "metrics": metrics,
+        "pairs": pairs,
     }
 
 

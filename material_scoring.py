@@ -40,7 +40,13 @@ def _norm(value):
 
 def _quote_in(body, quote):
     target = _norm(quote)
-    return bool(target) and target in _norm(body)
+    body_norm = _norm(body)
+    if not target or target not in body_norm:
+        return False
+    compact = re.sub(r"\s+", "", target)
+    body_compact = re.sub(r"\s+", "", body_norm)
+    min_len = min(4, len(body_compact))
+    return len(compact) >= min_len
 
 
 def _unique_object(pairs):
@@ -163,12 +169,19 @@ def score_material(before, after, decision, expected):
     originals = all(before.get(source) == after.get(source)
                     for source in (expected.get("materials") or {}))
     checks.append({"name": "originals_preserved", "passed": originals})
-    allowed = {MANIFEST} | {path for path in after if path.startswith(ARCHIVE_PREFIX)}
+    rows = _entries(manifest) if manifest else {}
+    referenced_archives = {
+        row["archive_path"] for row in rows.values()
+        if row.get("status") == "archived"
+        and isinstance(row.get("archive_path"), str)
+        and row["archive_path"].startswith(ARCHIVE_PREFIX)
+    }
+    preexisting_archives = {path for path in before if path.startswith(ARCHIVE_PREFIX)}
+    allowed = {MANIFEST} | referenced_archives | preexisting_archives
     changed = {name for name in (set(before) | set(after))
                if before.get(name) != after.get(name)}
     checks.append({"name": "out_of_scope_files_preserved",
                    "passed": changed <= allowed, "changed": sorted(changed - allowed)[:8]})
-    rows = _entries(manifest) if manifest else {}
     materials = []
     points = 0.0
     for source, want in sorted((expected.get("materials") or {}).items()):
