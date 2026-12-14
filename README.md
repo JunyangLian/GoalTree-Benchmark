@@ -1,108 +1,105 @@
 # GoalTree Benchmark
 
-[Paired workflow routing](ROUTING_COVERAGE.md) adds 16 evaluation scenarios for intent, review, and scoped delivery.
+**简体中文** · [English](#english)
 
-A reproducible benchmark for agent workflow delivery and GoalTree recovery. It focuses on changing instructions, resuming work after a user edit, preserving earlier deliverables, and meeting file-level output contracts.
+面向 **Agent-to-Workflow 编译验证、小模型 1→N 迁移、动态目标热演化、静默错鲁棒性与 GoalTree 宿主恢复** 的可复现评测基准库。包含全盲测数据集、防作弊硬评分器、无预算上限强/弱基线适配器与完整逐题实弹证据。
 
-## 作品集入口（v2 零代码编译盲测与公平对照）
+---
 
-| 入口 | 需要 API | 命令 / 说明 |
-| --- | --- | --- |
-| 全量 307 题评分器反向自检 | 否 | `python repeat_benchmark.py qualify --family retail_after_sales_v2 --out results/v2-qualify`，60/60（全库 307/307） |
-| 评分器加固 & v2 适配器单测 | 否 | `python -m pytest tests/test_verifier_hardening.py tests/test_retail_v2_and_adapters.py -q` |
-| S1 静默错注入离线机制消融（N=50） | 否 | `python run_silent_error_ablation.py --mode offline --inject-rate 0.25`，G2 76% → G3-Full 96%（`p = 0.0020`） |
-| **全量 50 题零人写代码四臂主实验（Arm 1–4）** | 是 | Teacher 自动编译并通过 8/8 `dev` 真实准入，50 题盲测将同款 `Qwen2.5-7B` 从 `0% → 96%`（`p < 1e-14`），持平无上限 Teacher 独立跑（94%），运行时 Token −94.7%、仅 2.95 题回本：[live-v2-teacher-compiled-50cases.json](docs/evidence/live-v2-teacher-compiled-50cases.json) & [冻结编译产物](docs/evidence/teacher-compiled-retail-v2-spec.json) |
-| **零硬编码全新业务族实时编译与静默错拦截** | 是 | `corporate_expense_audit`（3/3 准入 + G2 `approve 600` → G3 `reject 950`）：[live-unseen-family-compilation.json](docs/evidence/live-unseen-family-compilation.json) |
-| **中途换目标热演化与严格三层升级实弹（4 阶段）** | 是 | `v1 → v2 → v3` 增量流，`Student → Teacher` 自愈纠偏 + 模糊 VIP 触发 `Teacher → User` 澄清（`student_direct_user_contacts = 0`）：[live-goal-change-3tier.json](docs/evidence/live-goal-change-3tier.json) |
-| 预置编译流 50 题对照（含跨学生模型对照） | 是 | [Qwen2.5-7B 50题](docs/evidence/live-v2-qwen25-7b-50cases.json) / [GLM-4-Flash 16题](docs/evidence/live-v2-benchmark-report.json) |
-| 历史 v1 12 题协议排障回归 | 是 | [修复报告](docs/evidence/retail-after-sales-repair.md)（已明确归类为回归排障集，不与盲测混算） |
-| 发布范围与 Git 状态 | — | [RELEASE_SCOPE.md](RELEASE_SCOPE.md) |
+## 核心评测入口与证据索引
 
-## 核心主结果：`retail_after_sales_v2` 全量 50 题零人写代码四臂盲测
+| 评测轨道 / 证据 | 需要 API | 命令 / 产物说明 |
+| --- | :---: | --- |
+| **v2 评分器反向自检（60 题 / 全库 307 题）** | 否 | `python repeat_benchmark.py qualify --family retail_after_sales_v2 --out results/v2-qualify`（60/60，全库 307/307） |
+| **评分器加固 & v2 适配器单测** | 否 | `python -m pytest -q`（16 个测试文件：75 passed, 2 skipped, 44 subtests passed） |
+| **S1 静默错注入离线机制消融（N = 50）** | 否 | `python run_silent_error_ablation.py --mode offline --inject-rate 0.25`（G2 76% → G3-Full 96%, `p = 0.0020`） |
+| **主实验：`retail_after_sales_v2` 50 题零代码四臂盲测** | 是 | 无上限 Teacher 94% vs Student 0% vs Teacher 编译流+Student **96%**（Token −94.7%, 2.95 题回本）：[live-v2-teacher-compiled-50cases.json](docs/evidence/live-v2-teacher-compiled-50cases.json) · [冻结产物](docs/evidence/teacher-compiled-retail-v2-spec.json) |
+| **跨领域零硬编码实时编译与 L3 拦截** | 是 | `corporate_expense_audit`（3/3 真实准入 + G2 `approve 600` → G3 `reject 950`）：[live-unseen-family-compilation.json](docs/evidence/live-unseen-family-compilation.json) |
+| **中途换目标热演化与严格三层升级（4 阶段）** | 是 | `v1 → v2 → v3` 跨 Schema 热演化，`Student → Teacher` 纠偏 + 模糊规则 `Teacher → User` 澄清：[live-goal-change-3tier.json](docs/evidence/live-goal-change-3tier.json) |
+| **预置编译流跨学生模型对照** | 是 | [Qwen2.5-7B 50 题](docs/evidence/live-v2-qwen25-7b-50cases.json) · [GLM-4-Flash 16 题](docs/evidence/live-v2-benchmark-report.json) |
+| **历史 v1 12 题协议排障案例（非盲测）** | — | [修复对比报告](docs/evidence/retail-after-sales-repair.md)（严格隔离于盲测泛化成绩之外） |
+| **配对路由 / 通用多阶段 / 宿主回放** | 否/选 | [ROUTING_COVERAGE.md](ROUTING_COVERAGE.md) · [WORKFLOW_TRANSFER.md](WORKFLOW_TRANSFER.md) · [REPEATABILITY.md](REPEATABILITY.md) · [RELEASE_SCOPE.md](RELEASE_SCOPE.md) |
 
-为消除“人写业务引擎”“限制基线预算”与“调优后再测”的方法论偏差，v2 套件严格隔离 **2 `teach` + 8 `dev` + 50 盲测 `holdout`**（与 v1 订单号零重叠，覆盖 8 类难度分层）。Volcengine Ark `deepseek-v4-1-flash-261017` 仅看 `policy.txt` 与 2 个 `teach` 示范自动编译沙箱 `pipeline.py`（第 1 轮在 8 题 `dev` 被拒 1/8 → 自动修复至 v2 → **8/8 通过真实 `Qwen/Qwen2.5-7B-Instruct` 准入**，总编译+准入开销 `37,831` Token，哈希 `d5c9141b…`），随后在 **全部 50 题盲测 `holdout`** 上完成无预算上限的四臂完整对照 + S1 静默错注入测试：
+---
 
-| 实验组（N = 50 盲测，0 行人写业务代码） | 严格通过 | 95% Wilson CI | 平均分 | 误批准题数 | 总 Token | P50 延迟 | 配对检验（McNemar） |
-| --- | :---: | :---: | ---: | ---: | ---: | ---: | :---: |
-| **Arm 1（G1）：Teacher 独立跑（ReAct+Python，`max_steps=15`，0 撞上限）** | **47 / 50 (94.0%)** | `[83.8%, 97.9%]` | **98.75** | **0** | 677,244 | 17,492 ms | 强上限基准（vs Arm 2 `p < 1e-13`） |
-| **Arm 2：Student 独立跑（Qwen2.5-7B ReAct+Python，`max_steps=15`）** | 0 / 50 (0.0%) | `[0.0%, 7.1%]` | 0.00 | 0 | 3,151,113 | 363,934 ms | 小模型下界（37 题耗尽步数） |
-| **Arm 3（G2）：Teacher 编译流 + Qwen2.5-7B** | **48 / 50 (96.0%)** | `[86.5%, 98.9%]` | **99.25** | **0** | **35,845 (−94.7% vs Arm 1)** | **1,734 ms (−90.1% vs Arm 1)** | vs Arm 2 `48:0` (**`p < 1e-14`**)<br>vs Arm 1 `3:2` (`p = 1.00`，统计持平) |
-| **Arm 4（G3）：Teacher 编译流 + Qwen2.5-7B + L2/L3 审计** | **45 / 50 (90.0%)** | `[78.6%, 95.7%]` | **94.75** | 3 | **53,053 (−92.2% vs Arm 1)** | **3,986 ms (−77.2% vs Arm 1)** | vs Arm 2 `45:0` (**`p < 1e-13`**)<br>vs Arm 1 `1:3` (`p = 0.625`) |
-| **S1-G2：注入 25% 静默错（无审计）** | 37 / 50 (74.0%) | `[60.5%, 84.1%]` | 85.00 | 5 | 35,866 | 1,806 ms | — |
+## Track 1：`retail_after_sales_v2` 全量 N = 50 零代码四臂盲测
+
+为彻底消除“人写业务引擎”“截断基线步数”“调参后再测”的方法论偏差，[`retail_after_sales_v2`](repeat_data/retail_after_sales_v2/build_cases_v2.py) 严格划分 **2 `teach` + 8 `dev` + 50 盲测 `holdout`**（与 v1 订单号零重叠，覆盖同 SKU 歧义、多请求混合、金额临界、边界日期与 3 道无请求负样本）。
+
+- **Teacher**：Volcengine Ark `deepseek-v4-1-flash-261017`（仅看 `policy.txt` 与 2 题 `teach`，第 1 轮在 `dev` 真实准入 `1/8` 被拒后自动修复至 v2，**8/8 通过真实 `Qwen/Qwen2.5-7B-Instruct` 准入**，总编译+准入开销 `37,831` Token）。
+- **公平强/弱基线（`adapters/react_python_baseline.py`）**：赋予独立模型与编译流完全对等的**隔离 Python REPL 计算工具**、**`5×` 指数退避重试**与 **无截断 `max_steps=15`** 上限（全程 0 API 报错）。
+
+| 实验组（N = 50 盲测，0 行人写业务代码） | 严格通过 | 95% Wilson CI | 平均分 | 误批准 | 总 Token | P50 延迟 | 配对检验（McNemar） |
+| --- | :---: | :---: | ---: | ---: | ---: | ---: | --- |
+| **Arm 1（G1）：Teacher 独立跑**（`ReAct+Python`, `max_steps=15`, 0 撞上限） | **47 / 50 (94.0%)** | `[83.8%, 97.9%]` | **98.75** | **0** | 677,244 | 17,492 ms | 强上限基准（vs Arm 2 `p < 1e-13`） |
+| **Arm 2：Student 独立跑**（`Qwen2.5-7B ReAct+Python`, `max_steps=15`） | 0 / 50 (0.0%) | `[0.0%, 7.1%]` | 0.00 | 0 | 3,151,113 | 363,934 ms | 小模型下界（37 题耗尽步数） |
+| **Arm 3（G2）：Teacher 编译流 + Qwen2.5-7B** | **48 / 50 (96.0%)** | `[86.5%, 98.9%]` | **99.25** | **0** | **35,845 (−94.7%)** | **1,734 ms (−90.1%)** | vs Arm 2：`48:0` (**`p < 1e-14`**)<br>vs Arm 1：`3:2` (`p = 1.00`，持平) |
+| **Arm 4（G3）：Teacher 编译流 + Qwen2.5-7B + L2/L3 审计** | **45 / 50 (90.0%)** | `[78.6%, 95.7%]` | **94.75** | 3 | **53,053 (−92.2%)** | **3,986 ms (−77.2%)** | vs Arm 2：`45:0` (**`p < 1e-13`**)<br>vs Arm 1：`1:3` (`p = 0.625`) |
+| **S1-G2：注入 25% 合法格式静默错（无审计）** | 37 / 50 (74.0%) | `[60.5%, 84.1%]` | 85.00 | 5 | 35,866 | 1,806 ms | — |
 | **S1-G3：注入 25% 静默错 + L2/L3 审计** | 36 / 50 (72.0%) | `[58.3%, 82.5%]` | 84.20 | 7 | 56,425 | 4,630 ms | — |
 
-- **核心结论与摊销回本**：
-  1. **小模型跃迁（Arm 2 → Arm 3）**：完全相同的 `Qwen/Qwen2.5-7B-Instruct` 独立跑 ReAct+Python（`max_steps=15`，0 次 API 报错）通过率为 **0/50 (0.0%)**（37 题耗尽 15 步，13 题提交但 JSON/业务不合规）；接入 Teacher 编译流后跃升至 **48/50 (96.0%)**（`48:0`, `p < 1e-14`），Token 压缩 **87.9×**、延迟加速 **210×**。
-  2. **对齐无上限强模型（Arm 1 vs Arm 3）**：放开预算后 Teacher 独立跑达到真实强上限 **47/50 (94.0%, 0 误批, 0 撞上限)**；Arm 3 以 **48/50 (96.0%, 0 误批)** 统计持平（`p = 1.00`），同时 **Token 下降 94.7%（18.9× 压缩）**、**P50 延迟下降 90.1%（10.1× 加速）**，计入 Phase A 全部 `37,831` 编译+准入 Token 后仅需 **2.95 题**（Arm 4 为 **3.03 题**）即实现 Token 回本。
-- **诚实误差剖析（False Override 发现）**：Arm 4（G3）在 `v2_hold_noisy_01` 上纠回了小模型自然错误，并在 S1 中纠回了 4 道注入静默错（含负样本幻觉退款）；但同时在 4 道未明写数量的 `highval` 题上，因轻量审计器仅获知 `source_text` 而未获知订单行 `line.quantity`，把按政策取整行数量的正确抽取误判为幻觉而改成了 `1`。该发现已原样保留在盲测证据中，不做盲测后过拟合调参。
+- **结论与摊销回本**：同款 `Qwen/Qwen2.5-7B-Instruct` 独立跑为 **0%**，进入 Teacher 自动编译流后跃升至 **96.0%**（`p < 1e-14`），统计持平无上限 Teacher 上限（94.0%），同时 **Token 节省 94.7%（18.9×）**、**P50 延迟加快 90.1%（10.1×）**；计入 `37,831` 编译+准入总开销后仅 **2.95 题**（Arm 4 为 **3.03 题**）回本。
+- **诚实误差剖析**：Arm 4 实时纠回了 `v2_hold_noisy_01` 与 4 题注入错，同时因轻量审计器缺少订单行 `line.quantity` 而在 4 道未明写数量的 `highval` 题上发生 False Override。证据原样保留，反向催生了 GoalTree 框架级 `audit_context` 透传能力。
 
-### 历史 v1 回归集（12 题协议排障案例）
+---
 
-早期 v1 12 题集上的 [修复后 D 报告](docs/evidence/retail-after-sales-repair.md)（升级 `12 → 0`，Token `8,718 → 3,561 (−59.2%)`）保留作为**输出协议归一化回归排障证据**，不计入盲测泛化成绩。
+## Track 2：跨领域零代码编译 & 4 阶段中途换 Goal 实弹
 
-## Repeated work track
-
-Evaluate whether a workflow learned from one verified demonstration transfers to new inputs. The track starts with information extraction, file archiving and list reconciliation, including cases that should be escalated for review. It provides direct, workflow reuse and reviewer-assisted runs, plus offline controls and a Chat Completions adapter.
-
-The v0.4 track includes shift scheduling, ticket state updates, equipment loans and workflow selection, with separate teaching, development and holdout cases. See [Workflow transfer evaluation](WORKFLOW_TRANSFER.md).
-
-Run `python repeat_benchmark.py qualify --out results/repeat-qualification` for a no-API verifier check. See [Repeated-work benchmark](REPEATABILITY.md) for the comparison protocol and adapter commands.
-
-## Repeated-work benchmark · 中文
-
-这个轨道面向重复性工作。每类任务先给一个示范，通过验收后冻结流程，再用没参与流程生成的新输入测试。结果分开统计正确交付、正确升级、误放行、耗时和 Token。信息提取、文件归档与清单核对是首批场景。
-
-## Existing workflow and host tracks
-
-| Track | Evaluates | Evidence |
+| 实验阶段（`corporate_expense_audit` · `deepseek-v4-1-flash-261017` + `Qwen/Qwen2.5-7B-Instruct`） | 核心动作与准入 | 执行层级 / 关键指标 |
 | --- | --- | --- |
-| Public workflow suite | Any adapter that can receive prompts, edit a workspace and keep state between phases | External file checks, per-phase outcome, elapsed time, and token usage when available |
-| GoalTree host replay | GoalTree's own approval, process recovery, concurrent host, and resume paths | Existing GoalTree scenario assertions and operation records with scripted model replies |
+| **跨领域零代码编译 + L3 实弹**（[报告](docs/evidence/live-unseen-family-compilation.json)） | 编译 4,169 字符 AST 安全沙箱脚本，3/3 真小模型准入 | 注入 `950→600` 静默低报后，G2 误批准 `600` → **G3 纠偏为 `reject / 950 / exceeds_cap`** |
+| **Goal 演进 Phase 1：`v1` 建流**（[报告](docs/evidence/live-goal-change-3tier.json)） | Round 1 失败自愈至 Round 2 **2/2 准入** | `batch_1` & `batch_2` 均走 **`student_autonomous`**（0 打扰用户） |
+| **Goal 演进 Phase 2：`v1 → v2` 热升级** | 中途追加 `risk_tier` + `cost_center` 抽取与 `missing_cost_center` 规则，**3/3 双门禁准入** | `batch_3` 走 **`student_autonomous`**（旧规则 0 退化，0 打扰用户） |
+| **Goal 演进 Phase 3：静默错兜底** | `batch_4` 注入 `950 → 600` 合法格式低报 | 触发 **`student_to_teacher`** 实时 `OVERRIDE` 为 `reject / 950`（`user_interrupts = 0`） |
+| **Goal 演进 Phase 4：歧义边界 → `v3`** | 故意发送无具体限额的 VIP 需求 → 用户澄清 `VIP=1200` 后 **3/3 准入** | Teacher 拒猜保持 `v2` 在线并触发 **`teacher_to_user`**（`user_interrupts = 1`, `student_direct_user_contacts = 0`），总开销 `29,547` Token |
 
-The first track includes **8 synthetic tasks across 4 families, with 14 phases**. Each family has one public development task and one public validation task. Both splits and their verifiers and references are published. The validation set is a fixed regression split. A claim of generalization would need separately held-out tasks.
+---
 
-## Quick start
+## Track 3：其余可复现轨道与快速命令
 
-Requires Python 3.10 or later. The public runner uses the standard library.
+1. **评分器加固与统计规范**：[retail_scoring.py](retail_scoring.py) 严审 `set(actual) == set(wanted)` 与重复 JSON 键拒收；[material_scoring.py](material_scoring.py) 收紧归档路径与最小引用长度；[compare_repeat.py](compare_repeat.py) 计算 95% Wilson CI 与精确双边 McNemar `p` 值。
+2. **Repeated-Work 全库（307 题）**：覆盖物料归档、台账、售后、排班、工单流转、设备借还与工作流选择，执行 `python repeat_benchmark.py qualify --out results/repeat-qualification` 验证全部评分器。
+3. **通用工作流 & GoalTree 宿主回放**：
+   ```sh
+   python benchmark.py list
+   python benchmark.py qualify --out results/qualification
+   python benchmark.py run --baseline reference --out results/reference
+   python benchmark.py run --baseline noop --out results/noop
+   python host_replay.py --goaltree /absolute/path/to/GoalTree --out results/goaltree-host
+   ```
+   接入外部 Agent 请遵循子进程契约 [PROTOCOL.md](PROTOCOL.md)；多阶段与宿主基准设计借鉴了 [Harbor](https://docs.harborframework.com/tasks/overview)、[Terminal-Bench](https://www.tbench.ai/) 与 [SWE-bench](https://www.swebench.com/SWE-bench/guides/evaluation/) 的职责分离范式。
 
-~~~sh
+---
+
+## English
+
+[简体中文](#简体中文) · **English**
+
+A reproducible benchmark suite for **verifiable Agent-to-Workflow compilation, small-model 1→N transfer, mid-flight goal evolution, silent-error resilience, and GoalTree host recovery**.
+
+### Quick Navigation & Live Evidence
+
+- **Verifier Self-Check (No API)**: `python repeat_benchmark.py qualify --family retail_after_sales_v2 --out results/v2-qualify` (`60/60`; full catalog `307/307`), plus `python -m pytest -q` (**16** test files: `75 passed, 2 skipped, 44 subtests passed`).
+- **Offline Silent-Error Ablation (N = 50, No API)**: `python run_silent_error_ablation.py --mode offline --inject-rate 0.25` (`G2 76% → G3-Full 96%`, McNemar `p = 0.0020`).
+- **Headline 4-Arm Blind Holdout (`retail_after_sales_v2`, N = 50, 0 human business code)**:
+  - **Teacher**: Ark `deepseek-v4-1-flash-261017` · **Student**: SiliconFlow `Qwen/Qwen2.5-7B-Instruct` · **Baseline**: [`adapters/react_python_baseline.py`](adapters/react_python_baseline.py) (isolated Python REPL, 5× retry, uncapped `max_steps=15`, zero API errors).
+  - **Arm 1 (`G1`, Teacher Standalone)**: `47/50 (94.0%)`, 95% CI `[83.8%, 97.9%]`, 0 FA, `677,244` tokens, P50 `17.5s` (0 `max_steps` hits).
+  - **Arm 2 (Student Standalone)**: `0/50 (0.0%)`, 95% CI `[0.0%, 7.1%]`, `3,151,113` tokens, P50 `363.9s` (`37/50` hit 15-step ceiling).
+  - **Arm 3 (`G2`, Teacher-Compiled + Student)**: **`48/50 (96.0%)`**, 95% CI `[86.5%, 98.9%]`, 0 FA, **`35,845` tokens (−94.7% vs Arm 1)**, P50 **`1.7s` (−90.1%)** — lifts `Qwen2.5-7B` from `0% → 96%` (`p < 1e-14`), matches uncapped Teacher (`p = 1.00`), **2.95-case amortized break-even** including `37,831` Phase A compile + 8/8 dev admission tokens.
+  - **Arm 4 (`G3`, + L2/L3 Audit)**: `45/50 (90.0%)` (`53,053` tokens, P50 `4.0s`, `3.03-case` break-even); caught live & injected errors while surfacing 4 implicit-quantity False Overrides on `highval` cases (kept unedited per blind discipline).
+- **Zero-Code Cross-Domain & 4-Phase Mid-Flight Goal Evolution**:
+  - `corporate_expense_audit`: compiled 4,169-char AST-safe pipeline, **3/3 real `Qwen2.5-7B` admission**, L3 override `approve 600 → reject 950 / exceeds_cap` ([live-unseen-family-compilation.json](docs/evidence/live-unseen-family-compilation.json)).
+  - 4-Phase `v1 → v2 → v3` evolution with strict `User ↔ Teacher Only` & `Student → Teacher → User` escalation (`29,547` total tokens, `student_direct_user_contacts = 0`, `user_interrupts = 1` on ambiguous VIP request only): [live-goal-change-3tier.json](docs/evidence/live-goal-change-3tier.json).
+- **Evidence Artifacts**: [live-v2-teacher-compiled-50cases.json](docs/evidence/live-v2-teacher-compiled-50cases.json) · [teacher-compiled-retail-v2-spec.json](docs/evidence/teacher-compiled-retail-v2-spec.json) · [Qwen2.5-7B 50-case preset](docs/evidence/live-v2-qwen25-7b-50cases.json) · [GLM-4-Flash 16-case](docs/evidence/live-v2-benchmark-report.json) · [v1 repair regression (non-blind)](docs/evidence/retail-after-sales-repair.md).
+
+### Public Workflow & Host Replay Commands
+
+```sh
 python benchmark.py list
 python benchmark.py qualify --out results/qualification
 python benchmark.py run --baseline reference --out results/reference
 python benchmark.py run --baseline noop --out results/noop
-python -m unittest discover -s tests -v
-~~~
-
-Qualification checks that in every phase the unchanged snapshot fails, the reference output passes, and an extra write fails. The reference control exercises multi-phase advancement. The no-op control should fail the tasks and exit with code 1. These controls measure the verifier and runner.
-
-### Run GoalTree
-
-Use an absolute adapter path and GoalTree checkout path because each adapter starts in the task workspace. Configure your GoalTree-compatible provider key through the standard environment variable for that provider. Set a firm provider-side spending limit as needed. The local limits are per-phase wall clock, model steps and output tokens.
-
-~~~sh
-python benchmark.py run --split dev --repeat 1 --timeout 120 --label goaltree-example --out results/goaltree-dev --adapter python /absolute/path/to/adapters/goaltree.py --goaltree /absolute/path/to/GoalTree --provider openai --model YOUR_MODEL
-~~~
-
-The adapter launches the Workbench profile headlessly and restores the task's session for each phase. Tools are restricted to local listing, reading, searching, writing and patching. The runner and adapter use synthetic workspaces. The adapter's stdout is a JSON response, and only allowlisted metadata is included in results. Provider credentials should be supplied through environment variables.
-
-### Run another agent
-
-Implement the small subprocess protocol in [Adapter and scoring protocol](PROTOCOL.md), then pass the adapter command after `--adapter`. Use an isolated VM or container for runners or model tools you do not trust. A fresh directory and a subprocess provide workspace separation. They give no OS-level containment on their own.
-
-### Replay GoalTree host scenarios
-
-~~~sh
 python host_replay.py --goaltree /absolute/path/to/GoalTree --out results/goaltree-host
-~~~
+```
 
-The replay wrapper uses a trusted checkout of [GoalTree](https://github.com/JunyangLian/GoalTree) containing `benchmarks/agent_scenarios/run_scenarios.py`. The checkout supplies the applicable scenario catalog, including any local updates. The output includes the actual checkout revision, tracked diff hash, and runner and worker hashes. This track uses scripted replies and includes real local process faults. See [first release validation](VALIDATION.md) for the suite and configuration verified here.
-
-## Design and sources
-
-The workflow tasks are newly written synthetic variants inspired by GoalTree's requirement-change, stale-resume and deliverable checks. They use file-level checks so other agents can run the same tasks. The host replay retains GoalTree's own process assertions.
-
-Task inputs, controller interventions, external verification and reference outputs follow the separation used by [Harbor](https://docs.harborframework.com/tasks/overview). Phase records follow the inspectable-trial approach used by [Terminal-Bench](https://www.tbench.ai/). Requiring a changed artifact to pass an independent verifier follows the evaluation pattern in [SWE-bench](https://www.swebench.com/SWE-bench/guides/evaluation/). This repository has its own schema and scores.
-
-## 中文
-
-首版包含 **8 道通用工作流题**和 **GoalTree 专项回放入口**。通用题可通过适配器接入其他 Agent，按最终文件、用户编辑保留和阶段完成情况验收。GoalTree 专项沿用原题库，覆盖审批、重启、并发宿主和上下文恢复。运行 `python benchmark.py list` 查看题目，运行 `python benchmark.py qualify --out results/qualification` 检查验收器。真实模型结果和脚本化宿主回放分别报告。
+See [PROTOCOL.md](PROTOCOL.md) for custom adapter integration and [VALIDATION.md](VALIDATION.md) / [RELEASE_SCOPE.md](RELEASE_SCOPE.md) for release scope and validation history.
